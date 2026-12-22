@@ -10,6 +10,7 @@ import window
 from window import records
 
 HERE = Path(__file__).resolve().parent
+WORKLOAD = HERE
 ROLES = ("D0","D1")
 
 
@@ -23,9 +24,9 @@ def audit(root):
     assert len(by_id)==len(client)-2
     warm={k for k in by_id if k.startswith("warm-")}
     assert len(warm)==32 and all(by_id[k]["state"]=="done" for k in warm)
-    meta={(r["session"],r["turn"]):r for r in records(HERE/"tokens.jsonl.gz")}
+    meta={(r["session"],r["turn"]):r for r in records(WORKLOAD/"tokens.jsonl.gz")}
     gaps=Counter()
-    for s in json.loads((HERE/"intervals.json").read_bytes()):
+    for s in json.loads((WORKLOAD/"intervals.json").read_bytes()):
         name=s["session"]
         keys=[("warm-" if i==s["warmup"] else "")+f"{name}-{i}"
               for i in range(s["warmup"],s["stop_exclusive"])]

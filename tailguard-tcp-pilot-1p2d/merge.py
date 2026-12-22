@@ -4,9 +4,9 @@ import hashlib
 import shutil
 import sys
 
-def merge(base, arm):
+def merge(base, arm, directory=Path(__file__).resolve().parent):
     assert arm in ("A","B")
-    target = Path(__file__).resolve().parent/arm
+    target = directory/arm
     target.mkdir(exist_ok=True)
     seen = set()
     for node, role in [(112,"D"),(180,"P")]:
