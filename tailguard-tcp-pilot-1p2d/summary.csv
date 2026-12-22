@@ -1,0 +1,3 @@
+arm,target_gbps,probe_bytes,probe_gbps,raw_p50_ms,app_p50_ms,service_status,output_tokens,window_s,tokens_s,ttft_mean_ms,decode_batch_mean
+A,5,134217728,4.985741,0.07274,10.080628,not_started,,,,,
+B,1,134217728,0.999727,0.0476,10.098969,not_started,,,,,
