@@ -94,7 +94,7 @@ def freeze(cache, tokenizer_dir):
 
 
     if any(row["target_tokens"] is None for row in records):
-        raise SystemExit("Unresolved target sequences. Replay disabled.")
+        print("Some targets are missing. Run intervals.py to select intact segments before replay.")
 
 
 if __name__ == "__main__":

@@ -27,7 +27,7 @@ for f in events-*.jsonl master.log [PD]?.log aggregate.clock grant-*; do
     if [ "$arm" = B ]; then mv -- "$f" A/; else mv -- "$f" "$arm/prior/"; fi
 done
 sleep 8
-if [ "$arm" = A ]; then /usr/bin/python3 telemetry.py packages; fi
+if [ "$arm" = A ] && ! grep -q self.pilot_begin packages/vllm_ascend/worker/model_runner_v1.py; then /usr/bin/python3 telemetry.py packages; fi
 if [ "$node" = 180 ]; then
     /usr/bin/python3 launch.py 180 P0
 else
@@ -44,6 +44,7 @@ for i in {1..180}; do
     sleep 5
 done
 test -s "$arm/ready"
+nohup /usr/bin/python3 sample.py "$arm" "$node" > "sample-$arm.log" 2>&1 </dev/null &
 if [ "$node" = 112 ]; then
     curl --noproxy "*" --fail --retry-connrefused --retry 60 --retry-delay 5 -m 5 "http://$PILOT_P_HOST:44871/health"
     export PILOT_LOG="$ROOT/$arm/client.jsonl"

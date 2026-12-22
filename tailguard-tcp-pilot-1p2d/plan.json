@@ -1,5 +1,5 @@
 {
-  "run_id": "tailguard-tcp-pilot-1p2d-20261222-preflight",
+  "run_id": "tailguard-tcp-pilot-1p2d-20261222-ab",
   "baseline": "7313ff8c6ec80a191748c64e7a9ed1191265b3b7",
   "model": "Qwen3.5-35B-A3B",
   "dtype": "bfloat16",
@@ -24,6 +24,7 @@
   "aggregate_gbps_in_order": [5,1],
   "target_rtt_ms": 10,
   "added_loss": 0,
+  "selection": "intervals.json",
   "seed": 216,
   "sessions": 32,
   "closed_loop": true,

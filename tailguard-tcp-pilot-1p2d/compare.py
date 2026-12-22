@@ -1,4 +1,4 @@
-"""Three first-token comparisons with top-k before target substitution."""
+"""Independent first-token top-k comparisons without target substitution on D."""
 import asyncio
 import os
 import time

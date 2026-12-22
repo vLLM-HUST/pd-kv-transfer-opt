@@ -1,0 +1,23 @@
+{
+  "run_id": "tailguard-tcp-pilot-1p2d-20261222-ab",
+  "date_utc": "2026-12-22",
+  "A": {
+    "ready_utc": {"180": "12:35:02", "112": "12:35:10"},
+    "window_start_ns": 1797943163223211336, "closed_ns": 1797943522449975191,
+    "client_errors": 0, "released_groups": {"180":[40783,40782], "112":[63701,63700,63699]}
+  },
+  "B": {
+    "ready_utc": {"180": "12:50:06", "112": "12:50:19"},
+    "window_start_ns": 1797944186352854513, "closed_ns": 1797944544849214109,
+    "client_errors": 2, "released_groups": {"180":[56706,56705], "112":[79561,79560,79559]}
+  },
+  "npu_smi_no_running_processes": {
+    "180":{"checked_utc":"13:02:58","physical_ids":[1,5]},
+    "112":{"checked_utc":"13:03:06","physical_ids":[0,5,6,7]}
+  },
+  "system_network_changes": [],
+  "app_pacing_stopped": true,
+  "temporary_runtime_links_removed": true,
+  "remote_api_key_files_removed": true,
+  "warmup_only_retry": {"reason":"SSE line limit","window_started":false,"read_buffer_bytes_after_fix":8388608}
+}

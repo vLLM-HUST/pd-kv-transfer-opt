@@ -59,6 +59,7 @@ def summarize(root):
         kind = e["event"]
         ts = e.get("step_ns",e["ts_ns"])
         if kind=="sample_step" and role.startswith("D"):
+            assert len(e["requests"])==len(e["batch"]) and all(n==1 for n in e["batch"].values())
             tokens.update(e["requests"])
         if kind=="received":
             kv[e["request"]].append(e)
@@ -83,8 +84,19 @@ def summarize(root):
             row["payload_bytes"]+=sum(e[k] for k in ("attention","conv","recurrent"))
     for r in complete:
         assert tokens[r["id"]]==len(r["tokens"])==r["target_tokens"]
+    for sensor in root.glob("aicore-*.jsonl*"):
+        data = [e["aicore"] for e in records(sensor) if start <= e["ts_ns"] < end]
+        if data:
+            metrics[sensor.name.split(".")[0]] = [statistics.mean(x) for x in zip(*data)]
     metrics["output_tokens"]=sum(map(sum,batches.values()))
     metrics["tokens_s"]=metrics["output_tokens"]/300
+    metrics["client_window_tokens"]=sum(start<=t<end for r in calls.values() for t in r["tokens"])
+    metrics["active_sessions"]=len({r["id"].rsplit("-",1)[0] for r in calls.values()})
+    metrics["finished_window"]=sum(r["end"]<end for r in complete)
+    metrics["drain_tokens"]=sum(tokens[r["id"]] for r in calls.values())
+    if all(r["state"] in ("done","failed") for r in calls.values()):
+        metrics["elapsed_s"]=(max(r["end"] for r in calls.values())-start)/NS
+        metrics["drain_tokens_s"]=metrics["drain_tokens"]/metrics["elapsed_s"]
     for role in ("D0","D1"):
         metrics[role]=dict(steps_s=len(batches[role])/300,batch=stats(batches[role]),
                            step_host_ms=stats(durations[role]),waiting_per_schedule=stats(waits[role]))
@@ -95,7 +107,7 @@ def summarize(root):
         ("attention","conv","recurrent")) for group in kv.values() if len(group)==2 and
         start<=max(e["ts_ns"] for e in group)<end])
     with (root/"seconds.csv").open("w",newline="") as f:
-        writer=csv.DictWriter(f,fieldnames=list(seq[0]))
+        writer=csv.DictWriter(f,fieldnames=list(seq[0]),lineterminator="\n")
         writer.writeheader()
         writer.writerows(seq)
     (root/"metrics.json").write_text(json.dumps(metrics,indent=2)+"\n")

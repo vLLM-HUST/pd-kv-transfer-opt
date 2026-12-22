@@ -95,7 +95,7 @@ async def main(mode):
     with open(os.environ["PILOT_LOG"],"x"):
         pass
     async with aiohttp.ClientSession(headers={"Authorization":"Bearer "+key},
-                                    timeout=aiohttp.ClientTimeout(total=420)) as client:
+                                    read_bufsize=8*1024**2,timeout=aiohttp.ClientTimeout(total=1500)) as client:
         if mode == "smoke":
             prev = None
             for turn,decode in zip(history(dict(session="check-31",warmup=3,stop_exclusive=5)),["D0","D1"]):

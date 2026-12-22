@@ -1,4 +1,4 @@
-"""Recompute the preflight summary. Missing service measurements stay blank."""
+"""Check the original workload and recompute calibration only."""
 import csv
 import gzip
 import json
@@ -47,17 +47,15 @@ def main():
           max(r["target_tokens"] or 0 for r in rows))
     print("warmup unresolved:", [s["session"] for s in sessions if any(
         r["session"] == s["session"] and r["turn"] == s["warmup"] for r in missing)])
-    with (HERE / "summary.csv").open("w", newline="", encoding="utf8") as f:
+    with (HERE / "calibration.csv").open("w", newline="", encoding="utf8") as f:
         writer = csv.writer(f, lineterminator="\n")
         writer.writerow(["arm","target_gbps","probe_bytes","probe_gbps","raw_p50_ms",
-                         "app_p50_ms","service_status","output_tokens","window_s","tokens_s",
-                         "ttft_mean_ms","decode_batch_mean"])
+                         "app_p50_ms"])
         for arm, r in zip("AB", probes):
             bps = r["payload_bytes"] * 8 / r["elapsed_s"] / 1e9
             assert abs(bps - r["payload_gbps"]) < 1e-8 and r["flows"] == 4
             writer.writerow([arm,r["target_gbps"],r["payload_bytes"],round(bps,6),
-                             round(median(r["raw_ms"]),6),round(median(r["application_rtt_ms"]),6),
-                             "not_started",None,None,None,None,None])
+                             round(median(r["raw_ms"]),6),round(median(r["application_rtt_ms"]),6)])
 
 
 if __name__ == "__main__":
