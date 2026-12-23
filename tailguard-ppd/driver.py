@@ -1,6 +1,7 @@
 """Run paired arms on the archived 30 SWE sessions. No prompt content is logged."""
 import asyncio
 import argparse
+import hashlib
 from collections import Counter
 from itertools import islice
 from pathlib import Path
@@ -11,6 +12,7 @@ import aiohttp
 
 from replay import digest, history, record, ROOT, MODEL
 from policy import features, Route
+from placement import Live
 
 
 IDS = [16,29,17,14,20,25,12,15,4,21,9,5,23,10,30,24,28,19,1,7,2,31,6,26,8,11,18,3,27,0]
@@ -70,7 +72,7 @@ def cases(salt):
     return plan
 
 
-async def request(client,name,decode,turn,k,info,route,guard=None,cache_salt=None):
+async def request(client,name,decode,turn,k,info,route,guard=None,cache_salt=None,live=None):
     t,ids,out,_ = turn
     rid = f"{name}-{t}"
     row = dict(id=rid,decode=decode,input_tokens=len(ids),target_tokens=len(out),
@@ -115,11 +117,15 @@ async def request(client,name,decode,turn,k,info,route,guard=None,cache_salt=Non
                 row["d_id"] = msg["id"]
                 for choice in msg["choices"]:
                     chunk = choice.get("token_ids") or []
+                    if chunk and not row["tokens"] and live:
+                        live.first(info["lane"],k)
                     row["tokens"].extend([time.time_ns()]*len(chunk))
                     generated.extend(chunk)
         if generated != out:
             raise ValueError(("target mismatch",len(generated),len(out)))
         row["state"]="done"
+        if live:
+            live.finish(info["lane"],k)
         return row
     except asyncio.CancelledError:
         row["state"]="unfinished"
@@ -153,16 +159,22 @@ async def run(a):
     os.environ['PILOT_LOG']=str(out)
     async with make_client() as client:
         router=Route(a.mode,ROOT/a.profile,a.wt,a.wp,a.hint,a.threshold)
+        live=Live(a.mode,a.seed) if a.mode in Live.methods else None
         metadata=dict(vars(a),version=4,origin=router.start,align_file=(ROOT/'align_local').exists(),
                       store=(ROOT/'d_store_policy').read_text().strip() if (ROOT/'d_store_policy').is_file() else 'native')
+        metadata["source"]={f:hashlib.sha256((ROOT/f).read_bytes()).hexdigest() for f in
+            ['driver.py','policy.py','placement.py','ppd_decision_engine.py'] if (ROOT/f).exists()}
         (d/'config.json').write_text(json.dumps(metadata,indent=2)+'\n')
         completed=[]
         gates={d:Reservation(a.reserve) if a.reserve else None for d in ('D0','D1')}
         async def issue(j,k):
             s,side,seq=plan[j]
             turn,info=seq[k]
-            decision=router.decide(info,side,k)
-            v=await request(client,a.arm+'-'+s,side,turn,k,info,decision,gates[side])
+            if live:
+                decision=live.decide(info,side,k)
+            else:
+                decision=router.decide(info,side,k)
+            v=await request(client,a.arm+'-'+s,side,turn,k,info,decision,gates[side],live=live)
             completed.append(v)
             if len(completed)%20==0:
                 print(a.arm,len(completed),round((time.time_ns()-begin)/1e9,2),flush=True)
@@ -211,6 +223,7 @@ if __name__=='__main__':
     p.add_argument('--wt',default=1.,type=float)
     p.add_argument('--wp',default=1.,type=float)
     p.add_argument('--hint',default=0,type=int)
+    p.add_argument('--seed',default=0,type=int)
     p.add_argument('--hold',action='store_true')
     p.add_argument('--reserve',type=int,default=0,help='optional FIFO admission budget per D, in physical blocks')
     asyncio.run(run(p.parse_args()))

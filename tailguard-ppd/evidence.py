@@ -84,13 +84,17 @@ def load(folder):
     sched=defaultdict(list)
     work=defaultdict(list)
     samples=defaultdict(list)
+    p_samples=Counter()
     apc={}
     steps=[]
     for role in 'PD':
         fb=list(records(folder/('feedback-'+role+'.jsonl.gz')))
         targets={i for i,v in calls.items() if role=='D' or not v['local']}
-        assert len(fb)==2*len(targets)==len({(e['request_id'],e['rank']) for e in fb})
-        assert {e['request_id'] for e in fb}==targets
+        mult=Counter((e['request_id'],e['rank']) for e in fb)
+        assert set(mult)=={(i,k) for i in targets for k in (0,1)}
+        assert all(mult[i,0]==mult[i,1] for i in targets)
+        if role=='D':
+            assert len(fb)==2*len(targets)
         for e in fb:
             r=calls[e['request_id']]
             assert e['instance']==role+r['decode'][-1] and e['rank'] in (0,1)
@@ -125,8 +129,16 @@ def load(folder):
                         assert i in batch and calls[i]['decode']==inst
                         samples[i].append(e['step_ns'])
                     steps.append((inst,e['begin'],e['step_ns'],batch,e['requests']))
+                else:
+                    assert all(i in batch for i in e['requests'])
+                    p_samples.update(e['requests'])
             elif typ not in ('layout','lookup','apc','dram','state_page','state_get','forward_state'):
                 raise ValueError(typ)
+        if role=='P':
+            # P can be preempted and issue the single-token step twice.
+            # Require a per-rank receipt for every sample, but only one actual
+            # handoff for the request. Keep all P work in the denominator.
+            assert p_samples==Counter({i:mult[i,0] for i in targets})
     for i,r in calls.items():
         assert r['state']=='done' and len(r['tokens'])==r['target_tokens']==len(samples[i]),i
         assert r['k'] or not r['local']
@@ -195,6 +207,7 @@ def load(folder):
             tp=(v['end']-v['tokens'][0])/1e6/(y-1) if y>1 else None
             rqs[i]=dict(arm=a,lane=f['lane'],k=v['k'],decode=v['decode'],local=v['local'],
                 reason=v['why'],n=v['input_tokens'],y=y,ctx=f['context'],append=f['append'],
+                p_samples=p_samples[i],
                 edit=f['edited'],p=p,d=d,fa=r['hits'][0],ssm=min(r['hits'][1:]),
                 selected=r['selected'],d_reused=v['input_tokens']-d if v['local'] else None,
                 chunks=len(w)-len(s)+1,bytes=b,ttft_ms=(v['tokens'][0]-v['start'])/1e6,

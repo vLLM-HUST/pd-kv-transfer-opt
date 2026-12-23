@@ -1,0 +1,53 @@
+{
+  "arm": "dynopen",
+  "mode": "dynamic",
+  "salt": 372,
+  "reserve": 0,
+  "excluded": true,
+  "driver_sha256": "b66d3b784bb09afdfa3f136bb769c89c781dfaf9ab9efee9c5ed421517ec0d6c",
+  "states": {
+    "done": 101,
+    "failed": 4,
+    "unfinished": 24
+  },
+  "bad": [
+    {
+      "id": "dynopen-swe-15-4",
+      "target": 64,
+      "observed": 0,
+      "error": "ValueError"
+    },
+    {
+      "id": "dynopen-swe-03-3",
+      "target": 47,
+      "observed": 0,
+      "error": "ValueError"
+    },
+    {
+      "id": "dynopen-swe-05-82",
+      "target": 66,
+      "observed": 37,
+      "error": "RuntimeError"
+    },
+    {
+      "id": "dynopen-swe-19-3",
+      "target": 43,
+      "observed": 35,
+      "error": "RuntimeError"
+    }
+  ],
+  "preempt": [
+    {
+      "instance": "D1",
+      "utc": "17:15:12",
+      "request": "cmpl-ba80d952366f56c0-0-9f809e33",
+      "computed": 4096
+    },
+    {
+      "instance": "D1",
+      "utc": "17:15:12",
+      "request": "cmpl-b6af8245bc7390a8-0-b35d1766",
+      "computed": 4900
+    }
+  ]
+}

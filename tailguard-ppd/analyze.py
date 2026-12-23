@@ -3,6 +3,7 @@
 Run python -B tailguard-ppd/analyze.py. No model or private prompt is required.
 """
 import argparse
+import csv
 from collections import Counter, defaultdict
 from pathlib import Path
 from statistics import mean
@@ -10,6 +11,7 @@ import math
 import tempfile
 from evidence import ROOT, NS, area, batches, load, quant, read, serialize, write
 from policy import Route, classify_workload, classify_context_length, find_nearest_qps
+from placement import Live
 
 
 def profile_tables(base):
@@ -100,6 +102,21 @@ def verify_plan(a,x,ref):
 
 def route_check(x,folder):
     c=x['cfg']
+    if c['mode'] in Live.methods:
+        rule=Live(c['mode'],c['seed'])
+        ev=sorted((t,phase,i) for i,v in x['vs'].items()
+                  for phase,t in enumerate((v['start'],v['tokens'][0],v['end'])))
+        for t,phase,i in ev:
+            v=x['vs'][i]
+            f=v['features']
+            j,k=f['lane'],v['k']
+            if phase==0:
+                decision=rule.decide(f,v['decode'],k)
+                assert all(v[key]==val for key,val in decision.items()),(i,decision,v['seen'])
+            elif phase==1:rule.first(j,k)
+            else:rule.finish(j,k)
+        assert not any(sum(v.values()) for v in (rule.inflight,rule.to_first,rule.decoding,rule.wire,rule.backlog))
+        return
     if c['mode'] not in ('dynamic','literal','paper','aligned'):return
     rule=Route(c['mode'],folder/c['profile'],c['wt'],c['wp'],c['hint'],c['threshold'])
     for j,v in enumerate(sorted(x['vs'].values(),key=lambda v:v['ordinal'])):
@@ -107,6 +124,12 @@ def route_check(x,folder):
         q=j/max(1.,(v['when']-c['origin'])/NS)
         assert math.isclose(q,v['qps'])
         ni,no,nc=v['ni'],v['no'],v['nc']
+        f=v['features']
+        assert no==(c['hint'] or v['target_tokens'])
+        if c['mode'] in ('dynamic','paper'):
+            assert (ni,nc)==(f['append'],f['context'])
+        if c['mode']=='literal':
+            assert (ni,nc)==(f['raw_input'],f['raw_context'])
         assert v['ctx']==classify_context_length(nc) and v['work']==classify_workload(ni,no)
         assert v['qbin']==find_nearest_qps(q)
         use=rule.engine.should_use_ppd(v['k']+1,ni,no,q,nc)
@@ -115,6 +138,18 @@ def route_check(x,folder):
             t=rule.engine.performance_data['large' if v['ctx']=='huge' else v['ctx'],v['work'],v['qbin']]
             assert t==v['table'] and (t['score']>0)==use
         assert v['why']!='missing',v['id']
+
+
+def match_prior(base,plan):
+    old=base.parent/'2026-12-23-tailguard-30-2p2d'/'raw'/'B.csv'
+    if not plan or not old.exists():return
+    with old.open(newline='') as f:
+        prior=list(csv.DictReader(f))
+    assert len(prior)==len(plan)
+    for r in prior:
+        assert plan[int(r['lane']),int(r['turn'])][:7]==(
+            r['id'][2:],r['decode'],int(r['input']),int(r['output']),float(r['gap']),
+            r['original'],r['target'])
 
 
 def concurrency(rows):
@@ -148,6 +183,7 @@ def summary(a,x,stage):
         tokens=out,seconds=sec,tps=out/sec,local=len(local),remote=len(remote),
         bytes=b,rx_s=rx,gbps=b*8/NS/rx if rx else 0,duty=rx/sec,wire_floor_s=b*8/NS,
         p=sum(r['p'] for r in req),d=sum(r['d'] for r in req),
+        extra_p_samples=sum(max(0,r['p_samples']-1) for r in req),
         d_local=sum(r['d'] for r in local),append_local=sum(r['append'] for r in local),
         d_reused=sum(r['d_reused'] for r in local),
         peak=concurrency(req),inflight=sum(r['end']-r['start'] for r in req)/NS/sec,
@@ -241,6 +277,7 @@ def main(base=ROOT):
                     detail.append(dict(id=i,**{k:a for k,a in r.items() if k!='rx'},
                         qbin=v.get('qbin'),work=v.get('work'),score=v.get('table',{}).get('score'),
                         gate_ms=(v['d_submit']-v.get('d_eligible',v['d_submit']))/1e6))
+    match_prior(base,plan)
     serialize(out/'summary.json',data)
     write(out/'requests.csv',detail)
     if numeric:write(out/'before-force.csv',numeric)

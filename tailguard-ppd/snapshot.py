@@ -107,7 +107,8 @@ def snapshot(role, batch, names):
     save('feedback-'+role+'.jsonl.gz',gz(bytes(fb)))
     sources=['host_tcp.py','staging.py','hybrid.py','block_diag.py','launch.py']
     if role=='D':
-        sources+=['driver.py','policy.py','replay.py','profile_pair.py','ppd_decision_engine.py']
+        sources+=['driver.py','policy.py','replay.py','profile_pair.py','ppd_decision_engine.py',
+                  'placement.py','numeric.py','state_probe.py','consumer_overlay.py']
     manifest=dict(arms=spec['arms'],rate_at_export=Path('rate').read_text().strip(),
         count=dict(counts),calls=len(lookup),hash_at_export={p:sha256(Path(p).read_bytes()).hexdigest()
             for p in sources if Path(p).is_file()})
