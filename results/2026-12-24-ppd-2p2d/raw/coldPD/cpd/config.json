@@ -1,0 +1,24 @@
+{
+  "arm": "cpd",
+  "mode": "pd",
+  "salt": 374,
+  "design": "cold",
+  "profile": "profiles",
+  "threshold": 512,
+  "wt": 1.0,
+  "wp": 1.0,
+  "hint": 0,
+  "seed": 0,
+  "hold": false,
+  "reserve": 169,
+  "version": 5,
+  "origin": 1798046984467702320,
+  "align_file": true,
+  "store": "native",
+  "source": {
+    "driver.py": "bf7ce698d53e69c8cef5c6ffc5a32da339fc32eb08641721544219d7a640aac2",
+    "policy.py": "34bfa7b41d3c0e2043feb2a43fc4041e22e9ad220d6db3132e3075deecd3a405",
+    "placement.py": "69f72c5a2062a6cf979f0a90c02275cf34c6eab0923f2d6500e3c61b4808e226",
+    "ppd_decision_engine.py": "7c5bccac85a22320e4b230a40ce8ffbe7e6f6b927522f2512cdbfafc18d45e12"
+  }
+}
