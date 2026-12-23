@@ -1,0 +1,62 @@
+[
+  {
+    "test": "checkmixpd-swe-16-0",
+    "ref": "checkmixpd-ref-swe-16-0",
+    "n": 75,
+    "pre_force_sha": "401724fb55887546528d5eacc5e88cabf61b3e8b61aa53153a71135b391b0ee5",
+    "zeros": 0,
+    "reference_zeros": 0,
+    "reference_sha": "401724fb55887546528d5eacc5e88cabf61b3e8b61aa53153a71135b391b0ee5",
+    "disagree": []
+  },
+  {
+    "test": "checkmixpd-swe-16-1",
+    "ref": "checkmixpd-ref-swe-16-1",
+    "n": 42,
+    "pre_force_sha": "2344d36a2a33b855e1964e5c306b930a406293fea7aeeaa56b47735402362d8a",
+    "zeros": 0,
+    "reference_zeros": 0,
+    "reference_sha": "2344d36a2a33b855e1964e5c306b930a406293fea7aeeaa56b47735402362d8a",
+    "disagree": []
+  },
+  {
+    "test": "checkmixpd-swe-16-2",
+    "ref": "checkmixpd-ref-swe-16-2",
+    "n": 69,
+    "pre_force_sha": "ac4552006171b9c5290ec32084db2b2c30ed902d0c228aaa9e0c12cebbbcf665",
+    "zeros": 0,
+    "reference_zeros": 0,
+    "reference_sha": "ac4552006171b9c5290ec32084db2b2c30ed902d0c228aaa9e0c12cebbbcf665",
+    "disagree": []
+  },
+  {
+    "test": "checkmixpd-swe-05-80",
+    "ref": "checkmixpd-ref-swe-05-80",
+    "n": 97,
+    "pre_force_sha": "589f478ea7a9a4bba26bc6d7da1bf9eee3b4f8b552161087b76a7a74d7d55e1c",
+    "zeros": 0,
+    "reference_zeros": 0,
+    "reference_sha": "589f478ea7a9a4bba26bc6d7da1bf9eee3b4f8b552161087b76a7a74d7d55e1c",
+    "disagree": []
+  },
+  {
+    "test": "checkmixpd-swe-05-81",
+    "ref": "checkmixpd-ref-swe-05-81",
+    "n": 84,
+    "pre_force_sha": "1f1475b014243c87a6b1ba77557e19723d734f6a96e344c4be1243907cf7d658",
+    "zeros": 0,
+    "reference_zeros": 0,
+    "reference_sha": "1f1475b014243c87a6b1ba77557e19723d734f6a96e344c4be1243907cf7d658",
+    "disagree": []
+  },
+  {
+    "test": "checkmixpd-swe-05-82",
+    "ref": "checkmixpd-ref-swe-05-82",
+    "n": 66,
+    "pre_force_sha": "b9e633c792661e9f143bdc6da9c2430c3d8f2d24906062a5a309a108571d4f14",
+    "zeros": 0,
+    "reference_zeros": 0,
+    "reference_sha": "b9e633c792661e9f143bdc6da9c2430c3d8f2d24906062a5a309a108571d4f14",
+    "disagree": []
+  }
+]

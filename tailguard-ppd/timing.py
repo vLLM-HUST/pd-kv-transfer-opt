@@ -92,6 +92,9 @@ def timing(folder, x, a, desc):
         big_input=sum(e['prefix']>0 for e in steps),
         with_live_streams=sum(e['prefix']>0 and e['ready']>0 for e in steps),
         exposed=sum(e['ready'] for e in steps if e['prefix']>0),
+        one_page_mixed=sum(e['ready']>0 and e['prefix']==2048 for e in steps),
+        one_page_padded3072=sum(e['ready']>0 and e['prefix']==2048 and e['padded']==3072
+                                for e in steps) if desc else None,
         device_gap200=sum(e['gap200']for e in steps),
         ttft_p95_ms=quant([p['ttft_ms']for p in per],.95),
         latency_p95_ms=quant([p['latency_ms']for p in per],.95))

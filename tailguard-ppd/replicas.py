@@ -9,7 +9,7 @@ from evidence import ROOT,NS,batches,check,records,read,write,quant
 from analyze import concurrency
 
 
-def process(d,prior):
+def process(d,prior,checks):
     check(d)
     names=read(d/'D.json')['arms']
     rows={a:list(records(d/a/'client.jsonl.gz')) for a in names}
@@ -56,6 +56,7 @@ def process(d,prior):
             old=prior[j,k]
             assert i[len(a):]==old['id'][len('cdyn'):]
             assert v['features']['original']==old['features']['original']
+            if c.get('original'):assert v['features']['original']==v['digest']
             assert v['features']['gap']==old['features']['gap']
             assert all(v[f]==old[f] for f in ('input_tokens','target_tokens','target_sha','decode'))
             assert [n for _,n in work[i]]==sched[i]
@@ -66,6 +67,7 @@ def process(d,prior):
             assert all(n==1 for t,n in work[i] if t>ss[0])
             v['prompt']=sum(n for t,n in work[i] if t<=ss[0])
             assert 0<v['prompt']<=v['input_tokens']
+            if c.get('fresh_turns'):assert v['prompt']==v['input_tokens']
         full=c['design']=='cold'
         if full:
             assert len(seq)==30 and len(vs)==230
@@ -74,6 +76,7 @@ def process(d,prior):
             assert [v['k']for v in r]==list(range(len(r)))
             for v,u in zip(r,r[1:]):
                 if full or u['k']>1:assert (u['start']-v['end'])/NS>=u['features']['gap']-.005
+        if a.startswith('checksite'):continue
         begin,=[r['window']for r in rr if 'window'in r]
         vs=[v for v in vs if v['start']>=begin]
         def stats(subset):
@@ -92,11 +95,26 @@ def process(d,prior):
         yield dict(arm=a,design=c['design'],site='all',**stats(vs))
         for ex in sorted({r['executor']for r in vs}):
             yield dict(arm=a,design=c['design'],site=ex,**stats([r for r in vs if r['executor']==ex]))
+    if 'checksitekeep' in names:
+        seen_ids=set()
+        for e in read(d/'producer-comparison.json'):
+            v=seen[e['test']]
+            ref=seen[e['ref']]
+            assert ref['input_tokens']==ref['prompt']
+            assert all(v[k]==ref[k] for k in ('executor','k','input_tokens','target_tokens','target_sha','digest'))
+            assert v['target_tokens']==e['n'] and e['zeros']==e['ref_zeros']==0
+            assert bool(e['disagree'])==(e['test_sha']!=e['ref_sha'])
+            checks.append(dict(id=v['id'],executor=v['executor'],n=e['n'],k=v['k'],
+                full=ref['prompt'],cached=v['prompt'],different=len(e['disagree'])))
+            seen_ids.update((e['test'],e['ref']))
+        assert seen_ids==set(seen)
 
 
 if __name__=='__main__':
     prior={(r['features']['lane'],r['k']):r for r in records(ROOT/'raw/coldPPD/cdyn/client.jsonl.gz') if 'id' in r}
-    rows=[v for d in batches(whole=True) for v in process(d,prior)]
+    checks=[]
+    rows=[v for d in batches(whole=True) for v in process(d,prior,checks)]
     for r in rows:
         if r['site']=='all':print(r['arm'],r['tokens'],round(r['seconds'],3),round(r['tps'],3))
     if rows:write(ROOT/'study/replicas.csv',rows)
+    if checks:write(ROOT/'study/replica-check.csv',checks)

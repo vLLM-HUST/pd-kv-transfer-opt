@@ -60,6 +60,8 @@ def run(base=ROOT):
         alt,d=pair['2P_2pD']
         for field in ('arrival','seed','t1','t2','workload','qps','success_rate'):
             assert p[field]==d[field],(key,field)
+        for field in ('rate','consumer_graph','batched_budget','original','overlay'):
+            assert p.get(field)==d.get(field),(key,field)
         t=p['turn2'];u=d['turn2']
         score=2-u['avg_ttft_ms']/t['avg_ttft_ms']-u['avg_tpot_ms']/t['avg_tpot_ms']
         def steps(obj):

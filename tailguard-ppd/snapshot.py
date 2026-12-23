@@ -3,7 +3,8 @@
 D writes the list of request ids for P. A batch never interrupts the service.
 Run from the service directory. Send spec JSON to P on stdin.
 """
-from collections import Counter
+from array import array
+from collections import Counter,defaultdict
 import gzip
 from hashlib import sha256
 import json
@@ -66,6 +67,7 @@ def snapshot(role, batch, names):
         return rid.split('-0-')[0] in api
     counts=Counter()
     ev=bytearray()
+    pre=defaultdict(lambda:defaultdict(list))
     for path in sorted(Path('.').glob('events-*.jsonl')):
         with path.open('rb') as f:
             for data in f:
@@ -80,6 +82,10 @@ def snapshot(role, batch, names):
                 e=json.loads(data)
                 k=e['event']
                 assert e['instance'][0]==role
+                if k=='before_force':
+                    if role=='P' and e['request'] in lookup and e['request'].startswith('checksite'):
+                        pre[e['request']][path].append(e['token'])
+                    continue
                 if 'request' in e:
                     if not has(e['request']):continue
                 elif k in ('sample_step','schedule'):
@@ -92,6 +98,21 @@ def snapshot(role, batch, names):
                 ev.extend(data)
                 counts[k]+=1
     save('events-'+role+'.jsonl.gz',gz(bytes(ev)))
+    if pre:
+        # P generation diagnostics: save only paired hashes and positions.
+        comparison=[]
+        for i in sorted(pre):
+            if not i.startswith('checksitekeep-'):continue
+            j=i.replace('checksitekeep-','checksiteref-',1)
+            (u,v),(r,s)=pre[i].values(),pre[j].values()
+            assert u==v and r==s and len(u)==len(r)>0
+            comparison.append(dict(test=i,ref=j,n=len(u),
+                test_sha=sha256(array('I',u).tobytes()).hexdigest(),
+                ref_sha=sha256(array('I',r).tobytes()).hexdigest(),
+                zeros=u.count(0),ref_zeros=r.count(0),
+                disagree=[t for t,(a,b) in enumerate(zip(u,r)) if a!=b]))
+        assert len(pre)==2*len(comparison)==len(lookup)
+        save('producer-comparison.json',line(comparison))
     fb=bytearray()
     keys=set()
     for log in sorted(Path('.').glob(role+'?.log')):

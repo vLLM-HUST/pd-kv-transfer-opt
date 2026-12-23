@@ -15,6 +15,14 @@ MIXED=dict(cudagraph_mode='FULL_AND_PIECEWISE',
            cudagraph_capture_sizes=[1,2,4,8,16,1024,2048,3072,4096])
 
 
+def mixed_sizes(budget, page_slots):
+    """Two pages plus at most 16 one-position streams. No change to block size."""
+    sizes=MIXED['cudagraph_capture_sizes'][:]
+    if page_slots:sizes.append(2048+16)
+    if budget>4096:sizes.append(budget)
+    return dict(MIXED,cudagraph_capture_sizes=sorted(set(sizes)))
+
+
 def change(argv, graph, budget=4096):
     i=argv.index('--compilation-config')+1
     assert json.loads(argv[i])==BASE
@@ -32,6 +40,7 @@ def run():
     import launch
     p=argparse.ArgumentParser()
     p.add_argument('--decode-only',action='store_true')
+    p.add_argument('--page-slots',action='store_true',help='Capture 2048 + 16 positions as a separate graph')
     p.add_argument('--budget',type=int,choices=[4096,4112],default=4096)
     args=p.parse_args()
     root=Path.cwd()
@@ -42,7 +51,8 @@ def run():
     def start(name,argv,env):
         assert name in ('master','D0','D1')
         if name!='master':
-            graph=BASE if args.decode_only else MIXED
+            assert not (args.decode_only and args.page_slots)
+            graph=BASE if args.decode_only else mixed_sizes(args.budget,args.page_slots)
             argv=change(argv,graph,args.budget)
             (root/(name+'.json')).write_text(json.dumps(argv))
         return original(name,argv,env)

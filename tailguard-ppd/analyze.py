@@ -16,6 +16,7 @@ from placement import Live
 
 def profile_tables(base,finished=None):
     refs={}
+    pairs={}
     for d in batches(base):
         for f in d.glob('*/result.json'):
             r=read(f)
@@ -23,6 +24,11 @@ def profile_tables(base,finished=None):
             key=(r.get('dest','profiles'),r['config'],r['workload'],r['qps'])
             assert key not in refs,key
             refs[key]=r
+            if r.get('original'):
+                actual={(s['features']['lane'],s['k']):(s['digest'],s['target_sha'])
+                        for s in records(f.parent/'client.jsonl.gz') if 'id'in s}
+                pkey=(key[0],*key[2:])
+                assert actual==pairs.setdefault(pkey,actual)
             if finished is not None:
                 finished[key]=max(v['end'] for v in records(f.parent/'client.jsonl.gz') if 'id' in v)
     return refs
@@ -198,7 +204,8 @@ def summary(a,x,stage):
     s=dict(arm=a,stage=stage,mode=c['mode'],design=c.get('design','profile'),
         reserve=c.get('reserve',0),done=len(req),lanes=len({r['lane'] for r in req}),
         tokens=out,seconds=sec,tps=out/sec,local=len(local),remote=len(remote),
-        bytes=b,rx_s=rx,gbps=b*8/NS/rx if rx else 0,duty=rx/sec,wire_floor_s=b*8/NS,
+        bytes=b,rx_s=rx,gbps=b*8/NS/rx if rx else 0,duty=rx/sec,
+        wire_floor_s=b*8/NS/c.get('rate',1) if c.get('rate',1) else None,
         p=sum(r['p'] for r in req),d=sum(r['d'] for r in req),
         extra_p_samples=sum(max(0,r['p_samples']-1) for r in req),
         d_local=sum(r['d'] for r in local),append_local=sum(r['append'] for r in local),
@@ -287,6 +294,10 @@ def main(base=ROOT):
                     # this request. Both clocks are on the same D host.
                     subset={k:v for k,v in tables.items()
                             if finished[k]<x['cfg']['origin'] and k[0]==x['cfg']['profile']}
+                    for ref in subset.values():
+                        assert ref.get('rate',1)==x['cfg'].get('rate',1)
+                        if 'consumer_graph' in ref:
+                            assert all(x['cfg'][f]==ref[f] for f in ('consumer_graph','batched_budget','original'))
                     rebuild(root/a,subset)
                 route_check(x,root/a)
                 stages=['main']

@@ -1,0 +1,15 @@
+{
+  "mode": "correctness",
+  "design": "numeric",
+  "align_file": true,
+  "lanes": [
+    0,
+    11
+  ],
+  "salt": 400,
+  "turns": 3,
+  "defer": false,
+  "boundary": false,
+  "store": "native",
+  "audit": false
+}

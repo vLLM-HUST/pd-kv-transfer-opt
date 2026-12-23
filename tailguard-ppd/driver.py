@@ -201,6 +201,8 @@ def runtime():
 async def run(a):
     assert not (ROOT/'local_phase').exists()
     whole=a.mode in ('replicas','mirror','whole_p')
+    if a.fresh_turns:
+        assert a.original and a.mode=='whole_p' and a.design=='probe' and a.arm.startswith('check')
     if whole:
         assert a.design in ('cold','probe') and a.phase=='native' and a.reserve
     if a.phase!='native':
@@ -239,6 +241,7 @@ async def run(a):
             else:
                 decision=router.decide(info,side,k)
             key=f'swe:{a.arm}:{a.salt}' if a.original else None
+            if a.fresh_turns:key+=f':{j}:{k}'
             v=await request(client,a.arm+'-'+s,side,turn,k,info,decision,gates[server],cache_salt=key,live=live)
             completed.append(v)
             if len(completed)%20==0:
@@ -286,6 +289,7 @@ if __name__=='__main__':
     p.add_argument('--design',choices=['cold','warm','smoke','probe'],default='warm')
     p.add_argument('--profile',default='profiles')
     p.add_argument('--original',action='store_true',help='Unchanged token IDs, new vLLM cache_salt per run')
+    p.add_argument('--fresh-turns',action='store_true',help='No prefix reuse, P correctness reference only')
     p.add_argument('--rate',type=int,default=1,choices=(0,1,5,10),help='Expected shared sender rate, checked offline')
     p.add_argument('--start-from',choices=['window','origin'],default='window')
     p.add_argument('--phase',choices=['native','gate','separate'],default='native')
