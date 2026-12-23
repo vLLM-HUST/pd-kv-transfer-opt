@@ -9,6 +9,7 @@ import time
 import os
 import json
 import aiohttp
+from contextlib import contextmanager
 
 from replay import digest, history, record, ROOT, MODEL
 from policy import features, Route
@@ -16,6 +17,23 @@ from placement import Live,landing
 
 
 IDS = [16,29,17,14,20,25,12,15,4,21,9,5,23,10,30,24,28,19,1,7,2,31,6,26,8,11,18,3,27,0]
+
+
+@contextmanager
+def local_phase(action):
+    """For an isolated single client suite on this server, outside warmup."""
+    path=ROOT/'local_phase'
+    assert not path.exists()
+    if action=='native':
+        yield
+        return
+    assert action in ('separate','gate')
+    with path.open('x') as f:f.write(action)
+    try:
+        yield
+    finally:
+        assert path.read_text()==action
+        path.unlink()
 
 
 class Reservation:
@@ -161,6 +179,9 @@ def make_client(total=420):
 
 
 async def run(a):
+    assert not (ROOT/'local_phase').exists()
+    if a.phase!='native':
+        assert a.mode=='all_d' or (a.mode in ('boundary','static') and a.design!='cold')
     d=ROOT/'out'/a.arm
     d.mkdir(parents=True,exist_ok=False)
     plan = cases(a.salt,a.start_from)
@@ -175,15 +196,17 @@ async def run(a):
         live=Live(a.mode,a.seed) if a.mode in Live.methods else None
         metadata=dict(vars(a),version=6,origin=router.start,align_file=(ROOT/'align_local').exists(),
                       store=(ROOT/'d_store_policy').read_text().strip() if (ROOT/'d_store_policy').is_file() else 'native')
-        graphs=[]
+        graphs=[];budgets=[]
         for inst in ('D0','D1'):
             argv=json.loads((ROOT/(inst+'.json')).read_text())
             graphs.append(json.loads(argv[argv.index('--compilation-config')+1]))
-        assert graphs[0]==graphs[1]
+            budgets.append(int(argv[argv.index('--max-num-batched-tokens')+1]))
+        assert graphs[0]==graphs[1] and budgets[0]==budgets[1]
+        metadata['batched_budget']=budgets[0]
         metadata['consumer_graph']=graphs[0]
         assert not (ROOT/'audit_pages').exists()
         metadata["source"]={f:hashlib.sha256((ROOT/f).read_bytes()).hexdigest() for f in
-            ['driver.py','policy.py','placement.py','ppd_decision_engine.py'] if (ROOT/f).exists()}
+            ['driver.py','policy.py','placement.py','cohort.py','ppd_decision_engine.py'] if (ROOT/f).exists()}
         (d/'config.json').write_text(json.dumps(metadata,indent=2)+'\n')
         completed=[]
         gates={d:Reservation(a.reserve) if a.reserve else None for d in ('D0','D1')}
@@ -220,9 +243,10 @@ async def run(a):
             first=1
         else:
             first=0
-        z=time.time_ns()
-        record(dict(window=z))
-        await asyncio.gather(*(follow(j,first) for j in range(len(plan))))
+        with local_phase(a.phase):
+            z=time.time_ns()
+            record(dict(window=z))
+            await asyncio.gather(*(follow(j,first) for j in range(len(plan))))
         records=[v for v in completed if v['start']>=z]
         tokens=sum(len(v['tokens']) for v in records)
         secs=(max(v['end'] for v in records)-z)/1e9
@@ -240,6 +264,7 @@ if __name__=='__main__':
     p.add_argument('--design',choices=['cold','warm','smoke','probe'],default='warm')
     p.add_argument('--profile',default='profiles')
     p.add_argument('--start-from',choices=['window','origin'],default='window')
+    p.add_argument('--phase',choices=['native','gate','separate'],default='native')
     p.add_argument('--threshold',default=512,type=int)
     p.add_argument('--wt',default=1.,type=float)
     p.add_argument('--wp',default=1.,type=float)

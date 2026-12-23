@@ -5,6 +5,7 @@ the installed launcher, the Store settings or the producer argv.
 Run from the private service directory after releasing our D process groups.
 """
 import json
+import argparse
 from pathlib import Path
 from hashlib import sha256
 
@@ -14,18 +15,25 @@ MIXED=dict(cudagraph_mode='FULL_AND_PIECEWISE',
            cudagraph_capture_sizes=[1,2,4,8,16,1024,2048,3072,4096])
 
 
-def change(argv, graph):
+def change(argv, graph, budget=4096):
     i=argv.index('--compilation-config')+1
     assert json.loads(argv[i])==BASE
-    assert argv[argv.index('--max-num-batched-tokens')+1]=='4096'
+    j=argv.index('--max-num-batched-tokens')+1
+    assert argv[j]=='4096' and budget in (4096,4112)
     out=argv.copy()
-    out[i]=json.dumps(graph)
-    assert [j for j in range(len(out)) if argv[j]!=out[j]]==[i]
+    if graph!=BASE:
+        out[i]=json.dumps(graph)
+    out[j]=str(budget)
+    assert all(u==v or k in (i,j) for k,(u,v) in enumerate(zip(out,argv)))
     return out
 
 
 def run():
     import launch
+    p=argparse.ArgumentParser()
+    p.add_argument('--decode-only',action='store_true')
+    p.add_argument('--budget',type=int,choices=[4096,4112],default=4096)
+    args=p.parse_args()
     root=Path.cwd()
     assert launch.ROOT==root and Path(launch.__file__).resolve()==root/'launch.py'
     assert sha256((root/'launch.py').read_bytes()).hexdigest()==LAUNCH
@@ -34,7 +42,8 @@ def run():
     def start(name,argv,env):
         assert name in ('master','D0','D1')
         if name!='master':
-            argv=change(argv,MIXED)
+            graph=BASE if args.decode_only else MIXED
+            argv=change(argv,graph,args.budget)
             (root/(name+'.json')).write_text(json.dumps(argv))
         return original(name,argv,env)
 

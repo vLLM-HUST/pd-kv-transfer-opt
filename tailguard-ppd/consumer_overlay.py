@@ -44,7 +44,7 @@ def digest(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-def overlay(source,out,audit=False,sync=False,boundary=False):
+def overlay(source,out,audit=False,sync=False,boundary=False,cohort=False):
     src=source/'vllm_ascend'
     ref={**REF,**(POOL_REF if audit else {}),**(BREF if boundary else {})}
     assert not out.exists()
@@ -93,6 +93,9 @@ def overlay(source,out,audit=False,sync=False,boundary=False):
             (WORKER,'request.current_event = current_event\n            send_thread.add_stored_request(request.req_id)',
              'request.current_event = current_event\n            __import__("state_probe").observe(self, request, "write")\n            send_thread.add_stored_request(request.req_id)'),
         ])
+    if cohort:
+        from cohort import hooks
+        changes.extend(hooks(SCHED))
     for path,pattern,patch in changes:
         f=dst/path
         s=f.read_text()
@@ -112,5 +115,6 @@ if __name__=='__main__':
     p.add_argument('--audit',action='store_true')
     p.add_argument('--sync',action='store_true')
     p.add_argument('--boundary',action='store_true')
+    p.add_argument('--cohort',action='store_true')
     a=p.parse_args()
-    overlay(a.source,a.out,a.audit,a.sync,a.boundary)
+    overlay(a.source,a.out,a.audit,a.sync,a.boundary,a.cohort)
