@@ -15,6 +15,8 @@ import shutil
 SPLIT='patch/platform/patch_mamba_block_aligned_split.py'
 SCHED='core/recompute_scheduler.py'
 MOON='distributed/kv_transfer/kv_p2p/mooncake_connector.py'
+MANAGER='patch/platform/patch_mamba_manager.py'
+MREF={MANAGER:'c962d7b4f0a1db456384b5e56d8dd5e124952127e7bcca7b9e4a35f11621bf53'}
 BREF={MOON:'eab9bba6dae188e7ae742a2e783893a8f7cdc339ca6e6b7b3683c5ef9c1bc4b6'}
 POOL='distributed/kv_transfer/kv_pool/ascend_store/'
 WORKER=POOL+'pool_worker.py'
@@ -44,9 +46,9 @@ def digest(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-def overlay(source,out,audit=False,sync=False,boundary=False,cohort=False):
+def overlay(source,out,audit=False,sync=False,boundary=False,cohort=False,holes=False):
     src=source/'vllm_ascend'
-    ref={**REF,**(POOL_REF if audit else {}),**(BREF if boundary else {})}
+    ref={**REF,**(POOL_REF if audit else {}),**(BREF if boundary else {}),**(MREF if holes else {})}
     assert not out.exists()
     assert all(digest(src/p)==h for p,h in ref.items())
     dst=out/'vllm_ascend'
@@ -96,6 +98,38 @@ def overlay(source,out,audit=False,sync=False,boundary=False,cohort=False):
     if cohort:
         from cohort import hooks
         changes.extend(hooks(SCHED))
+    if holes:
+        # Upstream uses a contiguous scan that stops at the first null block.
+        # With two-page aligned advances there can be older, non-null states
+        # behind holes. Keep the processed (not optimistic) token watermark.
+        key='    def get_num_blocks_to_allocate('
+        changes.append((MANAGER,key,"""    def remove_skipped_blocks(self, request_id, processed_computed_tokens, num_prompt_tokens=None):
+        super().remove_skipped_blocks(request_id, processed_computed_tokens, num_prompt_tokens)
+        if self.mamba_cache_mode != 'align' or self.num_speculative_blocks:
+            return
+        skipped = self.get_num_skipped_tokens(processed_computed_tokens)
+        if skipped < self.block_size:
+            return
+        blocks = self.req_to_blocks.get(request_id)
+        if not blocks:
+            return
+        # This is the same safe interval as SingleTypeKVCacheManager.
+        # Dereference only positions still held by this request. Native
+        # refcounting retains hashed blocks and other owners' references.
+        end = min(len(blocks), skipped // self.block_size)
+        freed = []
+        for j in range(end - 1, -1, -1):
+            block = blocks[j]
+            if block != self._null_block:
+                assert block.ref_cnt > 0
+                freed.append(block)
+                blocks[j] = self._null_block
+        if freed:
+            self.block_pool.free_blocks(freed)
+            __import__('host_tcp').event('sparse_release', request=request_id,
+                exclusive_stop=end, processed=processed_computed_tokens, count=len(freed))
+
+""" + key))
     for path,pattern,patch in changes:
         f=dst/path
         s=f.read_text()
@@ -116,5 +150,6 @@ if __name__=='__main__':
     p.add_argument('--sync',action='store_true')
     p.add_argument('--boundary',action='store_true')
     p.add_argument('--cohort',action='store_true')
+    p.add_argument('--holes',action='store_true')
     a=p.parse_args()
-    overlay(a.source,a.out,a.audit,a.sync,a.boundary,a.cohort)
+    overlay(a.source,a.out,a.audit,a.sync,a.boundary,a.cohort,a.holes)

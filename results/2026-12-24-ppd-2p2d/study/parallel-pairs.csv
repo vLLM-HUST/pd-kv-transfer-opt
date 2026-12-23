@@ -1,0 +1,7 @@
+a,b,requests,tokens,same_reference,same_test,diff_a,diff_b,same_diff
+checkgroup,checkholes,12,738,12,10,6,6,5
+checkgroup,checknative,12,738,12,10,6,6,5
+checkgroup,checkpark,12,738,12,12,6,6,6
+checkholes,checknative,12,738,12,12,6,6,6
+checkholes,checkpark,12,738,12,10,6,6,5
+checknative,checkpark,12,738,12,10,6,6,5

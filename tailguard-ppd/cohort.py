@@ -11,9 +11,12 @@ FLAG=Path('local_phase')
 
 
 def decide(scheduler):
-    if not FLAG.is_file():
+    # The client may remove the switch as the last stream finishes.
+    # Open once so the worker cannot race a separate existence check.
+    try:
+        mode=FLAG.read_text().strip()
+    except FileNotFoundError:
         return 'native'
-    mode=FLAG.read_text().strip()
     assert mode in ('separate','gate')
     assert not scheduler.num_spec_tokens
     active=scheduler.running

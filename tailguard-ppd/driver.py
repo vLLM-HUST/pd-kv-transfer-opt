@@ -28,7 +28,9 @@ def local_phase(action):
         yield
         return
     assert action in ('separate','gate')
-    with path.open('x') as f:f.write(action)
+    pending=path.with_suffix('.pending')
+    with pending.open('x') as f:f.write(action)
+    pending.replace(path)
     try:
         yield
     finally:

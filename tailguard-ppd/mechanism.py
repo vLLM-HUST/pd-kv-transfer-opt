@@ -23,7 +23,7 @@ def step_stats(x,ids):
             gap_sum=sum(gaps),excess200=sum(max(0,v-200) for v in gaps)))
     rows=[]
     for group,lo,hi in [('none',0,0),('1-512',1,512),('513-2048',513,2048),
-                        ('2049-4096',2049,4096)]:
+                        ('2049-4096',2049,4096),('4097-4112',4097,4112)]:
         matches=[e for e in costs if lo<=e['prefill']<=hi and e['old']]
         if not matches:continue
         dur=[e['duration'] for e in matches]

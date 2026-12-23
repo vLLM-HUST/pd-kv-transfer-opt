@@ -20,7 +20,7 @@ async def compare(a):
     os.environ['PILOT_LOG']=str(d/'client.jsonl')
     plan=cases(a.salt)
     cfg=dict(mode='correctness',design='numeric',phase=a.phase,lanes=a.lanes,turns=a.turns,
-        salt=a.salt,grouped=True,audit=(ROOT/'audit_pages').is_file())
+        salt=a.salt,grouped=True,isolate_keys=a.isolate_keys,audit=(ROOT/'audit_pages').is_file())
     (d/'config.json').write_text(json.dumps(cfg,indent=2)+'\n')
     start={p:p.stat().st_size for p in ROOT.glob('events-*.jsonl')}
     rows={}
@@ -32,7 +32,7 @@ async def compare(a):
             name,side,seq=plan[j]
             turn,f=seq[k]
             n=a.name+'-'+('ref-' if is_ref else '')+name
-            cache_salt=f'{n}:{k}:no_cache' if is_ref else None
+            cache_salt=f'{n}:{k}:no_cache' if is_ref else (a.name if a.isolate_keys else None)
             why='full_reference' if is_ref else ('first_on_D' if not k else 'test')
             r=await request(client,n,side,turn,k+int(is_ref),f,
                             dict(local=True,why=why,original_k=k),cache_salt=cache_salt)
@@ -66,4 +66,5 @@ if __name__=='__main__':
     p.add_argument('--lanes',type=int,nargs='+',default=[0,1,2,3,8,11])
     p.add_argument('--phase',choices=['native','gate','separate'],default='separate')
     p.add_argument('--turns',type=int,default=2)
+    p.add_argument('--isolate-keys',action='store_true',help='Same input salt as the paired run with a new cache namespace')
     asyncio.run(compare(p.parse_args()))

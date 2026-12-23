@@ -1,0 +1,79 @@
+{
+  "arm": "slack1",
+  "mode": "static",
+  "salt": 391,
+  "reserve": 169,
+  "budget": 4112,
+  "layer": "layer6",
+  "excluded": true,
+  "driver_sha256": "81bec18721fecb724956e8cf9168115cbec2017b3a3e13c4fff3fea621dad1e2",
+  "states": {
+    "done": 38,
+    "failed": 8,
+    "unfinished": 22
+  },
+  "bad": [
+    {
+      "id": "slack1-swe-19-1",
+      "target": 41,
+      "observed": 0,
+      "error": "ValueError"
+    },
+    {
+      "id": "slack1-swe-24-1",
+      "target": 126,
+      "observed": 1,
+      "error": "ValueError"
+    },
+    {
+      "id": "slack1-swe-29-1",
+      "target": 53,
+      "observed": 50,
+      "error": "RuntimeError"
+    },
+    {
+      "id": "slack1-swe-26-1",
+      "target": 53,
+      "observed": 0,
+      "error": "RuntimeError"
+    },
+    {
+      "id": "slack1-swe-11-1",
+      "target": 41,
+      "observed": 0,
+      "error": "RuntimeError"
+    },
+    {
+      "id": "slack1-swe-03-1",
+      "target": 45,
+      "observed": 0,
+      "error": "RuntimeError"
+    },
+    {
+      "id": "slack1-swe-31-1",
+      "target": 41,
+      "observed": 0,
+      "error": "ClientConnectionError"
+    },
+    {
+      "id": "slack1-swe-00-1",
+      "target": 45,
+      "observed": 0,
+      "error": "RuntimeError"
+    }
+  ],
+  "preempt": [
+    {
+      "instance": "D1",
+      "utc": "18:28:31",
+      "request": "cmpl-81c0930778567a83-0-a50fd7ab",
+      "computed": 2048
+    },
+    {
+      "instance": "D1",
+      "utc": "18:28:31",
+      "request": "cmpl-bd102a56711961c9-0-909fa840",
+      "computed": 2680
+    }
+  ]
+}
