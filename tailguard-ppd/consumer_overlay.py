@@ -46,7 +46,7 @@ def digest(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-def overlay(source,out,audit=False,sync=False,boundary=False,cohort=False,holes=False,graphs=False):
+def overlay(source,out,audit=False,sync=False,boundary=False,cohort=False,holes=False,graphs=False,repair=False):
     src=source/'vllm_ascend'
     ref={**REF,**(POOL_REF if audit else {}),**(BREF if boundary else {}),**(MREF if holes else {})}
     assert not out.exists()
@@ -107,6 +107,10 @@ def overlay(source,out,audit=False,sync=False,boundary=False,cohort=False,holes=
             (RUNNER,'batch=self.pilot_batch,requests=pilot_ids)',
              'batch=self.pilot_batch,requests=pilot_ids,graph=self.pilot_graph[0],padded=self.pilot_graph[1])'),
         ])
+    if repair:
+        assert graphs and boundary and sync
+        from repair import consumer_hooks
+        changes.extend(consumer_hooks())
     if holes:
         # Upstream uses a contiguous scan that stops at the first null block.
         # With two-page aligned advances there can be older, non-null states
@@ -161,5 +165,6 @@ if __name__=='__main__':
     p.add_argument('--cohort',action='store_true')
     p.add_argument('--holes',action='store_true')
     p.add_argument('--graphs',action='store_true')
+    p.add_argument('--repair',action='store_true')
     a=p.parse_args()
-    overlay(a.source,a.out,a.audit,a.sync,a.boundary,a.cohort,a.holes,a.graphs)
+    overlay(a.source,a.out,a.audit,a.sync,a.boundary,a.cohort,a.holes,a.graphs,a.repair)

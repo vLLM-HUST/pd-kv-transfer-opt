@@ -41,7 +41,7 @@ def timing(folder, x, a, desc):
                 if i in now:assert counts[i]==req[i]['d']
                 queue[i].append((b,t,batch[i]))
             else:assert batch[i]==1
-        if phase=='separate':
+        if phase in ('separate','pipeline'):
             assert old.issubset(now)
             # The last prompt token uses a decode-sized step. The public API
             # has not seen a single output at the end of the prefill steps.

@@ -101,16 +101,20 @@ def verify_plan(a,x,ref):
             if r['k']>1 or cfg['design']=='cold':
                 dt=(r['start']-l['end'])/NS
                 assert dt>=r['features']['gap']-.005
-        first_local=(m=='all_d' or (m in ('long_cut','long_pd') and seq[0]['input_tokens']-1<4096))
+        first_local=(m=='all_d' or (m in ('long_cut','long_pd','long_repair') and seq[0]['input_tokens']-1<4096))
         assert seq[0]['local']==first_local
     if cfg['design'] in ('smoke','probe'):return
-    assert len(by_lane)==30 and len(plan)==230
     start=cfg.get('start_from','window')
+    assert len(by_lane)==30 and len(plan)==(150 if start=='next5' else 230)
     if start=='window':
         assert sum(v['target_tokens'] for v in vs.values() if v['k'])==11680
     elif start=='origin':
         assert sum(v['target_tokens'] for v in vs.values())==12954
         assert all(v['k']==v['features']['turn'] for v in vs.values())
+    elif start=='next5':
+        assert cfg['original'] and all(len(seq)==5 for seq in by_lane.values())
+        assert sum(v['target_tokens'] for v in vs.values())==17804
+        assert sum(v['input_tokens']for v in vs.values()if not v['k'])==660708
     else:
         raise ValueError(start)
     if not ref:ref.update(plan)
@@ -317,6 +321,12 @@ def main(base=ROOT):
     if plans['origin'] and plans['window']:
         diff={j for (j,k),v in plans['origin'].items() if plans['window'][j,k]!=v}
         assert diff=={8,9,11},diff
+    if plans.get('next5'):
+        # Each new interval starts after that lane's last original request.
+        for (j,k),v in plans['next5'].items():
+            prev=plans['window'][j,7 if j<20 else 6][0]
+            old,turn=prev.rsplit('-',1)
+            assert v[0]==f'{old}-{int(turn)+1+k}'
     serialize(out/'summary.json',data)
     write(out/'requests.csv',detail)
     if numeric:write(out/'before-force.csv',numeric)

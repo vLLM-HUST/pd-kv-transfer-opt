@@ -21,6 +21,15 @@ def landing(n):
     return b if 0<b<n-1 else None
 
 
+def repair_at(n,ctx):
+    """On the first follow-up, only when all of the final complete pages
+    are in the observed prefix. A new 4096-position step should be at stake.
+    No history is requested based on a future turn or its generated text.
+    """
+    b=landing(n)
+    return b if b and ctx>=b>=2*PAGE else None
+
+
 def bytes_if_pd(n,ctx):
     # Two ranks together. Assume previous complete attention pages recoverable.
     return STATE + ATTN*max(0,math.ceil((n-1)/PAGE)-min(n-1,ctx)//PAGE)
@@ -29,7 +38,7 @@ def bytes_if_pd(n,ctx):
 class Live:
     """Requests remain charged to the network until the first streamed token."""
     methods={'spill','append','anchor','heavy','open','local','coin','queue','budget','stall',
-             'boundary','all_d','long_cut','long_pd'}
+             'boundary','all_d','long_cut','long_pd','repair','late_pd','long_repair'}
     def __init__(self,mode,seed=0):
         self.mode=mode
         self.seed=seed
@@ -57,7 +66,7 @@ class Live:
         other=sum(self.wire.values())
         local=k>0
         reason='first' if not k else 'keep'
-        long_only=self.mode in ('long_cut','long_pd')
+        long_only=self.mode in ('long_cut','long_pd','long_repair')
         if not k and (self.mode=='all_d' or (long_only and n-1<2*PAGE)):
             local,reason=True,'first_on_D'
         cut=landing(n) if not k and not local and self.mode in ('boundary','long_cut') else None
@@ -97,6 +106,15 @@ class Live:
                 import hashlib
                 u=int(hashlib.sha256(f'{self.seed}:{lane}:{k}'.encode()).hexdigest()[:8],16)
                 if u < 2**30: local,reason=False,'coin'
+            elif self.mode in ('repair','late_pd','long_repair'):
+                if k==1 and (target:=repair_at(n,ctx)):
+                    local=False
+                    if self.mode=='late_pd':
+                        reason='late_full'
+                    else:
+                        reason='repair'
+                        cut=target
+                        b=STATE
             elif self.mode not in {'local','boundary','all_d','long_cut','long_pd'}:
                 raise ValueError(self.mode)
         steps=math.ceil(suffix/PAGE) if local else int(bool(cut))

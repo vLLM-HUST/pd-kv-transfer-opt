@@ -69,7 +69,7 @@ def run(base=ROOT,selected=None):
             if a not in arms or (selected and a not in selected):continue
             ids={i for i,r in x['rqs'].items() if r['start']>=x['window']}
             rows=decompose(x)
-            assert len(rows)==200
+            assert len(rows)==(120 if x['cfg'].get('start_from')=='next5' else 200)
             detail+=rows
             stats=step_stats(x,ids)
             steps.extend([dict(arm=a,**e) for e in stats])

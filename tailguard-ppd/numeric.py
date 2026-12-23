@@ -12,7 +12,7 @@ import time
 import asyncio
 import argparse
 from driver import ROOT, cases, make_client, request, digest, record
-from placement import landing
+from placement import landing,repair_at
 
 
 def choices(start,rows):
@@ -37,7 +37,7 @@ def choices(start,rows):
 async def run(a):
     assert a.name.startswith('check')
     cfg=dict(mode='correctness',design='numeric',align_file=(ROOT/'align_local').exists(),
-             lanes=a.lanes,salt=a.salt,turns=a.turns,defer=a.defer,boundary=a.boundary,
+             lanes=a.lanes,salt=a.salt,turns=a.turns,defer=a.defer,boundary=a.boundary,repair=a.repair,
              store=(ROOT/'d_store_policy').read_text().strip() if (ROOT/'d_store_policy').is_file() else 'native',
              audit=(ROOT/'audit_pages').is_file())
     base=ROOT/'out'/a.name
@@ -65,6 +65,10 @@ async def run(a):
                 route=dict(local=k>0,why='test' if k else 'first')
                 if not k and a.boundary and (cut:=landing(info['input'])):
                     route.update(cut=cut,why='first_cut')
+                if a.repair and k==1:
+                    cut=repair_at(info['input'],info['context'])
+                    assert cut and not a.boundary
+                    route.update(local=False,cut=cut,why='repair')
                 tested=await request(client,a.name+'-'+name,side,turn,k,info,route)
                 rows[tested['id']]=tested
                 # Mark the independent reference as a local follow-up for the
@@ -93,4 +97,5 @@ if __name__=='__main__':
     p.add_argument('--turns',type=int,default=3)
     p.add_argument('--defer',action='store_true',help='run full references after the session')
     p.add_argument('--boundary',action='store_true')
+    p.add_argument('--repair',action='store_true')
     asyncio.run(run(p.parse_args()))

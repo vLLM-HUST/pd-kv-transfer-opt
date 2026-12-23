@@ -1,0 +1,65 @@
+{
+  "arm": "mcpd",
+  "mode": "pd",
+  "salt": 413,
+  "design": "cold",
+  "profile": "profiles",
+  "original": true,
+  "fresh_turns": false,
+  "rate": 1,
+  "start_from": "window",
+  "phase": "native",
+  "threshold": 512,
+  "wt": 1.0,
+  "wp": 1.0,
+  "hint": 0,
+  "seed": 0,
+  "hold": false,
+  "reserve": 169,
+  "version": 7,
+  "origin": 1798054624053520723,
+  "align_file": true,
+  "store": "native",
+  "consumer_graph": {
+    "cudagraph_mode": "FULL_AND_PIECEWISE",
+    "cudagraph_capture_sizes": [
+      1,
+      2,
+      4,
+      8,
+      16,
+      1024,
+      2048,
+      3072,
+      4096
+    ]
+  },
+  "batched_budget": 4096,
+  "overlay": {
+    "before": {
+      "patch/platform/patch_mamba_block_aligned_split.py": "d7f5e7aafaae88e4a809dbb227cf03d4eceaf9459e151b060b3677d73ffbb0b2",
+      "core/recompute_scheduler.py": "3f12eb8dc19bbbbeb9eb642b5668abb27eea5d3d0d12415bce38a2207bac23d9",
+      "worker/model_runner_v1.py": "4e65e11bd2dddfae3f3a99f57496b2d0da061bb3314e699dca50327053feaa90",
+      "distributed/kv_transfer/kv_pool/ascend_store/pool_worker.py": "edd78b2175af6a3638bc6270ab7aa98c7071ff192d1f621eb2ad626310b16e30",
+      "distributed/kv_transfer/kv_pool/ascend_store/pool_scheduler.py": "edf650926acf51f273c27f454965861817a13b8bcc00389abf2a087310c87595",
+      "distributed/kv_transfer/kv_p2p/mooncake_connector.py": "eab9bba6dae188e7ae742a2e783893a8f7cdc339ca6e6b7b3683c5ef9c1bc4b6",
+      "patch/platform/patch_mamba_manager.py": "c962d7b4f0a1db456384b5e56d8dd5e124952127e7bcca7b9e4a35f11621bf53"
+    },
+    "after": {
+      "patch/platform/patch_mamba_block_aligned_split.py": "08e704295aaeb73a72c6d8894121657f6a1dd6fc4ded573ae69a3254ea036e20",
+      "core/recompute_scheduler.py": "3c86439b514a8c1b2dcfb55a74f1882e889bc2c2184862fa3c288cf73b3081be",
+      "worker/model_runner_v1.py": "49de398d518d45a4d8f4277c3c2306cfe7a075345d2ba2b86243e0afb9213be0",
+      "distributed/kv_transfer/kv_pool/ascend_store/pool_worker.py": "0da78f318c380859fe112af791817cfdd8d6c64a07fe4bd9df5956eb0135eb7b",
+      "distributed/kv_transfer/kv_pool/ascend_store/pool_scheduler.py": "1c8d197e91f3ae72aab9a6f30c21d38834a19b69961d50040c7b6585455f4840",
+      "distributed/kv_transfer/kv_p2p/mooncake_connector.py": "4f30072a14508b3e06a6ce869f60b2286ab8705082203f20ef3c772ace4b41b8",
+      "patch/platform/patch_mamba_manager.py": "82d5d1e96c41413d4d766c1c6d423c3895013ebb0701de451e5f2ef28c774216"
+    }
+  },
+  "source": {
+    "driver.py": "10c299cc305264527d0d76e7ddb0f6e29a1547a32f0681c7f0e44bec851d30f7",
+    "policy.py": "34bfa7b41d3c0e2043feb2a43fc4041e22e9ad220d6db3132e3075deecd3a405",
+    "placement.py": "cf32b0dc6173a1dcf1c883ec658400c9a6e71c1e051cc3a881a344aefc3cd48b",
+    "cohort.py": "b3c9283e6280ad6b43f9e277f17360721ec66d75675275ba0150df6e5b2f5524",
+    "ppd_decision_engine.py": "7c5bccac85a22320e4b230a40ce8ffbe7e6f6b927522f2512cdbfafc18d45e12"
+  }
+}

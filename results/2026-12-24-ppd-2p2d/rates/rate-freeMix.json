@@ -1,0 +1,10 @@
+{
+  "action": "freeMix",
+  "previous": 1,
+  "target": 0,
+  "observed": 0,
+  "start_ns": 1798054963834200133,
+  "verified_ns": 1798054963835373687,
+  "ranks": 4,
+  "scope": "shared KV payload sender"
+}

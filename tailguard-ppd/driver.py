@@ -27,7 +27,7 @@ def local_phase(action):
     if action=='native':
         yield
         return
-    assert action in ('separate','gate')
+    assert action in ('separate','gate','pipeline')
     pending=path.with_suffix('.pending')
     with pending.open('x') as f:f.write(action)
     pending.replace(path)
@@ -71,14 +71,19 @@ class Reservation:
 
 
 def cases(salt, start_from="window"):
-    assert start_from in ("window","origin")
+    assert start_from in ("window","origin","next5")
     sessions = {int(s['session'][-2:]):s for s in json.loads((ROOT/'intervals.json').read_text())}
     plan = []
     for j,i in enumerate(IDS):
         s = dict(sessions[i])
-        s['warmup'] = s['warmup'] if start_from=="window" and j<12 else 0
+        s['warmup'] = s['warmup'] if start_from!="origin" and j<12 else 0
         assert s['decode'] == 'D'+str(j%2)
-        turns = list(islice(history(s), 8 if j<20 else 7))
+        count=8 if j<20 else 7
+        if start_from=='next5':
+            s['warmup']+=count
+            count=5
+        turns = list(islice(history(s), count))
+        assert len(turns)==count and all(len(turn[2])>0 for turn in turns)
         seq, prev = [], []
         for k,turn in enumerate(turns):
             t,x,y,g = turn
@@ -90,7 +95,7 @@ def cases(salt, start_from="window"):
             seq.append((turn,info))
             prev = x+y
         plan.append((s['session'], s['decode'], seq))
-    assert len(plan)==30 and sum(len(e[2]) for e in plan)==230
+    assert len(plan)==30 and sum(len(e[2]) for e in plan)==(150 if start_from=='next5' else 230)
     return plan
 
 
@@ -107,18 +112,22 @@ async def request(client,name,decode,turn,k,info,route,guard=None,cache_salt=Non
             base['cache_salt']=cache_salt
         params = None
         cut=route.get('cut')
+        repair=route['why']=='repair'
         if cut is not None:
             assert not route['local'] and cut==landing(len(ids))
+        if repair:
+            assert cut and k==1 and info['context']>=cut
         if not route['local']:
             params = dict(do_remote_decode=True,do_remote_prefill=False,remote_engine_id=None,
                           remote_block_ids=None,remote_host=None,remote_port=None)
+            if repair:params['repair_end']=cut
             # The P worker removes the last prompt element. On a split the
             # extra element is the known next input, not a generated output.
             dummy = ids[cut:cut+1] if cut else out[:1]
             prefill = dict(base,max_tokens=1,min_tokens=1,stream=False,kv_transfer_params=params,
                            teacher_forcing_token_ids=dummy)
             if cut:
-                prefill['prompt']=ids[:cut+1]
+                prefill['prompt']=ids[:cut if repair else cut+1]
                 row['p_digest']=digest(prefill['prompt'])
             async with client.post("http://"+os.environ["PILOT_P_HOST"] + (":44871" if decode=="D0" else ":44872")+"/v1/completions",json=prefill) as resp:
                 resp.raise_for_status()
@@ -131,6 +140,7 @@ async def request(client,name,decode,turn,k,info,route,guard=None,cache_salt=Non
                 if cut:
                     assert list(map(len,params['remote_block_ids']))==[cut//2048,1,1,1]
                     params['prefix_boundary']=cut
+                    if repair:params['repair_end']=cut
         url = f"http://127.0.0.1:{45871+int(decode[1])}/v1/completions"
         if route.get('whole_site')=='P':
             assert route['local'] and params is None
@@ -205,7 +215,9 @@ async def run(a):
         assert a.original and a.mode=='whole_p' and a.design=='probe' and a.arm.startswith('check')
     if whole:
         assert a.design in ('cold','probe') and a.phase=='native' and a.reserve
-    if a.phase!='native':
+    if a.phase=='pipeline':
+        assert not whole and a.design in ('cold','probe','warm','smoke')
+    elif a.phase!='native':
         assert a.mode=='all_d' or (a.mode in ('boundary','static') and a.design!='cold')
     d=ROOT/'out'/a.arm
     d.mkdir(parents=True,exist_ok=False)
@@ -291,8 +303,8 @@ if __name__=='__main__':
     p.add_argument('--original',action='store_true',help='Unchanged token IDs, new vLLM cache_salt per run')
     p.add_argument('--fresh-turns',action='store_true',help='No prefix reuse, P correctness reference only')
     p.add_argument('--rate',type=int,default=1,choices=(0,1,5,10),help='Expected shared sender rate, checked offline')
-    p.add_argument('--start-from',choices=['window','origin'],default='window')
-    p.add_argument('--phase',choices=['native','gate','separate'],default='native')
+    p.add_argument('--start-from',choices=['window','origin','next5'],default='window')
+    p.add_argument('--phase',choices=['native','gate','separate','pipeline'],default='native')
     p.add_argument('--threshold',default=512,type=int)
     p.add_argument('--wt',default=1.,type=float)
     p.add_argument('--wp',default=1.,type=float)

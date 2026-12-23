@@ -17,9 +17,15 @@ def decide(scheduler):
         mode=FLAG.read_text().strip()
     except FileNotFoundError:
         return 'native'
-    assert mode in ('separate','gate')
+    assert mode in ('separate','gate','pipeline')
     assert not scheduler.num_spec_tokens
     active=scheduler.running
+    if mode=='pipeline':
+        if any(r.num_computed_tokens>=r.num_prompt_tokens for r in active):
+            return 'join'
+        if active and all(r.num_computed_tokens==r.num_prompt_tokens-1 for r in active):
+            return 'join'
+        return 'fill'
     if any(r.num_computed_tokens>=r.num_prompt_tokens for r in active):
         return 'drain'
     if mode=='gate':
@@ -32,12 +38,32 @@ def decide(scheduler):
 
 
 def clip(stage,request,computed,tokens):
-    if stage!='park' or not tokens:
+    if stage not in ('park','fill') or not tokens:
         return tokens
     assert not request.has_encoder_inputs and not request.num_preemptions
     assert not (getattr(request,'kv_transfer_params',None) or {}).get('do_remote_prefill')
     assert computed<request.num_prompt_tokens
     return min(tokens,request.num_prompt_tokens-1-computed)
+
+
+def select(stage,request,running):
+    """A receipt of h(N-1) needs just one last input. A partial repair
+    must wait like a fresh local prompt. Remote reads may start in either
+    phase because they consume no forward positions on the requesting D.
+    Returning False leaves the request in the native skipped-waiting queue.
+    """
+    if stage not in ('fill','join'):
+        return stage,True
+    if (request.kv_transfer_params or {}).get('do_remote_prefill'):
+        return stage,True
+    single=request.num_computed_tokens == request.num_prompt_tokens-1
+    if stage=='join':
+        return stage,single
+    if not single:
+        return stage,True
+    if not running:
+        return 'join',True
+    return stage,False
 
 
 def hooks(path):
@@ -52,6 +78,7 @@ def hooks(path):
     top='        self.current_step += 1'
     admit='            while (self.waiting or self.skipped_waiting) and token_budget > 0:'
     ev='free_blocks=self.kv_cache_manager.block_pool.get_num_free_blocks(),'
+    allow='                if not self._can_admit_waiting_request(request):'
     return [(path,top,top+'\n        import cohort\n        stream_stage = cohort.decide(self)'),
             (path,run,run+"""
             num_new_tokens = cohort.clip(stream_stage, request, request.num_computed_tokens, num_new_tokens)"""),
@@ -60,4 +87,6 @@ def hooks(path):
             (path,admit,admit+"""
                 if stream_stage == "drain":
                     break"""),
+            (path,allow,"""                stream_stage, may_start = cohort.select(stream_stage, request, self.running)
+                if not may_start or not self._can_admit_waiting_request(request):"""),
             (path,ev,ev+' stream_stage=stream_stage,')]

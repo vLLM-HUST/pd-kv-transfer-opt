@@ -1,0 +1,10 @@
+{
+  "action": "startMix",
+  "previous": 1,
+  "target": 1,
+  "observed": 1,
+  "start_ns": 1798054675768042316,
+  "verified_ns": 1798054675768076817,
+  "ranks": 4,
+  "scope": "shared KV payload sender"
+}

@@ -90,6 +90,10 @@ def process(d,prior,checks):
                 ttft_ms=mean((v['tokens'][0]-v['start'])/1e6 for v in subset),
                 tpot_ms=mean((v['end']-v['tokens'][0])/1e6/(v['target_tokens']-1) for v in subset if v['target_tokens']>1),
                 itl_p99=quant(g,.99),gap200=sum(x>200 for x in g),
+                itl_max=max(g),to_p=sum(r['input_tokens'] for r in subset if r['whole_site']=='P'),
+                from_p=sum(r['target_tokens'] for r in subset if r['whole_site']=='P'),
+                ttft10_gap200=sum(r['tokens'][0]-r['start']<=10*NS and
+                    all(y-x<=200000000 for x,y in zip(r['tokens'],r['tokens'][1:])) for r in subset),
                 req200=sum(any(y-x>200000000 for x,y in zip(v['tokens'],v['tokens'][1:])) for v in subset),
                 gate_ms=mean((v['d_submit']-v['d_eligible'])/1e6 for v in subset))
         yield dict(arm=a,design=c['design'],site='all',**stats(vs))

@@ -1,0 +1,13 @@
+id,executor,n,k,full,cached,different
+checksitekeep-swe-04-30,P0,75,0,50362,50362,0
+checksitekeep-swe-04-31,P0,97,1,50822,1670,0
+checksitekeep-swe-04-32,P0,64,2,51110,1958,0
+checksitekeep-swe-05-80,P1,97,0,78548,78548,0
+checksitekeep-swe-05-81,P1,84,1,79226,1402,1
+checksitekeep-swe-05-82,P1,66,2,79369,1545,0
+checksitekeep-swe-16-0,P0,75,0,3084,3084,0
+checksitekeep-swe-16-1,P0,42,1,3680,1632,0
+checksitekeep-swe-16-2,P0,69,2,4017,1969,0
+checksitekeep-swe-29-0,P1,41,0,2374,2374,1
+checksitekeep-swe-29-1,P1,53,1,2926,878,0
+checksitekeep-swe-29-2,P1,49,2,3022,974,0

@@ -14,6 +14,7 @@ def verify(d,a,x):
     for obj in read(d/a/'extra.json'):
         i,j=obj['test'],obj['ref']
         u=x['rqs'][i]
+        if x['cfg'].get('repair') and not u['k']:continue
         assert x['rqs'][j]['d']==u['n']
         for k in (0,1):
             s=state[i,k];t=state[j,k]
@@ -31,7 +32,8 @@ def verify(d,a,x):
 def run():
     rows=[]
     for d in batches():
-        matches=[a for a in read(d/'D.json')['arms'] if read(d/a/'config.json').get('boundary')]
+        matches=[a for a in read(d/'D.json')['arms'] if
+                 any(read(d/a/'config.json').get(k) for k in ('boundary','repair'))]
         if not matches:continue
         data=load(d)
         for a in matches:rows.extend(verify(d,a,data[a]))
