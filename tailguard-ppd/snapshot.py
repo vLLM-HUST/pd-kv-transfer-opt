@@ -44,7 +44,11 @@ def snapshot(role, batch, names):
                 if 'id' not in v:
                     continue
                 assert v['state']=='done' and v['id'] not in spec['ids']
-                spec['ids'][v['id']]=v['d_id']
+                if v.get('whole_site')=='P':
+                    assert 'p_id' not in v and v['local']
+                    spec['P'].append([v['id'],v['d_id']])
+                else:
+                    spec['ids'][v['id']]=v['d_id']
                 if 'p_id' in v:
                     spec['P'].append([v['id'],v['p_id']])
                 spec['lo']=min(spec['lo'],v['start'])

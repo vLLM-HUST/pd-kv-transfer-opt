@@ -129,6 +129,9 @@ async def request(client,name,decode,turn,k,info,route,guard=None,cache_salt=Non
                     assert list(map(len,params['remote_block_ids']))==[cut//2048,1,1,1]
                     params['prefix_boundary']=cut
         url = f"http://127.0.0.1:{45871+int(decode[1])}/v1/completions"
+        if route.get('whole_site')=='P':
+            assert route['local'] and params is None
+            url="http://"+os.environ["PILOT_P_HOST"] + (":44871" if decode=="D0" else ":44872")+"/v1/completions"
         payload = dict(base,max_tokens=len(out),min_tokens=len(out),stream=True,
                        teacher_forcing_token_ids=out)
         if params is not None:
@@ -180,6 +183,9 @@ def make_client(total=420):
 
 async def run(a):
     assert not (ROOT/'local_phase').exists()
+    whole=a.mode in ('replicas','mirror','whole_p')
+    if whole:
+        assert a.design in ('cold','probe') and a.phase=='native' and a.reserve
     if a.phase!='native':
         assert a.mode=='all_d' or (a.mode in ('boundary','static') and a.design!='cold')
     d=ROOT/'out'/a.arm
@@ -209,15 +215,20 @@ async def run(a):
             ['driver.py','policy.py','placement.py','cohort.py','ppd_decision_engine.py'] if (ROOT/f).exists()}
         (d/'config.json').write_text(json.dumps(metadata,indent=2)+'\n')
         completed=[]
-        gates={d:Reservation(a.reserve) if a.reserve else None for d in ('D0','D1')}
+        gates={d:Reservation(a.reserve) if a.reserve else None for d in ('D0','D1','P0','P1')}
         async def issue(j,k):
             s,side,seq=plan[j]
             turn,info=seq[k]
-            if live:
+            server=side
+            if whole:
+                role='P' if (a.mode=='whole_p' or info['lane']//2%2==int(a.mode=='replicas')) else 'D'
+                server=role+side[1]
+                decision=dict(local=True,why='replica',whole_site=role,executor=server)
+            elif live:
                 decision=live.decide(info,side,k)
             else:
                 decision=router.decide(info,side,k)
-            v=await request(client,a.arm+'-'+s,side,turn,k,info,decision,gates[side],live=live)
+            v=await request(client,a.arm+'-'+s,side,turn,k,info,decision,gates[server],live=live)
             completed.append(v)
             if len(completed)%20==0:
                 print(a.arm,len(completed),round((time.time_ns()-begin)/1e9,2),flush=True)

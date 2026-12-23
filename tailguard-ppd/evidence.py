@@ -58,8 +58,17 @@ def payload(e):
     return sum(e[k] for k in ('attention','conv','recurrent'))
 
 
-def batches(base=ROOT):
-    return sorted(f.parent for f in (base/'raw').glob('*/D.sha256') if f.with_name('P.sha256').exists())
+def batches(base=ROOT,*,whole=False):
+    # Whole-request dispatch has no PD connector and a different join: a P
+    # worker can generate the entire response. Verified by replicas.py.
+    selected=[]
+    for f in (base/'raw').glob('*/D.sha256'):
+        if not f.with_name('P.sha256').exists():continue
+        modes={read(f.parent/a/'config.json')['mode'] in ('replicas','whole_p','mirror')
+               for a in read(f.parent/'D.json')['arms']}
+        assert len(modes)==1
+        if whole in modes:selected.append(f.parent)
+    return sorted(selected)
 
 
 def check(folder):
