@@ -47,7 +47,7 @@ def verify_cal(arm,x,ref):
         v=ref['turn'+str(k+1)]
         for key in ('ttft_ms','tpot_ms'):
             assert math.isclose(mean(r[key] for r in req),v['avg_'+key])
-    assert all(r['rate']==1 for r in x['rqs'].values() if not r['local'])
+    assert all(r['rate']==ref.get('rate',1) for r in x['rqs'].values() if not r['local'])
 
 
 def verify_numeric(x,pairs):
@@ -77,6 +77,7 @@ def verify_plan(a,x,ref):
     for i,v in vs.items():
         assert v['id'].startswith(a+'-')
         f=v['features']
+        if cfg.get('original'):assert f['original']==v['digest']
         assert f['append']+f['context']==v['input_tokens']
         j,k=f['lane'],v['k']
         assert v['decode']=='D'+str(j%2)

@@ -83,7 +83,8 @@ def cases(salt, start_from="window"):
         for k,turn in enumerate(turns):
             t,x,y,g = turn
             sha = digest(x)
-            x[1] = salt
+            if salt is not None:
+                x[1] = salt
             info = features(x, prev, y)
             info.update(lane=j, original=sha, gap=g, turn=t)
             seq.append((turn,info))
@@ -183,6 +184,20 @@ def make_client(total=420):
         read_bufsize=8*1024**2,timeout=aiohttp.ClientTimeout(total=total))
 
 
+def runtime():
+    """Public engine settings only. The actual rate is taken from each sender."""
+    graphs=[];budgets=[]
+    for inst in ('D0','D1'):
+        argv=json.loads((ROOT/(inst+'.json')).read_text())
+        graphs.append(json.loads(argv[argv.index('--compilation-config')+1]))
+        budgets.append(int(argv[argv.index('--max-num-batched-tokens')+1]))
+    assert graphs[0]==graphs[1] and budgets[0]==budgets[1]
+    v=dict(consumer_graph=graphs[0],batched_budget=budgets[0])
+    if (ROOT/'deployment.json').is_file():
+        v['overlay']=json.loads((ROOT/'deployment.json').read_text())
+    return v
+
+
 async def run(a):
     assert not (ROOT/'local_phase').exists()
     whole=a.mode in ('replicas','mirror','whole_p')
@@ -192,7 +207,7 @@ async def run(a):
         assert a.mode=='all_d' or (a.mode in ('boundary','static') and a.design!='cold')
     d=ROOT/'out'/a.arm
     d.mkdir(parents=True,exist_ok=False)
-    plan = cases(a.salt,a.start_from)
+    plan = cases(None if a.original else a.salt,a.start_from)
     if a.design=='smoke':
         plan=[(s,side,t[:3]) for s,side,t in plan[:4]]
     if a.design=='probe':
@@ -202,16 +217,9 @@ async def run(a):
     async with make_client() as client:
         router=Route(a.mode,ROOT/a.profile,a.wt,a.wp,a.hint,a.threshold)
         live=Live(a.mode,a.seed) if a.mode in Live.methods else None
-        metadata=dict(vars(a),version=6,origin=router.start,align_file=(ROOT/'align_local').exists(),
+        metadata=dict(vars(a),version=7,origin=router.start,align_file=(ROOT/'align_local').exists(),
                       store=(ROOT/'d_store_policy').read_text().strip() if (ROOT/'d_store_policy').is_file() else 'native')
-        graphs=[];budgets=[]
-        for inst in ('D0','D1'):
-            argv=json.loads((ROOT/(inst+'.json')).read_text())
-            graphs.append(json.loads(argv[argv.index('--compilation-config')+1]))
-            budgets.append(int(argv[argv.index('--max-num-batched-tokens')+1]))
-        assert graphs[0]==graphs[1] and budgets[0]==budgets[1]
-        metadata['batched_budget']=budgets[0]
-        metadata['consumer_graph']=graphs[0]
+        metadata.update(runtime())
         assert not (ROOT/'audit_pages').exists()
         metadata["source"]={f:hashlib.sha256((ROOT/f).read_bytes()).hexdigest() for f in
             ['driver.py','policy.py','placement.py','cohort.py','ppd_decision_engine.py'] if (ROOT/f).exists()}
@@ -230,7 +238,8 @@ async def run(a):
                 decision=live.decide(info,side,k)
             else:
                 decision=router.decide(info,side,k)
-            v=await request(client,a.arm+'-'+s,side,turn,k,info,decision,gates[server],live=live)
+            key=f'swe:{a.arm}:{a.salt}' if a.original else None
+            v=await request(client,a.arm+'-'+s,side,turn,k,info,decision,gates[server],cache_salt=key,live=live)
             completed.append(v)
             if len(completed)%20==0:
                 print(a.arm,len(completed),round((time.time_ns()-begin)/1e9,2),flush=True)
@@ -276,6 +285,8 @@ if __name__=='__main__':
     p.add_argument('salt',type=int)
     p.add_argument('--design',choices=['cold','warm','smoke','probe'],default='warm')
     p.add_argument('--profile',default='profiles')
+    p.add_argument('--original',action='store_true',help='Unchanged token IDs, new vLLM cache_salt per run')
+    p.add_argument('--rate',type=int,default=1,choices=(0,1,5,10),help='Expected shared sender rate, checked offline')
     p.add_argument('--start-from',choices=['window','origin'],default='window')
     p.add_argument('--phase',choices=['native','gate','separate'],default='native')
     p.add_argument('--threshold',default=512,type=int)

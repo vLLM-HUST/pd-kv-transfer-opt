@@ -46,7 +46,7 @@ def digest(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-def overlay(source,out,audit=False,sync=False,boundary=False,cohort=False,holes=False):
+def overlay(source,out,audit=False,sync=False,boundary=False,cohort=False,holes=False,graphs=False):
     src=source/'vllm_ascend'
     ref={**REF,**(POOL_REF if audit else {}),**(BREF if boundary else {}),**(MREF if holes else {})}
     assert not out.exists()
@@ -98,6 +98,15 @@ def overlay(source,out,audit=False,sync=False,boundary=False,cohort=False,holes=
     if cohort:
         from cohort import hooks
         changes.extend(hooks(SCHED))
+    if graphs:
+        assert audit
+        # Read the actual descriptor, not the requested CLI configuration.
+        changes.extend([
+            (RUNNER,'num_encoder_reqs=len(scheduler_output.scheduled_encoder_inputs),\n                )',
+             'num_encoder_reqs=len(scheduler_output.scheduled_encoder_inputs),\n                )\n                self.pilot_graph = (cudagraph_mode.name, int(batch_desc.num_tokens))'),
+            (RUNNER,'batch=self.pilot_batch,requests=pilot_ids)',
+             'batch=self.pilot_batch,requests=pilot_ids,graph=self.pilot_graph[0],padded=self.pilot_graph[1])'),
+        ])
     if holes:
         # Upstream uses a contiguous scan that stops at the first null block.
         # With two-page aligned advances there can be older, non-null states
@@ -151,5 +160,6 @@ if __name__=='__main__':
     p.add_argument('--boundary',action='store_true')
     p.add_argument('--cohort',action='store_true')
     p.add_argument('--holes',action='store_true')
+    p.add_argument('--graphs',action='store_true')
     a=p.parse_args()
-    overlay(a.source,a.out,a.audit,a.sync,a.boundary,a.cohort,a.holes)
+    overlay(a.source,a.out,a.audit,a.sync,a.boundary,a.cohort,a.holes,a.graphs)

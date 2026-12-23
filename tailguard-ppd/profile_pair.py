@@ -10,7 +10,7 @@ import random
 from statistics import mean
 import time
 
-from driver import ROOT, features, make_client, request
+from driver import ROOT, features, make_client, request, runtime
 try:
     from upstream.ppd_decision_engine import T2_WORKLOAD_CONFIGS, QPS_POINTS
 except ModuleNotFoundError:
@@ -40,7 +40,7 @@ def metrics(records):
     return dict(avg_ttft_ms=mean(ttft),avg_tpot_ms=mean(tpot),count=len(records))
 
 
-async def endpoint(client, name, workload, q, seed, local, salt, shape, context, dest):
+async def endpoint(client, name, workload, q, seed, local, salt, shape, context, dest, rate, original):
     d=ROOT/'out'/name
     d.mkdir(parents=True,exist_ok=False)
     os.environ['PILOT_LOG']=str(d/'client.jsonl')
@@ -53,7 +53,7 @@ async def endpoint(client, name, workload, q, seed, local, salt, shape, context,
         for k,(ni,no) in enumerate((context,shape)):
             x=history+sample(ni,seed*1000+j*5+2*k)
             y=sample(no,seed*1000+j*5+2*k+1)
-            x[1]=salt
+            if not original:x[1]=salt
             f=features(x,history,y)
             f.update(lane=j,arrival=t)
             seq.append(((k,x,y,0.),f))
@@ -62,14 +62,15 @@ async def endpoint(client, name, workload, q, seed, local, salt, shape, context,
     cfg='2P_2pD' if local else '2P_2D'
     settings=dict(config=cfg,workload=workload,qps=q,seed=seed,salt=salt,
                   t1=context,t2=shape,arrival=times,mode='profile',dest=dest,
-                  align_file=(ROOT/'align_local').exists())
+                  rate=rate,original=original,align_file=(ROOT/'align_local').exists(),**runtime())
     (d/'config.json').write_text(json.dumps(settings,indent=2)+'\n')
     async def pair(j):
         await asyncio.sleep(max(0.,times[j]-(time.monotonic()-start)))
         rows=[]
         for k,(turn,f) in enumerate(plan[j]):
             r=await request(client,name+'-cal-'+str(j),'D'+str(j%2),turn,k,f,
-                            dict(local=bool(k and local),why='profile' if k else 'first'))
+                            dict(local=bool(k and local),why='profile' if k else 'first'),
+                            cache_salt=f'cal:{name}:{salt}' if original else None)
             rows.append(r)
         return rows
     start=time.monotonic()
@@ -101,7 +102,7 @@ async def run(a):
             for local in endpoints:
                 name=a.batch+str(idx)+('D' if local else 'P')
                 results[local]=await endpoint(client,name,label,q,seed,local,
-                    a.salt+idx*2+int(local),[shape['input'],shape['output']],context,a.dest)
+                    a.salt+idx*2+int(local),[shape['input'],shape['output']],context,a.dest,a.rate,a.original)
                 await asyncio.sleep(1)
             for obj in results.values():
                 target=p/obj["config"]/f'{obj["config"]}_{label}_{q}.json'
@@ -121,6 +122,8 @@ if __name__=='__main__':
     ap.add_argument('salt',type=int)
     ap.add_argument('--seed',type=int,default=112)
     ap.add_argument('--reverse',action='store_true')
+    ap.add_argument('--original',action='store_true')
+    ap.add_argument('--rate',type=int,choices=(0,1,5,10),default=1)
     ap.add_argument('--dest',default='profiles')
     ap.add_argument('--ctx',choices=('large','small'),default='large')
     asyncio.run(run(ap.parse_args()))
