@@ -14,6 +14,7 @@ from contextlib import contextmanager
 from replay import digest, history, record, ROOT, MODEL
 from policy import features, Route
 from placement import Live,landing
+from delayed import Delayed
 
 
 IDS = [16,29,17,14,20,25,12,15,4,21,9,5,23,10,30,24,28,19,1,7,2,31,6,26,8,11,18,3,27,0]
@@ -27,7 +28,7 @@ def local_phase(action):
     if action=='native':
         yield
         return
-    assert action in ('separate','gate','pipeline')
+    assert action in ('separate','gate','pipeline','priority','small')
     pending=path.with_suffix('.pending')
     with pending.open('x') as f:f.write(action)
     pending.replace(path)
@@ -106,13 +107,20 @@ async def request(client,name,decode,turn,k,info,route,guard=None,cache_salt=Non
                digest=digest(ids),target_sha=digest(out),start=time.time_ns(),tokens=[],k=k,features=info,**route)
     reserved=0
     try:
+        if isinstance(live,Delayed):
+            assert guard and not route
+            reserved=await guard.reserve(row)
+            row['reserved']=time.time_ns()
+            route=await live.admit(k,info,decode)
+            row.update(route)
         base = dict(model=MODEL,prompt=ids,temperature=0,ignore_eos=True,
                     return_token_ids=True,teacher_forcing_request_id=rid)
         if cache_salt is not None:
             base['cache_salt']=cache_salt
         params = None
         cut=route.get('cut')
-        repair=route['why']=='repair'
+        borrow=route['why']=='borrow'
+        repair=route['why'] in ('repair','borrow')
         if cut is not None:
             assert not route['local'] and cut==landing(len(ids))
         if repair:
@@ -120,14 +128,14 @@ async def request(client,name,decode,turn,k,info,route,guard=None,cache_salt=Non
         if not route['local']:
             params = dict(do_remote_decode=True,do_remote_prefill=False,remote_engine_id=None,
                           remote_block_ids=None,remote_host=None,remote_port=None)
-            if repair:params['repair_end']=cut
+            if repair:params['borrow_at' if borrow else 'repair_end']=cut
             # The P worker removes the last prompt element. On a split the
             # extra element is the known next input, not a generated output.
             dummy = ids[cut:cut+1] if cut else out[:1]
             prefill = dict(base,max_tokens=1,min_tokens=1,stream=False,kv_transfer_params=params,
                            teacher_forcing_token_ids=dummy)
             if cut:
-                prefill['prompt']=ids[:cut if repair else cut+1]
+                prefill['prompt']=ids[:cut if repair and not borrow else cut+1]
                 row['p_digest']=digest(prefill['prompt'])
             async with client.post("http://"+os.environ["PILOT_P_HOST"] + (":44871" if decode=="D0" else ":44872")+"/v1/completions",json=prefill) as resp:
                 resp.raise_for_status()
@@ -149,7 +157,7 @@ async def request(client,name,decode,turn,k,info,route,guard=None,cache_salt=Non
                        teacher_forcing_token_ids=out)
         if params is not None:
             payload['kv_transfer_params']=params
-        if guard is not None:
+        if guard is not None and not reserved:
             reserved=await guard.reserve(row)
         row["d_submit"] = time.time_ns()
         generated = []
@@ -165,14 +173,16 @@ async def request(client,name,decode,turn,k,info,route,guard=None,cache_salt=Non
                 for choice in msg["choices"]:
                     chunk = choice.get("token_ids") or []
                     if chunk and not row["tokens"] and live:
-                        live.first(info["lane"],k)
+                        t=live.first(info["lane"],k)
+                        if t is not None:row["notice"]=t
                     row["tokens"].extend([time.time_ns()]*len(chunk))
                     generated.extend(chunk)
         if generated != out:
             raise ValueError(("target mismatch",len(generated),len(out)))
         row["state"]="done"
         if live:
-            live.finish(info["lane"],k)
+            t=live.finish(info["lane"],k)
+            if t is not None:row["finished"]=t
         return row
     except asyncio.CancelledError:
         row["state"]="unfinished"
@@ -215,7 +225,7 @@ async def run(a):
         assert a.original and a.mode=='whole_p' and a.design=='probe' and a.arm.startswith('check')
     if whole:
         assert a.design in ('cold','probe') and a.phase in ('native','separate') and a.reserve
-    if a.phase=='pipeline':
+    if a.phase in ('pipeline','priority','small'):
         assert not whole and a.design in ('cold','probe','warm','smoke')
     elif a.phase!='native' and not whole:
         assert a.mode=='all_d' or (a.mode in ('boundary','static') and a.design!='cold')
@@ -231,12 +241,15 @@ async def run(a):
     async with make_client() as client:
         router=Route(a.mode,ROOT/a.profile,a.wt,a.wp,a.hint,a.threshold)
         live=Live(a.mode,a.seed) if a.mode in Live.methods else None
+        if a.mode in Delayed.methods:
+            assert a.phase=='pipeline' and a.rate==1 and a.design=='cold' and a.reserve
+            live=Delayed(a.mode)
         metadata=dict(vars(a),version=7,origin=router.start,align_file=(ROOT/'align_local').exists(),
                       store=(ROOT/'d_store_policy').read_text().strip() if (ROOT/'d_store_policy').is_file() else 'native')
         metadata.update(runtime())
         assert not (ROOT/'audit_pages').exists()
         metadata["source"]={f:hashlib.sha256((ROOT/f).read_bytes()).hexdigest() for f in
-            ['driver.py','policy.py','placement.py','cohort.py','ppd_decision_engine.py'] if (ROOT/f).exists()}
+            ['driver.py','policy.py','placement.py','cohort.py','delayed.py','ppd_decision_engine.py'] if (ROOT/f).exists()}
         (d/'config.json').write_text(json.dumps(metadata,indent=2)+'\n')
         completed=[]
         gates={d:Reservation(a.reserve) if a.reserve else None for d in ('D0','D1','P0','P1')}
@@ -248,6 +261,8 @@ async def run(a):
                 role='P' if (a.mode=='whole_p' or info['lane']//2%2==int(a.mode=='replicas')) else 'D'
                 server=role+side[1]
                 decision=dict(local=True,why='replica',whole_site=role,executor=server)
+            elif isinstance(live,Delayed):
+                decision={}
             elif live:
                 decision=live.decide(info,side,k)
             else:
@@ -304,7 +319,7 @@ if __name__=='__main__':
     p.add_argument('--fresh-turns',action='store_true',help='No prefix reuse, P correctness reference only')
     p.add_argument('--rate',type=int,default=1,choices=(0,1,5,10),help='Expected shared sender rate, checked offline')
     p.add_argument('--start-from',choices=['window','origin','next5'],default='window')
-    p.add_argument('--phase',choices=['native','gate','separate','pipeline'],default='native')
+    p.add_argument('--phase',choices=['native','gate','separate','pipeline','priority','small'],default='native')
     p.add_argument('--threshold',default=512,type=int)
     p.add_argument('--wt',default=1.,type=float)
     p.add_argument('--wp',default=1.,type=float)

@@ -27,7 +27,7 @@ def per_side(x, req, d, z):
     busy=area([u for v in steps.values() for u in v])
     streams=[(r['first'],r['last']) for r in sub.values()]
     inflight=[(vs[i]['d_submit'],r['end']) for i,r in sub.items()]
-    waiting=[(vs[i].get('d_eligible',vs[i]['d_submit']),vs[i]['d_submit']) for i in sub]
+    waiting=[(vs[i].get('d_eligible',vs[i]['d_submit']),vs[i].get('reserved',vs[i]['d_submit'])) for i in sub]
     overlap=sum(area(v) for v in steps.values())-busy
     pending=[(r['queued'],r['ready']) for r in sub.values() if r['queued']]
     def occ(iv):

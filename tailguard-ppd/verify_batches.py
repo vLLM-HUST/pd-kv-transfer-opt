@@ -53,7 +53,10 @@ def release(folder, arms):
             if any(v>=4096 for v in e['scheduled'].values()):z['two_pages']+=1
             if e.get('stream_stage')=='park':
                 assert x['cfg']['phase']=='separate'
-    fields='min_free steps native admit park drain fill join two_pages released release_calls'.split()
+            if e.get('stream_stage')=='small':
+                assert x['cfg']['phase']=='small'
+                assert sum(e['scheduled'].values())<=512
+    fields='min_free steps native admit park drain fill join priority small two_pages released release_calls'.split()
     for (a,stage,d),values in sorted(usage.items()):
         yield dict(arm=a,stage=stage,instance=d,**{k:values[k] for k in fields})
 

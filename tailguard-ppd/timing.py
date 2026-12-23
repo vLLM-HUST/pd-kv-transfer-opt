@@ -64,10 +64,12 @@ def timing(folder, x, a, desc):
         assert q and r['first']==q[-1][1]
         start=v['start']; eligible=v.get('d_eligible',v['d_submit']); submit=v['d_submit']
         first=v['tokens'][0]
-        times=[start,eligible,submit,q[0][0],q[-1][1],first,v['end']]
+        reserved=v.get('reserved',submit)
+        chosen=v.get('chosen',reserved)
+        times=[start,eligible,reserved,chosen,submit,q[0][0],q[-1][1],first,v['end']]
         assert times==sorted(times)
         parts=[(y-x0)/1e6 for x0,y in zip(times,times[1:])]
-        keys=['to_eligible','reservation','to_worker','worker_to_first','to_client','stream']
+        keys=['to_eligible','reservation','to_binding','after_binding','to_worker','worker_to_first','to_client','stream']
         rec={k+'_ms':cost for k,cost in zip(keys,parts,strict=True)}
         assert abs(sum(parts)-r['latency_ms'])<.001
         wait=(q[-1][0]-q[-2][1])/1e6 if len(q)>1 and q[-1][2]==1 else 0.

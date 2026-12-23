@@ -12,7 +12,7 @@ import shutil
 from consumer_overlay import MOON, PLANNER, BREF, POOL_REF, SCHED, digest
 
 
-def producer(source, out):
+def producer(source, out, borrow=False):
     """Opt-in only. Full prompt hits at B must never pretend to contain h(B-1)."""
     base=source/'vllm_ascend';dst=out/'vllm_ascend'
     spec={**BREF,PLANNER:POOL_REF[PLANNER]}
@@ -37,13 +37,34 @@ def producer(source, out):
                 assert prompt_token_len % 2048 == 0
                 token_len = min(token_len, prompt_token_len - 2048)
 """ + pool)]
+    if borrow:
+        # Ask P for B+1 actual input tokens. P can now see a full cached
+        # state at B and pay only a one-token step. Transfer the untouched
+        # B block. The extra output is never exposed as a decoded token.
+        edits[0]=(MOON,hook,edits[0][2].replace(
+            'if "repair_end" in params:',
+            '''if "borrow_at" in params:
+                b = params["borrow_at"]
+                assert b + 1 == len(request.prompt_token_ids) == request.num_prompt_tokens
+                assert b > 0 and b % 2048 == 0 and self.need_truncate
+            elif "repair_end" in params:'''))
+        orig="""        num_prompt_blocks = math.ceil(len(request.prompt_token_ids) / self.block_size)
+        computed_block_ids = self._get_transfer_block_ids(block_ids, len(request.prompt_token_ids))"""
+        edits.append((MOON,orig,"""        boundary = params.get("borrow_at", len(request.prompt_token_ids))
+        num_prompt_blocks = math.ceil(boundary / self.block_size)
+        computed_block_ids = self._get_transfer_block_ids(block_ids, boundary)
+        if params.get("borrow_at"):
+            assert boundary + 1 == len(request.prompt_token_ids)
+            assert request.num_computed_tokens >= boundary
+            assert list(map(len, computed_block_ids)) == [boundary//2048,1,1,1]
+            assert all(b > 0 for group in computed_block_ids for b in group)"""))
     for name,old,new in edits:
         f=dst/name
         s=f.read_text()
         assert s.count(old)==1,(name,old,s.count(old))
         s=s.replace(old,new)
         ast.parse(s);f.write_text(s)
-    obj=dict(before=spec,after={f:digest(dst/f) for f in spec})
+    obj=dict(before=spec,after={f:digest(dst/f) for f in spec},borrow=borrow)
     (out/'manifest.json').write_text(json.dumps(obj,indent=2)+'\n')
     print(obj)
 
@@ -86,5 +107,6 @@ if __name__=='__main__':
     p=argparse.ArgumentParser()
     p.add_argument('source',type=Path)
     p.add_argument('out',type=Path)
+    p.add_argument('--borrow',action='store_true')
     a=p.parse_args()
-    producer(a.source,a.out)
+    producer(a.source,a.out,a.borrow)

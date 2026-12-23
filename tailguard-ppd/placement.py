@@ -38,7 +38,7 @@ def bytes_if_pd(n,ctx):
 class Live:
     """Requests remain charged to the network until the first streamed token."""
     methods={'spill','append','anchor','heavy','open','local','coin','queue','budget','stall',
-             'boundary','all_d','long_cut','long_pd','repair','late_pd','long_repair'}
+             'boundary','all_d','long_cut','long_pd','repair','late_pd','long_repair','borrow'}
     def __init__(self,mode,seed=0):
         self.mode=mode
         self.seed=seed
@@ -106,13 +106,13 @@ class Live:
                 import hashlib
                 u=int(hashlib.sha256(f'{self.seed}:{lane}:{k}'.encode()).hexdigest()[:8],16)
                 if u < 2**30: local,reason=False,'coin'
-            elif self.mode in ('repair','late_pd','long_repair'):
+            elif self.mode in ('repair','late_pd','long_repair','borrow'):
                 if k==1 and (target:=repair_at(n,ctx)):
                     local=False
                     if self.mode=='late_pd':
                         reason='late_full'
                     else:
-                        reason='repair'
+                        reason='borrow' if self.mode=='borrow' else 'repair'
                         cut=target
                         b=STATE
             elif self.mode not in {'local','boundary','all_d','long_cut','long_pd'}:

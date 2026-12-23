@@ -17,9 +17,15 @@ def decide(scheduler):
         mode=FLAG.read_text().strip()
     except FileNotFoundError:
         return 'native'
-    assert mode in ('separate','gate','pipeline')
+    assert mode in ('separate','gate','pipeline','priority','small')
     assert not scheduler.num_spec_tokens
     active=scheduler.running
+    if mode in ('priority','small'):
+        if any(r.num_computed_tokens>=r.num_prompt_tokens for r in active):
+            # Stable order among old streams and among the remaining prompts.
+            active.sort(key=lambda r:r.num_computed_tokens<r.num_prompt_tokens)
+            return mode
+        return 'native'
     if mode=='pipeline':
         if any(r.num_computed_tokens>=r.num_prompt_tokens for r in active):
             return 'join'
@@ -103,3 +109,19 @@ def hooks(path):
             (path,allow,"""                stream_stage, may_start = cohort.select(stream_stage, request, self.running)
                 if not may_start or not self._can_admit_waiting_request(request):"""),
             (path,ev,ev+' stream_stage=stream_stage,')]
+
+
+def cap_hooks(path):
+    # Enable vLLM's existing within-page chunk logic only while the token
+    # budget is below the block size. Save the original threshold every step.
+    start='        token_budget = self.max_num_scheduled_tokens'
+    end='        return scheduler_output\n\n    def _build_kv_connector_meta('
+    return [(path,start,start+"""
+        old_threshold = self.scheduler_config.long_prefill_token_threshold
+        if stream_stage == 'small':
+            assert self.block_size == 2048 and not self.num_spec_tokens
+            token_budget = min(token_budget, 512)
+            self.scheduler_config.long_prefill_token_threshold = token_budget"""),
+            (path,end,"""        if stream_stage == 'small':
+            self.scheduler_config.long_prefill_token_threshold = old_threshold
+"""+end)]

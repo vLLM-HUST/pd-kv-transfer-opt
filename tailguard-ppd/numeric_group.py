@@ -64,7 +64,7 @@ if __name__=='__main__':
     p.add_argument('name')
     p.add_argument('salt',type=int)
     p.add_argument('--lanes',type=int,nargs='+',default=[0,1,2,3,8,11])
-    p.add_argument('--phase',choices=['native','gate','separate'],default='separate')
+    p.add_argument('--phase',choices=['native','gate','separate','pipeline','priority','small'],default='separate')
     p.add_argument('--turns',type=int,default=2)
     p.add_argument('--isolate-keys',action='store_true',help='Same input salt as the paired run with a new cache namespace')
     asyncio.run(compare(p.parse_args()))

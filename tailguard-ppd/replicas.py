@@ -108,7 +108,7 @@ def process(d,prior,checks):
         yield dict(arm=a,design=c['design'],site='all',**stats(vs))
         for ex in sorted({r['executor']for r in vs}):
             yield dict(arm=a,design=c['design'],site=ex,**stats([r for r in vs if r['executor']==ex]))
-    if 'checksitekeep' in names:
+    if any(i.startswith("checksitekeep") for i in names):
         seen_ids=set()
         for e in read(d/'producer-comparison.json'):
             v=seen[e['test']]

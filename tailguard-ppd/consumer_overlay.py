@@ -46,7 +46,7 @@ def digest(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-def overlay(source,out,audit=False,sync=False,boundary=False,cohort=False,holes=False,graphs=False,repair=False):
+def overlay(source,out,audit=False,sync=False,boundary=False,cohort=False,holes=False,graphs=False,repair=False,small=False):
     src=source/'vllm_ascend'
     ref={**REF,**(POOL_REF if audit else {}),**(BREF if boundary else {}),**(MREF if holes else {})}
     assert not out.exists()
@@ -98,6 +98,10 @@ def overlay(source,out,audit=False,sync=False,boundary=False,cohort=False,holes=
     if cohort:
         from cohort import hooks
         changes.extend(hooks(SCHED))
+    if small:
+        assert cohort
+        from cohort import cap_hooks
+        changes.extend(cap_hooks(SCHED))
     if graphs:
         assert audit
         # Read the actual descriptor, not the requested CLI configuration.
@@ -166,5 +170,6 @@ if __name__=='__main__':
     p.add_argument('--holes',action='store_true')
     p.add_argument('--graphs',action='store_true')
     p.add_argument('--repair',action='store_true')
+    p.add_argument('--small',action='store_true')
     a=p.parse_args()
-    overlay(a.source,a.out,a.audit,a.sync,a.boundary,a.cohort,a.holes,a.graphs,a.repair)
+    overlay(a.source,a.out,a.audit,a.sync,a.boundary,a.cohort,a.holes,a.graphs,a.repair,a.small)

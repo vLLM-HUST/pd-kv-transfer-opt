@@ -11,7 +11,7 @@ import json
 import time
 import asyncio
 import argparse
-from driver import ROOT, cases, make_client, request, digest, record
+from driver import ROOT, cases, make_client, request, digest, record,runtime
 from placement import landing,repair_at
 
 
@@ -40,6 +40,7 @@ async def run(a):
              lanes=a.lanes,salt=a.salt,turns=a.turns,defer=a.defer,boundary=a.boundary,repair=a.repair,
              store=(ROOT/'d_store_policy').read_text().strip() if (ROOT/'d_store_policy').is_file() else 'native',
              audit=(ROOT/'audit_pages').is_file())
+    cfg.update(runtime(),borrow=a.borrow,isolated=a.isolate_keys)
     base=ROOT/'out'/a.name
     base.mkdir(parents=True,exist_ok=False)
     (base/'config.json').write_text(json.dumps(cfg,indent=2)+'\n')
@@ -68,8 +69,9 @@ async def run(a):
                 if a.repair and k==1:
                     cut=repair_at(info['input'],info['context'])
                     assert cut and not a.boundary
-                    route.update(local=False,cut=cut,why='repair')
-                tested=await request(client,a.name+'-'+name,side,turn,k,info,route)
+                    route.update(local=False,cut=cut,why='borrow' if a.borrow else 'repair')
+                tested=await request(client,a.name+'-'+name,side,turn,k,info,route,
+                                     cache_salt=(a.name+':test' if a.isolate_keys else None))
                 rows[tested['id']]=tested
                 # Mark the independent reference as a local follow-up for the
                 # shared inference client. original_k records its true position.
@@ -98,4 +100,6 @@ if __name__=='__main__':
     p.add_argument('--defer',action='store_true',help='run full references after the session')
     p.add_argument('--boundary',action='store_true')
     p.add_argument('--repair',action='store_true')
+    p.add_argument('--borrow',action='store_true',help='Use with --repair to reuse cached state at B')
+    p.add_argument('--isolate-keys',action='store_true')
     asyncio.run(run(p.parse_args()))

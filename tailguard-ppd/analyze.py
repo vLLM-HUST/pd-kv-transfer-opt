@@ -12,6 +12,7 @@ import tempfile
 from evidence import ROOT, NS, area, batches, load, quant, read, records, serialize, write
 from policy import Route, classify_workload, classify_context_length, find_nearest_qps
 from placement import Live
+from delayed import Delayed,verify as verify_delayed
 
 
 def profile_tables(base,finished=None):
@@ -101,7 +102,7 @@ def verify_plan(a,x,ref):
             if r['k']>1 or cfg['design']=='cold':
                 dt=(r['start']-l['end'])/NS
                 assert dt>=r['features']['gap']-.005
-        first_local=(m=='all_d' or (m in ('long_cut','long_pd','long_repair') and seq[0]['input_tokens']-1<4096))
+        first_local=(m=='all_d' or m in Delayed.methods or (m in ('long_cut','long_pd','long_repair') and seq[0]['input_tokens']-1<4096))
         assert seq[0]['local']==first_local
     if cfg['design'] in ('smoke','probe'):return
     start=cfg.get('start_from','window')
@@ -123,6 +124,8 @@ def verify_plan(a,x,ref):
 
 def route_check(x,folder):
     c=x['cfg']
+    if c['mode'] in Delayed.methods:
+        return verify_delayed(x)
     if c['mode'] in Live.methods:
         rule=Live(c['mode'],c['seed'])
         ev=sorted((t,phase,i) for i,v in x['vs'].items()
@@ -215,7 +218,7 @@ def summary(a,x,stage):
         d_local=sum(r['d'] for r in local),append_local=sum(r['append'] for r in local),
         d_reused=sum(r['d_reused'] for r in local),
         peak=concurrency(req),inflight=sum(r['end']-r['start'] for r in req)/NS/sec,
-        dt_admit_ms=mean((v['d_submit']-v.get('d_eligible',v['d_submit']))/1e6 for v in vs.values()),
+        dt_admit_ms=mean((v.get('reserved',v['d_submit'])-v.get('d_eligible',v['d_submit']))/1e6 for v in vs.values()),
         reasons=dict(sorted(Counter(v['why'] for v in vs.values()).items())),
         qbins=dict(sorted(Counter(v['qbin'] for v in vs.values() if 'table' in v).items())),
         cap=dict(sorted(Counter(r['rate'] for r in remote).items())))
@@ -316,7 +319,7 @@ def main(base=ROOT):
                     v=x['vs'][i]
                     detail.append(dict(id=i,**{k:a for k,a in r.items() if k!='rx'},
                         qbin=v.get('qbin'),work=v.get('work'),score=v.get('table',{}).get('score'),
-                        gate_ms=(v['d_submit']-v.get('d_eligible',v['d_submit']))/1e6))
+                        gate_ms=(v.get('reserved',v['d_submit'])-v.get('d_eligible',v['d_submit']))/1e6))
     match_prior(base,plans['window'])
     if plans['origin'] and plans['window']:
         diff={j for (j,k),v in plans['origin'].items() if plans['window'][j,k]!=v}

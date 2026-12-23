@@ -102,8 +102,8 @@ def snapshot(role, batch, names):
         # P generation diagnostics: save only paired hashes and positions.
         comparison=[]
         for i in sorted(pre):
-            if not i.startswith('checksitekeep-'):continue
-            j=i.replace('checksitekeep-','checksiteref-',1)
+            if not i.startswith('checksitekeep'):continue
+            j=i.replace('checksitekeep','checksiteref',1)
             (u,v),(r,s)=pre[i].values(),pre[j].values()
             assert u==v and r==s and len(u)==len(r)>0
             comparison.append(dict(test=i,ref=j,n=len(u),
@@ -130,7 +130,8 @@ def snapshot(role, batch, names):
                 fb.extend(line(obj))
     assert len(keys)==2*len(lookup),(len(keys),len(lookup))
     save('feedback-'+role+'.jsonl.gz',gz(bytes(fb)))
-    sources=['host_tcp.py','staging.py','hybrid.py','block_diag.py','launch.py']
+    sources=['host_tcp.py','staging.py','hybrid.py','block_diag.py','launch.py',
+             'cohort.py','repair.py','producer_phase.py','delayed.py']
     if role=='D':
         sources+=['driver.py','policy.py','replay.py','profile_pair.py','ppd_decision_engine.py',
                   'placement.py','numeric.py','state_probe.py','consumer_overlay.py']

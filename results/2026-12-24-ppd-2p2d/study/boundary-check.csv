@@ -17,3 +17,11 @@ checkcut,checkcut-swe-05-81,0,1,79226,1402,,77824,38,38,3,84,0
 checkcut,checkcut-swe-05-81,1,1,79226,1402,,77824,38,38,3,84,0
 checkcut,checkcut-swe-05-82,0,2,79369,1545,,77824,38,38,3,66,0
 checkcut,checkcut-swe-05-82,1,2,79369,1545,,77824,38,38,3,66,0
+checkrepair,checkrepair-swe-04-31,0,1,50822,1670,49152,49152,24,24,0,97,2
+checkrepair,checkrepair-swe-04-31,1,1,50822,1670,49152,49152,24,24,0,97,2
+checkrepair,checkrepair-swe-04-32,0,2,51110,1958,,49152,24,24,0,64,0
+checkrepair,checkrepair-swe-04-32,1,2,51110,1958,,49152,24,24,0,64,0
+checkrepair,checkrepair-swe-05-81,0,1,79226,1402,77824,77824,38,38,0,84,1
+checkrepair,checkrepair-swe-05-81,1,1,79226,1402,77824,77824,38,38,0,84,1
+checkrepair,checkrepair-swe-05-82,0,2,79369,1545,,77824,38,38,0,66,0
+checkrepair,checkrepair-swe-05-82,1,2,79369,1545,,77824,38,38,0,66,0
