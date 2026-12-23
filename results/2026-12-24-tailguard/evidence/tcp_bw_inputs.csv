@@ -1,0 +1,7 @@
+run,model,chunk,seed,prefix,burstiness,rps,sha256
+2026-09-26T032023Z_D_p1_base_N0_random_r0.5,nvidia/Gemma-4-26B-A4B-NVFP4,2560,0,off,1,0.5,74a035463a191492d7511be486d9a147a99b51252011cb9fab054aeb9d181778
+2026-09-26T033937Z_D_p1_best_N0_random_r0.5,nvidia/Gemma-4-26B-A4B-NVFP4,2560,0,off,1,0.5,fe64dd00de1d199dceddcb61ca79a7e7853f227ff04c7d0da5bde88590c74c29
+2026-09-26T035156Z_D_p1_tcfix_5gbit_N0_random_r0.5,nvidia/Gemma-4-26B-A4B-NVFP4,2560,0,off,1,0.5,dc8d43a36baa5685c120ebf9aedc4db2b30d569a56f750c92cd30a0c2e055dd3
+2026-09-26T035546Z_D_p1_tcfix_3gbit_N0_random_r0.5,nvidia/Gemma-4-26B-A4B-NVFP4,2560,0,off,1,0.5,af3cca5f2948c5c9c9ad5488c1e2368b0891264abdb841b90a9e38002b58f524
+2026-09-26T035937Z_D_p1_tcfix_2gbit_N0_random_r0.5,nvidia/Gemma-4-26B-A4B-NVFP4,2560,0,off,1,0.5,92d7f28e43a1ce21cf9f49dccfda67b798c40806b8d4114e6e761e6a030bafad
+2026-09-26T040328Z_D_p1_tcfix_1gbit_N0_random_r0.5,nvidia/Gemma-4-26B-A4B-NVFP4,2560,0,off,1,0.5,e07cbd08a46d5457f2d8eff6dd6714588fdfb4ce6b9b84e482eab0a430ab0be4
