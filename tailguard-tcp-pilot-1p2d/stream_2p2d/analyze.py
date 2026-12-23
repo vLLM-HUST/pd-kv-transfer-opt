@@ -193,7 +193,7 @@ def main(root, out, arms):
         raise RuntimeError("Use Python without -O")
     out.mkdir(parents=True, exist_ok=True)
     c, events = load(root)
-    if (root / "B.csv").exists():
+    if (root / "L.csv").exists() and (root / "B.csv").exists():
         # The first L attempt was mixed-rate and is never a comparison arm.
         if "L" in arms:
             raise ValueError("L is the excluded mixed-rate attempt in this run. Use B and R.")
