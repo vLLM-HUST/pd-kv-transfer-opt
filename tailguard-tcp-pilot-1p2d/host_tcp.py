@@ -17,6 +17,7 @@ from tcp_probe import read, CHUNK
 
 ROOT = Path(os.environ.get("ROOT", "."))
 CLOCK = ROOT / "aggregate.clock"
+MAX_CATCHUP_NS = 2_000_000
 
 
 def event(kind, **fields):
@@ -25,12 +26,26 @@ def event(kind, **fields):
         out.write(json.dumps(row, separators=(",",":"))+"\n")
 
 
+def _deadline(last, now, size, rate, first):
+    # Pay for the first chunk after idle in full. While a stream is backlogged,
+    # absorb scheduling jitter, but never bank more than one chunk or 2 ms.
+    credit = 0 if first else min(MAX_CATCHUP_NS, 8 * CHUNK // rate)
+    return max(last, now - credit) + (8 * size + rate - 1) // rate
+
+
 def send_payload(sock, data, rate):
-    # A single virtual departure clock, shared by both TP ranks and all clients.
-    if rate not in (1,5):
+    """Pace aggregate payload in Gbit/s. Zero explicitly bypasses all pacing."""
+    if rate == 0:
+        for pos in range(0, len(data), CHUNK):
+            sock.sendall(data[pos:pos + CHUNK])
+        return 0
+    if rate not in (1, 5, 10):
         raise ValueError(rate)
     queued_ns = 0
-    with CLOCK.open("a+b") as clock:
+    # Each sender needs a distinct open file description for flock. Never use
+    # O_APPEND: update the fixed slot in place without truncating on every write.
+    CLOCK.touch(exist_ok=True)
+    with CLOCK.open("r+b") as clock:
         for pos in range(0,len(data),CHUNK):
             chunk = data[pos:pos+CHUNK]
             fcntl.flock(clock,fcntl.LOCK_EX)
@@ -39,8 +54,8 @@ def send_payload(sock, data, rate):
                 last = int.from_bytes(clock.read(8),"little")
                 now = time.monotonic_ns()
                 queued_ns += max(0,last-now)
-                due = max(last,now) + (8*len(chunk)+rate-1)//rate
-                clock.truncate(0)
+                due = _deadline(last, now, len(chunk), rate, first=(pos == 0))
+                clock.seek(0)
                 clock.write(due.to_bytes(8,"little"))
                 clock.flush()
             finally:
@@ -129,8 +144,9 @@ def serve(worker):
                 time.sleep(float(os.environ["PILOT_DELAY_MS"])/1000)
                 sock.sendall(struct.pack("!QQQ",*counts.values()))
                 send_start = time.time_ns()
-                queued_ns = send_payload(sock,memoryview(data),int(os.environ["PILOT_GBPS"]))
-                event("sent",send_start=send_start,queued_ns=queued_ns,rank=worker.tp_rank,d2h_start=start,d2h_end=ready,**counts)
+                rate = int(os.environ["PILOT_GBPS"])
+                queued_ns = send_payload(sock,memoryview(data),rate)
+                event("sent",send_start=send_start,rate=rate,queued_ns=queued_ns,rank=worker.tp_rank,d2h_start=start,d2h_end=ready,**counts)
             except Exception:
                 traceback.print_exc()
 
