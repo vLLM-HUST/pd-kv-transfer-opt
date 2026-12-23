@@ -100,7 +100,8 @@ def cases(salt, start_from="window"):
     return plan
 
 
-async def request(client,name,decode,turn,k,info,route,guard=None,cache_salt=None,live=None):
+async def request(client,name,decode,turn,k,info,route,guard=None,cache_salt=None,live=None,
+                  checkpoint='none',prior=0):
     t,ids,out,_ = turn
     rid = f"{name}-{t}"
     row = dict(id=rid,decode=decode,input_tokens=len(ids),target_tokens=len(out),
@@ -118,6 +119,13 @@ async def request(client,name,decode,turn,k,info,route,guard=None,cache_salt=Non
         if cache_salt is not None:
             base['cache_salt']=cache_salt
         params = None
+        options={}
+        if checkpoint!='none':
+            from checkpoint import plan as exact_plan
+            assert cache_salt
+            options=exact_plan(cache_salt+':'+name,ids,info['context'],prior if k==1 or checkpoint=='all' else 0,
+                               not k or checkpoint=='all')
+            row.update({k:v for k,v in options.items() if k.endswith('_end')})
         cut=route.get('cut')
         borrow=route['why']=='borrow'
         repair=route['why'] in ('repair','borrow')
@@ -155,6 +163,9 @@ async def request(client,name,decode,turn,k,info,route,guard=None,cache_salt=Non
             url="http://"+os.environ["PILOT_P_HOST"] + (":44871" if decode=="D0" else ":44872")+"/v1/completions"
         payload = dict(base,max_tokens=len(out),min_tokens=len(out),stream=True,
                        teacher_forcing_token_ids=out)
+        if options:
+            assert 'resume_end' not in options or route['local']
+            params={**(params or {}),**options}
         if params is not None:
             payload['kv_transfer_params']=params
         if guard is not None and not reserved:
@@ -220,6 +231,10 @@ def runtime():
 
 async def run(a):
     assert not (ROOT/'local_phase').exists()
+    if a.checkpoint!='none':
+        assert a.original and a.mode in ('static','all_d') and a.design=='cold'
+        if a.checkpoint=='all':assert a.phase in ('separate','pipeline')
+        else:assert a.mode=='static'
     whole=a.mode in ('replicas','mirror','whole_p')
     if a.fresh_turns:
         assert a.original and a.mode=='whole_p' and a.design=='probe' and a.arm.startswith('check')
@@ -269,7 +284,8 @@ async def run(a):
                 decision=router.decide(info,side,k)
             key=f'swe:{a.arm}:{a.salt}' if a.original else None
             if a.fresh_turns:key+=f':{j}:{k}'
-            v=await request(client,a.arm+'-'+s,side,turn,k,info,decision,gates[server],cache_salt=key,live=live)
+            v=await request(client,a.arm+'-'+s,side,turn,k,info,decision,gates[server],cache_salt=key,live=live,
+                            checkpoint=a.checkpoint,prior=seq[k-1][1]['input']-1 if k else 0)
             completed.append(v)
             if len(completed)%20==0:
                 print(a.arm,len(completed),round((time.time_ns()-begin)/1e9,2),flush=True)
@@ -320,6 +336,7 @@ if __name__=='__main__':
     p.add_argument('--rate',type=int,default=1,choices=(0,1,5,10),help='Expected shared sender rate, checked offline')
     p.add_argument('--start-from',choices=['window','origin','next5'],default='window')
     p.add_argument('--phase',choices=['native','gate','separate','pipeline','priority','small'],default='native')
+    p.add_argument('--checkpoint',choices=['none','first','all'],default='none')
     p.add_argument('--threshold',default=512,type=int)
     p.add_argument('--wt',default=1.,type=float)
     p.add_argument('--wp',default=1.,type=float)

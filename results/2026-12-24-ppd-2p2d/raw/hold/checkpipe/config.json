@@ -1,0 +1,18 @@
+{
+  "mode": "correctness",
+  "design": "numeric",
+  "phase": "pipeline",
+  "lanes": [
+    0,
+    1,
+    2,
+    3,
+    8,
+    11
+  ],
+  "turns": 2,
+  "salt": 392,
+  "grouped": true,
+  "isolate_keys": true,
+  "audit": false
+}

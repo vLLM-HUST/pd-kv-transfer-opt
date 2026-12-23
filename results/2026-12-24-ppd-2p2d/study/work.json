@@ -1175,6 +1175,104 @@
       "d_local": 0
     }
   },
+  "nhold": {
+    "all": {
+      "n": 120,
+      "local": 120,
+      "p": 0,
+      "d": 356748,
+      "bytes": 0,
+      "append": 232795,
+      "alignment": 123953,
+      "extra": 0,
+      "equal": 120,
+      "d_local": 356748
+    },
+    "short": {
+      "n": 54,
+      "local": 54,
+      "p": 0,
+      "d": 67468,
+      "bytes": 0,
+      "append": 9281,
+      "alignment": 58187,
+      "extra": 0,
+      "equal": 54,
+      "d_local": 67468
+    },
+    "first_follow": {
+      "n": 30,
+      "local": 30,
+      "p": 0,
+      "d": 90416,
+      "bytes": 0,
+      "append": 56426,
+      "alignment": 33990,
+      "extra": 0,
+      "equal": 30,
+      "d_local": 90416
+    },
+    "later": {
+      "n": 90,
+      "local": 90,
+      "p": 0,
+      "d": 266332,
+      "bytes": 0,
+      "append": 176369,
+      "alignment": 89963,
+      "extra": 0,
+      "equal": 90,
+      "d_local": 266332
+    },
+    "P_to_D": {
+      "n": 0,
+      "local": 0,
+      "p": 0,
+      "d": 0,
+      "bytes": 0,
+      "append": 0,
+      "alignment": 0,
+      "extra": 0,
+      "equal": 0,
+      "d_local": 0
+    },
+    "D_to_D": {
+      "n": 120,
+      "local": 120,
+      "p": 0,
+      "d": 356748,
+      "bytes": 0,
+      "append": 232795,
+      "alignment": 123953,
+      "extra": 0,
+      "equal": 120,
+      "d_local": 356748
+    },
+    "D_to_P": {
+      "n": 0,
+      "local": 0,
+      "p": 0,
+      "d": 0,
+      "bytes": 0,
+      "append": 0,
+      "alignment": 0,
+      "extra": 0,
+      "equal": 0,
+      "d_local": 0
+    },
+    "P_to_P": {
+      "n": 0,
+      "local": 0,
+      "p": 0,
+      "d": 0,
+      "bytes": 0,
+      "append": 0,
+      "alignment": 0,
+      "extra": 0,
+      "equal": 0,
+      "d_local": 0
+    }
+  },
   "alllocal": {
     "all": {
       "n": 200,
@@ -3618,6 +3716,104 @@
       "p": 0,
       "d": 0,
       "bytes": 0,
+      "append": 0,
+      "alignment": 0,
+      "extra": 0,
+      "equal": 0,
+      "d_local": 0
+    }
+  },
+  "nrescue": {
+    "all": {
+      "n": 120,
+      "local": 87,
+      "p": 548005,
+      "d": 314599,
+      "bytes": 5270568960,
+      "append": 147851,
+      "alignment": 86843,
+      "extra": 79872,
+      "equal": 72,
+      "d_local": 314566
+    },
+    "short": {
+      "n": 54,
+      "local": 43,
+      "p": 75049,
+      "d": 94819,
+      "bytes": 1253539840,
+      "append": 7880,
+      "alignment": 41872,
+      "extra": 45056,
+      "equal": 35,
+      "d_local": 94808
+    },
+    "first_follow": {
+      "n": 30,
+      "local": 23,
+      "p": 160079,
+      "d": 65505,
+      "bytes": 1121812480,
+      "append": 40495,
+      "alignment": 25003,
+      "extra": 0,
+      "equal": 23,
+      "d_local": 65498
+    },
+    "later": {
+      "n": 90,
+      "local": 64,
+      "p": 387926,
+      "d": 249094,
+      "bytes": 4148756480,
+      "append": 107356,
+      "alignment": 61840,
+      "extra": 79872,
+      "equal": 49,
+      "d_local": 249068
+    },
+    "P_to_D": {
+      "n": 20,
+      "local": 20,
+      "p": 0,
+      "d": 130649,
+      "bytes": 0,
+      "append": 29802,
+      "alignment": 20975,
+      "extra": 79872,
+      "equal": 5,
+      "d_local": 130649
+    },
+    "D_to_D": {
+      "n": 67,
+      "local": 67,
+      "p": 0,
+      "d": 183917,
+      "bytes": 0,
+      "append": 118049,
+      "alignment": 65868,
+      "extra": 0,
+      "equal": 67,
+      "d_local": 183917
+    },
+    "D_to_P": {
+      "n": 26,
+      "local": 0,
+      "p": 530618,
+      "d": 26,
+      "bytes": 4358471680,
+      "append": 0,
+      "alignment": 0,
+      "extra": 0,
+      "equal": 0,
+      "d_local": 0
+    },
+    "P_to_P": {
+      "n": 7,
+      "local": 0,
+      "p": 17387,
+      "d": 7,
+      "bytes": 912097280,
       "append": 0,
       "alignment": 0,
       "extra": 0,

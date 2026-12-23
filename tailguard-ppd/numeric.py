@@ -40,7 +40,8 @@ async def run(a):
              lanes=a.lanes,salt=a.salt,turns=a.turns,defer=a.defer,boundary=a.boundary,repair=a.repair,
              store=(ROOT/'d_store_policy').read_text().strip() if (ROOT/'d_store_policy').is_file() else 'native',
              audit=(ROOT/'audit_pages').is_file())
-    cfg.update(runtime(),borrow=a.borrow,isolated=a.isolate_keys)
+    cfg.update(runtime(),borrow=a.borrow,isolated=a.isolate_keys,checkpoint=a.checkpoint)
+    if a.checkpoint!='none':assert a.isolate_keys and not a.boundary and not a.repair
     base=ROOT/'out'/a.name
     base.mkdir(parents=True,exist_ok=False)
     (base/'config.json').write_text(json.dumps(cfg,indent=2)+'\n')
@@ -71,7 +72,8 @@ async def run(a):
                     assert cut and not a.boundary
                     route.update(local=False,cut=cut,why='borrow' if a.borrow else 'repair')
                 tested=await request(client,a.name+'-'+name,side,turn,k,info,route,
-                                     cache_salt=(a.name+':test' if a.isolate_keys else None))
+                                     cache_salt=(a.name+':test' if a.isolate_keys else None),
+                                     checkpoint=a.checkpoint,prior=seq[k-1][1]['input']-1 if k else 0)
                 rows[tested['id']]=tested
                 # Mark the independent reference as a local follow-up for the
                 # shared inference client. original_k records its true position.
@@ -102,4 +104,5 @@ if __name__=='__main__':
     p.add_argument('--repair',action='store_true')
     p.add_argument('--borrow',action='store_true',help='Use with --repair to reuse cached state at B')
     p.add_argument('--isolate-keys',action='store_true')
+    p.add_argument('--checkpoint',choices=['first','none'],default='none')
     asyncio.run(run(p.parse_args()))
