@@ -29,7 +29,7 @@ def bytes_if_pd(n,ctx):
 class Live:
     """Requests remain charged to the network until the first streamed token."""
     methods={'spill','append','anchor','heavy','open','local','coin','queue','budget','stall',
-             'boundary','all_d'}
+             'boundary','all_d','long_cut','long_pd'}
     def __init__(self,mode,seed=0):
         self.mode=mode
         self.seed=seed
@@ -57,9 +57,10 @@ class Live:
         other=sum(self.wire.values())
         local=k>0
         reason='first' if not k else 'keep'
-        cut=landing(n) if not k and self.mode=='boundary' else None
-        if not k and self.mode=='all_d':
+        long_only=self.mode in ('long_cut','long_pd')
+        if not k and (self.mode=='all_d' or (long_only and n-1<2*PAGE)):
             local,reason=True,'first_on_D'
+        cut=landing(n) if not k and not local and self.mode in ('boundary','long_cut') else None
         if cut:
             b-=ATTN
             reason='first_cut'
@@ -96,7 +97,7 @@ class Live:
                 import hashlib
                 u=int(hashlib.sha256(f'{self.seed}:{lane}:{k}'.encode()).hexdigest()[:8],16)
                 if u < 2**30: local,reason=False,'coin'
-            elif self.mode not in {'local','boundary','all_d'}:
+            elif self.mode not in {'local','boundary','all_d','long_cut','long_pd'}:
                 raise ValueError(self.mode)
         steps=math.ceil(suffix/PAGE) if local else int(bool(cut))
         obs=dict(prior_local=old,depth=depth,suffix=suffix,est_bytes=b,occupied=occupied,

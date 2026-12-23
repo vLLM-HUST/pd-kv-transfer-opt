@@ -1,4 +1,13 @@
 id,ref,lane,k,prompt,fa,ssm,selected,d,reused,tokens,different,zeros,ref_zeros
+checkcut-swe-16-0,checkcut-ref-swe-16-0,0,0,3084,0,0,0,1036,,75,0,0,0
+checkcut-swe-16-1,checkcut-ref-swe-16-1,0,1,3680,2048,2048,2048,1632,2048,42,0,0,0
+checkcut-swe-16-2,checkcut-ref-swe-16-2,0,2,4017,2048,2048,2048,1969,2048,69,0,0,0
+checkcut-swe-04-30,checkcut-ref-swe-04-30,8,0,50362,0,0,0,1210,,75,0,0,0
+checkcut-swe-04-31,checkcut-ref-swe-04-31,8,1,50822,49152,49152,49152,1670,49152,97,0,0,0
+checkcut-swe-04-32,checkcut-ref-swe-04-32,8,2,51110,49152,49152,49152,1958,49152,64,0,0,0
+checkcut-swe-05-80,checkcut-ref-swe-05-80,11,0,78548,0,0,0,724,,97,0,0,0
+checkcut-swe-05-81,checkcut-ref-swe-05-81,11,1,79226,77824,77824,77824,1402,77824,84,0,0,0
+checkcut-swe-05-82,checkcut-ref-swe-05-82,11,2,79369,77824,77824,77824,1545,77824,66,0,0,0
 checkf-swe-05-80,checkf-ref-swe-05-80,11,0,78548,0,0,0,1,,97,1,0,0
 checkf-swe-05-81,checkf-ref-swe-05-81,11,1,79226,77824,0,0,79226,0,84,0,0,0
 checkf-swe-05-82,checkf-ref-swe-05-82,11,2,79369,38912,73728,36864,1545,77824,66,66,66,0

@@ -16,6 +16,10 @@
 - [谁承担干扰](baseline.md#为什么实际体验与离线分数有落差)。在两轮标定中，34 条第二轮请求的出字停顿均不超过 200 ms。但 28 条尚未生成完的第一轮请求受影响。PPD 的表只对比第二轮均值。当 SWE 的续轮互相干扰时，Dynamic 下 195/200 条请求遇到超过 200 ms 的停顿。
 - [从 P 转到 D 的代价](baseline.md#为什么逻辑追加量低估计算量)。D 实算的 801,229 个输入位置中，436,018 是逻辑新增，211,611 是整页要求，剩余 153,600 全发生在第一次切换。前缀的注意力页仍在，缺少能在正确位置续算的循环状态。后面 170 条留在 D 的请求都达到整页布局的复用极限。
 
+## 改交接位置
+
+[在 P 算到最后一整页，由 D 补尾巴](handoff.md)，相同续轮路由下减少 151,552 个 D 输入位置的重复计算。包含首轮的两组实测由 98.12、100.50 提高至 107.22、116.91 token/s。首轮也直接交给 D 的简单对照已经达到 107.54 token/s。仅凭对 PPD 的提升，无法判断跨域交接是否值得。
+
 ## 可信性与复算
 
 [缓存恢复错误、修复及验收](cache-correctness.md)说明为什么只检查强制输出会漏掉错误。修正后在相同压力下，两个分片的 38 页注意力历史与三个循环状态组均通过，三轮 247 个覆盖前选择与独立重算一致。修复前的 sta 只保留为诊断，不进入上表。
@@ -30,4 +34,6 @@ python -B tailguard-ppd/verify_restore.py
 python -B tailguard-ppd/mechanism.py
 python -B tailguard-ppd/externality.py
 python -B tailguard-ppd/streams.py
+python -B tailguard-ppd/packing.py
+python -B tailguard-ppd/verify_boundary.py
 ```

@@ -94,7 +94,8 @@ def verify_plan(a,x,ref):
             if r['k']>1 or cfg['design']=='cold':
                 dt=(r['start']-l['end'])/NS
                 assert dt>=r['features']['gap']-.005
-        assert seq[0]['local']==(m=='all_d')
+        first_local=(m=='all_d' or (m in ('long_cut','long_pd') and seq[0]['input_tokens']-1<4096))
+        assert seq[0]['local']==first_local
     if cfg['design'] in ('smoke','probe'):return
     assert len(by_lane)==30 and len(plan)==230
     start=cfg.get('start_from','window')
