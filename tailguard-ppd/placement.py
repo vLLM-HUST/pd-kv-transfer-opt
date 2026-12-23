@@ -15,6 +15,12 @@ def aligned(n):
     return n//PAGE*PAGE
 
 
+def landing(n):
+    """Last completed checkpoint before first sampling, if it saves a partial page."""
+    b=aligned(n-1)
+    return b if 0<b<n-1 else None
+
+
 def bytes_if_pd(n,ctx):
     # Two ranks together. Assume previous complete attention pages recoverable.
     return STATE + ATTN*max(0,math.ceil((n-1)/PAGE)-min(n-1,ctx)//PAGE)
@@ -22,7 +28,8 @@ def bytes_if_pd(n,ctx):
 
 class Live:
     """Requests remain charged to the network until the first streamed token."""
-    methods={'spill','append','anchor','heavy','open','local','coin','queue','budget','stall'}
+    methods={'spill','append','anchor','heavy','open','local','coin','queue','budget','stall',
+             'boundary','all_d'}
     def __init__(self,mode,seed=0):
         self.mode=mode
         self.seed=seed
@@ -50,6 +57,12 @@ class Live:
         other=sum(self.wire.values())
         local=k>0
         reason='first' if not k else 'keep'
+        cut=landing(n) if not k and self.mode=='boundary' else None
+        if not k and self.mode=='all_d':
+            local,reason=True,'first_on_D'
+        if cut:
+            b-=ATTN
+            reason='first_cut'
         if k:
             if self.mode=='spill':
                 # One transfer per D at a time, offered to multi-page work.
@@ -83,17 +96,17 @@ class Live:
                 import hashlib
                 u=int(hashlib.sha256(f'{self.seed}:{lane}:{k}'.encode()).hexdigest()[:8],16)
                 if u < 2**30: local,reason=False,'coin'
-            elif self.mode!='local':
+            elif self.mode not in {'local','boundary','all_d'}:
                 raise ValueError(self.mode)
-        steps=math.ceil(suffix/PAGE) if local else 0
+        steps=math.ceil(suffix/PAGE) if local else int(bool(cut))
         obs=dict(prior_local=old,depth=depth,suffix=suffix,est_bytes=b,occupied=occupied,
                  victims=victims,local_steps=self.backlog[d],wire=other,ongoing=self.inflight[d])
-        self.issued[i]=(d,local,b,steps,n,depth)
+        self.issued[i]=(d,local,b,steps,n,cut or depth)
         self.inflight[d]+=1
         self.to_first[d]+=int(not local)
         self.backlog[d]+=steps
         if not local:self.wire[d]+=b
-        return dict(local=local,why=reason,seen=obs)
+        return dict(local=local,why=reason,seen=obs,**({'cut':cut} if cut else {}))
 
     def first(self,j,k):
         i=j,k

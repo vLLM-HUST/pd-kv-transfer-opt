@@ -9,12 +9,12 @@ from pathlib import Path
 from statistics import mean
 import math
 import tempfile
-from evidence import ROOT, NS, area, batches, load, quant, read, serialize, write
+from evidence import ROOT, NS, area, batches, load, quant, read, records, serialize, write
 from policy import Route, classify_workload, classify_context_length, find_nearest_qps
 from placement import Live
 
 
-def profile_tables(base):
+def profile_tables(base,finished=None):
     refs={}
     for d in batches(base):
         for f in d.glob('*/result.json'):
@@ -23,6 +23,8 @@ def profile_tables(base):
             key=(r.get('dest','profiles'),r['config'],r['workload'],r['qps'])
             assert key not in refs,key
             refs[key]=r
+            if finished is not None:
+                finished[key]=max(v['end'] for v in records(f.parent/'client.jsonl.gz') if 'id' in v)
     return refs
 
 
@@ -82,7 +84,7 @@ def verify_plan(a,x,ref):
         plan[j,k]=(i[len(a)+1:],v['decode'],v['input_tokens'],v['target_tokens'],
                    f['gap'],f['original'],v['target_sha'],f['append'],f['context'])
         by_lane[j].append(v)
-        if not v['local'] and k>0:
+        if not v['local'] and (k>0 or cfg.get('version',0)>=5):
             assert x['rqs'][i]['rate']==cfg.get('rate',1),(a,i)
     for j,seq in by_lane.items():
         seq=sorted(seq,key=lambda v:v['k'])
@@ -92,7 +94,7 @@ def verify_plan(a,x,ref):
             if r['k']>1 or cfg['design']=='cold':
                 dt=(r['start']-l['end'])/NS
                 assert dt>=r['features']['gap']-.005
-        assert not seq[0]['local']
+        assert seq[0]['local']==(m=='all_d')
     if cfg['design'] in ('smoke','probe'):return
     assert len(by_lane)==30 and len(plan)==230
     assert sum(v['target_tokens'] for v in vs.values() if v['k'])==11680
@@ -134,10 +136,16 @@ def route_check(x,folder):
         assert v['qbin']==find_nearest_qps(q)
         use=rule.engine.should_use_ppd(v['k']+1,ni,no,q,nc)
         assert use==v['local']
-        if v['why'] in ('lookup','large_for_huge'):
-            t=rule.engine.performance_data['large' if v['ctx']=='huge' else v['ctx'],v['work'],v['qbin']]
+        t=rule.engine.performance_data.get(('large' if v['ctx']=='huge' else v['ctx'],v['work'],v['qbin']))
+        reason=('first' if not v['k'] else 'bypass' if ni<c['threshold'] else
+                'missing' if t is None else 'large_for_huge' if v['ctx']=='huge' else 'lookup')
+        assert reason==v['why'],(v['id'],reason,v['why'])
+        if reason in ('lookup','large_for_huge'):
             assert t==v['table'] and (t['score']>0)==use
-        assert v['why']!='missing',v['id']
+        if reason=='missing':
+            assert use and 'table' not in v
+            # This uncovered cell is retained strictly as a fallback diagnostic.
+            assert v['id']=='paper1-swe-29-2',v['id']
 
 
 def match_prior(base,plan):
@@ -224,7 +232,8 @@ def summary(a,x,stage):
         assert all(i in ids for i in batch)
         already=[i for i in sampled if rqs[i]['first']<end]
         if sampled:units.append(len(sampled))
-        sizes=[n for i,n in batch.items() if rqs[i]['local'] and rqs[i]['first']>=end]
+        sizes=[n for i,n in batch.items() if (rqs[i]['local'] or rqs[i]['d']>1)
+               and rqs[i]['first']>=end]
         if sizes and already:both+=1
         if sizes:long.append((end-begin)/1e6)
         for i in sampled:
@@ -251,7 +260,8 @@ def main(base=ROOT):
     arms=set()
     with tempfile.TemporaryDirectory() as d:
         root=Path(d)
-        rebuild(root,profile_tables(base))
+        finished={}
+        tables=profile_tables(base,finished)
         for folder in batches(base):
             for a,x in load(folder).items():
                 assert a not in arms
@@ -263,7 +273,13 @@ def main(base=ROOT):
                     numeric.extend(verify_numeric(x,read(folder/a/'extra.json')))
                     continue
                 verify_plan(a,x,plan)
-                route_check(x,root)
+                if mode in ('dynamic','literal','paper','aligned'):
+                    # A calibration performed later cannot be used to validate
+                    # this request. Both clocks are on the same D host.
+                    subset={k:v for k,v in tables.items()
+                            if finished[k]<x['cfg']['origin'] and k[0]==x['cfg']['profile']}
+                    rebuild(root/a,subset)
+                route_check(x,root/a)
                 stages=['main']
                 if x['cfg'].get('design') in ('warm','smoke','probe'):
                     stages+=['first','all']

@@ -14,6 +14,8 @@ import shutil
 
 SPLIT='patch/platform/patch_mamba_block_aligned_split.py'
 SCHED='core/recompute_scheduler.py'
+MOON='distributed/kv_transfer/kv_p2p/mooncake_connector.py'
+BREF={MOON:'eab9bba6dae188e7ae742a2e783893a8f7cdc339ca6e6b7b3683c5ef9c1bc4b6'}
 POOL='distributed/kv_transfer/kv_pool/ascend_store/'
 WORKER=POOL+'pool_worker.py'
 PLANNER=POOL+'pool_scheduler.py'
@@ -42,14 +44,30 @@ def digest(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-def overlay(source,out,audit=False,sync=False):
+def overlay(source,out,audit=False,sync=False,boundary=False):
     src=source/'vllm_ascend'
-    ref={**REF,**(POOL_REF if audit else {})}
+    ref={**REF,**(POOL_REF if audit else {}),**(BREF if boundary else {})}
     assert not out.exists()
     assert all(digest(src/p)==h for p,h in ref.items())
     dst=out/'vllm_ascend'
     shutil.copytree(src,dst,ignore=shutil.ignore_patterns('__pycache__','*.pyc'))
     changes=[(SPLIT,ORIGINAL,LOCAL),(SCHED,LOG,EXTRA)]
+    if boundary:
+        # Only opt-in handoffs. The original h(N-1) path remains intact.
+        # Do not claim a remote progress point at or behind the local hit.
+        original='actual = self._state_prefill_token_count(len(token_ids))'
+        changes.extend([
+            (MOON,original,original+"""
+            if "prefix_boundary" in params:
+                cut = params["prefix_boundary"]
+                assert self.need_truncate and type(cut) is int
+                assert num_computed_tokens < cut < actual
+                assert cut % 2048 == 0 and cut == (actual // 2048) * 2048
+                assert list(map(len, params["remote_block_ids"])) == [cut//2048, 1, 1, 1]
+                actual = cut"""),
+            (MOON,'m.pilot_boundary = len(req.prompt_token_ids)-1',
+             'm.pilot_boundary = req.kv_transfer_params.get("prefix_boundary",len(req.prompt_token_ids)-1)'),
+        ])
     if sync:
         # Port the contract in vllm/v1/core/sched/scheduler.py:1229-32
         # to the Ascend recompute scheduler. Async external handoffs have
@@ -93,5 +111,6 @@ if __name__=='__main__':
     p.add_argument('out',type=Path)
     p.add_argument('--audit',action='store_true')
     p.add_argument('--sync',action='store_true')
+    p.add_argument('--boundary',action='store_true')
     a=p.parse_args()
-    overlay(a.source,a.out,a.audit,a.sync)
+    overlay(a.source,a.out,a.audit,a.sync,a.boundary)

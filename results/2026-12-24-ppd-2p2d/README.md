@@ -27,4 +27,5 @@ python -B tailguard-ppd/analyze.py
 python -B tailguard-ppd/verify_restore.py
 python -B tailguard-ppd/mechanism.py
 python -B tailguard-ppd/externality.py
+python -B tailguard-ppd/streams.py
 ```

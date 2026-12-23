@@ -12,7 +12,7 @@ import aiohttp
 
 from replay import digest, history, record, ROOT, MODEL
 from policy import features, Route
-from placement import Live
+from placement import Live,landing
 
 
 IDS = [16,29,17,14,20,25,12,15,4,21,9,5,23,10,30,24,28,19,1,7,2,31,6,26,8,11,18,3,27,0]
@@ -84,19 +84,31 @@ async def request(client,name,decode,turn,k,info,route,guard=None,cache_salt=Non
         if cache_salt is not None:
             base['cache_salt']=cache_salt
         params = None
+        cut=route.get('cut')
+        if cut is not None:
+            assert not route['local'] and cut==landing(len(ids))
         if not route['local']:
             params = dict(do_remote_decode=True,do_remote_prefill=False,remote_engine_id=None,
                           remote_block_ids=None,remote_host=None,remote_port=None)
+            # The P worker removes the last prompt element. On a split the
+            # extra element is the known next input, not a generated output.
+            dummy = ids[cut:cut+1] if cut else out[:1]
             prefill = dict(base,max_tokens=1,min_tokens=1,stream=False,kv_transfer_params=params,
-                           teacher_forcing_token_ids=out[:1])
+                           teacher_forcing_token_ids=dummy)
+            if cut:
+                prefill['prompt']=ids[:cut+1]
+                row['p_digest']=digest(prefill['prompt'])
             async with client.post("http://"+os.environ["PILOT_P_HOST"] + (":44871" if decode=="D0" else ":44872")+"/v1/completions",json=prefill) as resp:
                 resp.raise_for_status()
                 reply = await resp.json()
                 row["p_end"] = time.time_ns()
-                assert reply["choices"][0]["token_ids"] == out[:1]
+                assert reply["choices"][0]["token_ids"] == dummy
                 row["p_id"] = reply["id"]
                 params = reply["kv_transfer_params"]
                 assert params["pilot_ticket"]
+                if cut:
+                    assert list(map(len,params['remote_block_ids']))==[cut//2048,1,1,1]
+                    params['prefix_boundary']=cut
         url = f"http://127.0.0.1:{45871+int(decode[1])}/v1/completions"
         payload = dict(base,max_tokens=len(out),min_tokens=len(out),stream=True,
                        teacher_forcing_token_ids=out)
@@ -160,7 +172,7 @@ async def run(a):
     async with make_client() as client:
         router=Route(a.mode,ROOT/a.profile,a.wt,a.wp,a.hint,a.threshold)
         live=Live(a.mode,a.seed) if a.mode in Live.methods else None
-        metadata=dict(vars(a),version=4,origin=router.start,align_file=(ROOT/'align_local').exists(),
+        metadata=dict(vars(a),version=5,origin=router.start,align_file=(ROOT/'align_local').exists(),
                       store=(ROOT/'d_store_policy').read_text().strip() if (ROOT/'d_store_policy').is_file() else 'native')
         metadata["source"]={f:hashlib.sha256((ROOT/f).read_bytes()).hexdigest() for f in
             ['driver.py','policy.py','placement.py','ppd_decision_engine.py'] if (ROOT/f).exists()}

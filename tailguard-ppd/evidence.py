@@ -141,7 +141,7 @@ def load(folder):
             assert p_samples==Counter({i:mult[i,0] for i in targets})
     for i,r in calls.items():
         assert r['state']=='done' and len(r['tokens'])==r['target_tokens']==len(samples[i]),i
-        assert r['k'] or not r['local']
+        assert r['k'] or not r['local'] or r['why']=='first_on_D'
         assert r['local']==('p_id' not in r)
         assert r['tokens']==sorted(r['tokens']) and r['start']<=r['tokens'][0]<=r['tokens'][-1]<=r['end']
         s=samples[i]
@@ -175,7 +175,12 @@ def load(folder):
             p=sum(n for _,n in work[i,'P'])
             d=sum(n for t,n in w if t<=s[0])
             assert 1<=d<=v['input_tokens'],(i,d,v['input_tokens'])
-            if not v['local']:assert d==1,(i,d)
+            cut=v.get('cut')
+            if cut is not None:
+                assert not v['local'] and v.get('p_digest')
+                assert 0<cut<v['input_tokens']-1 and cut==(v['input_tokens']-1)//2048*2048
+                assert d==v['input_tokens']-cut,(i,d,cut)
+            elif not v['local']:assert d==1,(i,d)
             y=v['target_tokens']
             r=apc[i]
             b=0
@@ -203,6 +208,9 @@ def load(folder):
                           hbm=min(g['queued']['hbm_tokens'] for g in gs),
                           wait_ms=(max(g['restored']['get_start'] for g in gs)-q)/1e6,
                           handoff_ms=(ready-q)/1e6)
+                if cut and not v['k']:
+                    assert tx['hbm']==0 and tx['hits']==0 and p==cut,(i,p,cut)
+                    assert tx['attn']==cut//2048*41943040 and tx['state_bytes']==64389120
             gaps=[(b-a)/1e6 for a,b in zip(v['tokens'],v['tokens'][1:])]
             tp=(v['end']-v['tokens'][0])/1e6/(y-1) if y>1 else None
             rqs[i]=dict(arm=a,lane=f['lane'],k=v['k'],decode=v['decode'],local=v['local'],
@@ -213,7 +221,7 @@ def load(folder):
                 chunks=len(w)-len(s)+1,bytes=b,ttft_ms=(v['tokens'][0]-v['start'])/1e6,
                 tpot_ms=tp,worst_ms=max(gaps,default=0),
                 latency_ms=(v['end']-v['start'])/1e6,
-                start=v['start'],end=v['end'],first=s[0],last=s[-1],**tx)
+                start=v['start'],end=v['end'],first=s[0],last=s[-1],cut=cut,**tx)
         ret[a]=dict(cfg=cfg,vs=vs,rqs=rqs,window=window,start=start,
                     samples={i:samples[i] for i in vs},steps=ss)
     return ret

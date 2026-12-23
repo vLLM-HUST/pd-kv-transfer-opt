@@ -12,6 +12,7 @@ import time
 import asyncio
 import argparse
 from driver import ROOT, cases, make_client, request, digest, record
+from placement import landing
 
 
 def choices(start,rows):
@@ -36,7 +37,7 @@ def choices(start,rows):
 async def run(a):
     assert a.name.startswith('check')
     cfg=dict(mode='correctness',design='numeric',align_file=(ROOT/'align_local').exists(),
-             lanes=a.lanes,salt=a.salt,turns=a.turns,defer=a.defer,
+             lanes=a.lanes,salt=a.salt,turns=a.turns,defer=a.defer,boundary=a.boundary,
              store=(ROOT/'d_store_policy').read_text().strip() if (ROOT/'d_store_policy').is_file() else 'native',
              audit=(ROOT/'audit_pages').is_file())
     base=ROOT/'out'/a.name
@@ -61,8 +62,10 @@ async def run(a):
                 pairs.append((tested['id'],ref['id']))
                 print(j,k,len(turn[1]),len(turn[2]),flush=True)
             for k,(turn,info) in enumerate(seq[:a.turns]):
-                tested=await request(client,a.name+'-'+name,side,turn,k,info,
-                                     dict(local=k>0,why='test' if k else 'first'))
+                route=dict(local=k>0,why='test' if k else 'first')
+                if not k and a.boundary and (cut:=landing(info['input'])):
+                    route.update(cut=cut,why='first_cut')
+                tested=await request(client,a.name+'-'+name,side,turn,k,info,route)
                 rows[tested['id']]=tested
                 # Mark the independent reference as a local follow-up for the
                 # shared inference client. original_k records its true position.
@@ -89,4 +92,5 @@ if __name__=='__main__':
     p.add_argument('--lanes',nargs='+',type=int,default=[0,8,11])
     p.add_argument('--turns',type=int,default=3)
     p.add_argument('--defer',action='store_true',help='run full references after the session')
+    p.add_argument('--boundary',action='store_true')
     asyncio.run(run(p.parse_args()))
