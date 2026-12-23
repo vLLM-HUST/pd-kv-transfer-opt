@@ -1,0 +1,9 @@
+folder,cells,turn,path,requests,gaps,client_gt200,device_gt200,mixed_gt200,victims_gt200,gap_share
+aprofiles,10,1,pd,116,118668,0,0,0,0,0.0
+aprofiles,10,1,local,116,118668,96,1006,1006,96,0.008477432837833282
+aprofiles,10,2,pd,116,5900,0,0,0,0,0.0
+aprofiles,10,2,local,116,5900,11,21,21,11,0.003559322033898305
+profiles,4,1,pd,65,66495,0,0,0,0,0.0
+profiles,4,1,local,65,66495,57,324,324,57,0.004872546808030679
+profiles,4,2,pd,65,2015,0,0,0,0,0.0
+profiles,4,2,local,65,2015,0,0,0,0,0.0

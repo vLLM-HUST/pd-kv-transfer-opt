@@ -97,7 +97,14 @@ def verify_plan(a,x,ref):
         assert seq[0]['local']==(m=='all_d')
     if cfg['design'] in ('smoke','probe'):return
     assert len(by_lane)==30 and len(plan)==230
-    assert sum(v['target_tokens'] for v in vs.values() if v['k'])==11680
+    start=cfg.get('start_from','window')
+    if start=='window':
+        assert sum(v['target_tokens'] for v in vs.values() if v['k'])==11680
+    elif start=='origin':
+        assert sum(v['target_tokens'] for v in vs.values())==12954
+        assert all(v['k']==v['features']['turn'] for v in vs.values())
+    else:
+        raise ValueError(start)
     if not ref:ref.update(plan)
     assert plan==ref,a
 
@@ -253,7 +260,7 @@ def summary(a,x,stage):
 
 def main(base=ROOT):
     out=base/'study'
-    plan={}
+    plans=defaultdict(dict)
     data=[]
     detail=[]
     numeric=[]
@@ -272,7 +279,7 @@ def main(base=ROOT):
                 if mode=='correctness':
                     numeric.extend(verify_numeric(x,read(folder/a/'extra.json')))
                     continue
-                verify_plan(a,x,plan)
+                verify_plan(a,x,plans[x['cfg'].get('start_from','window')])
                 if mode in ('dynamic','literal','paper','aligned'):
                     # A calibration performed later cannot be used to validate
                     # this request. Both clocks are on the same D host.
@@ -293,7 +300,10 @@ def main(base=ROOT):
                     detail.append(dict(id=i,**{k:a for k,a in r.items() if k!='rx'},
                         qbin=v.get('qbin'),work=v.get('work'),score=v.get('table',{}).get('score'),
                         gate_ms=(v['d_submit']-v.get('d_eligible',v['d_submit']))/1e6))
-    match_prior(base,plan)
+    match_prior(base,plans['window'])
+    if plans['origin'] and plans['window']:
+        diff={j for (j,k),v in plans['origin'].items() if plans['window'][j,k]!=v}
+        assert diff=={8,9,11},diff
     serialize(out/'summary.json',data)
     write(out/'requests.csv',detail)
     if numeric:write(out/'before-force.csv',numeric)

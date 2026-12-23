@@ -50,12 +50,13 @@ class Reservation:
         self.changed.set()
 
 
-def cases(salt):
+def cases(salt, start_from="window"):
+    assert start_from in ("window","origin")
     sessions = {int(s['session'][-2:]):s for s in json.loads((ROOT/'intervals.json').read_text())}
     plan = []
     for j,i in enumerate(IDS):
         s = dict(sessions[i])
-        s['warmup'] = s['warmup'] if j<12 else 0
+        s['warmup'] = s['warmup'] if start_from=="window" and j<12 else 0
         assert s['decode'] == 'D'+str(j%2)
         turns = list(islice(history(s), 8 if j<20 else 7))
         seq, prev = [], []
@@ -162,7 +163,7 @@ def make_client(total=420):
 async def run(a):
     d=ROOT/'out'/a.arm
     d.mkdir(parents=True,exist_ok=False)
-    plan = cases(a.salt)
+    plan = cases(a.salt,a.start_from)
     if a.design=='smoke':
         plan=[(s,side,t[:3]) for s,side,t in plan[:4]]
     if a.design=='probe':
@@ -172,8 +173,15 @@ async def run(a):
     async with make_client() as client:
         router=Route(a.mode,ROOT/a.profile,a.wt,a.wp,a.hint,a.threshold)
         live=Live(a.mode,a.seed) if a.mode in Live.methods else None
-        metadata=dict(vars(a),version=5,origin=router.start,align_file=(ROOT/'align_local').exists(),
+        metadata=dict(vars(a),version=6,origin=router.start,align_file=(ROOT/'align_local').exists(),
                       store=(ROOT/'d_store_policy').read_text().strip() if (ROOT/'d_store_policy').is_file() else 'native')
+        graphs=[]
+        for inst in ('D0','D1'):
+            argv=json.loads((ROOT/(inst+'.json')).read_text())
+            graphs.append(json.loads(argv[argv.index('--compilation-config')+1]))
+        assert graphs[0]==graphs[1]
+        metadata['consumer_graph']=graphs[0]
+        assert not (ROOT/'audit_pages').exists()
         metadata["source"]={f:hashlib.sha256((ROOT/f).read_bytes()).hexdigest() for f in
             ['driver.py','policy.py','placement.py','ppd_decision_engine.py'] if (ROOT/f).exists()}
         (d/'config.json').write_text(json.dumps(metadata,indent=2)+'\n')
@@ -231,6 +239,7 @@ if __name__=='__main__':
     p.add_argument('salt',type=int)
     p.add_argument('--design',choices=['cold','warm','smoke','probe'],default='warm')
     p.add_argument('--profile',default='profiles')
+    p.add_argument('--start-from',choices=['window','origin'],default='window')
     p.add_argument('--threshold',default=512,type=int)
     p.add_argument('--wt',default=1.,type=float)
     p.add_argument('--wp',default=1.,type=float)
