@@ -14,8 +14,15 @@ import shutil
 
 SPLIT='patch/platform/patch_mamba_block_aligned_split.py'
 SCHED='core/recompute_scheduler.py'
+POOL='distributed/kv_transfer/kv_pool/ascend_store/'
+WORKER=POOL+'pool_worker.py'
+PLANNER=POOL+'pool_scheduler.py'
+RUNNER='worker/model_runner_v1.py'
 REF={SPLIT:'d7f5e7aafaae88e4a809dbb227cf03d4eceaf9459e151b060b3677d73ffbb0b2',
      SCHED:'3f12eb8dc19bbbbeb9eb642b5668abb27eea5d3d0d12415bce38a2207bac23d9'}
+POOL_REF={RUNNER:'4e65e11bd2dddfae3f3a99f57496b2d0da061bb3314e699dca50327053feaa90',
+          WORKER:'edd78b2175af6a3638bc6270ab7aa98c7071ff192d1f621eb2ad626310b16e30',
+          PLANNER:'edf650926acf51f273c27f454965861817a13b8bcc00389abf2a087310c87595'}
 
 ORIGINAL="""    if kv_transfer_config is not None and kv_transfer_config.is_kv_consumer:
         return num_new_tokens"""
@@ -35,20 +42,33 @@ def digest(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-def overlay(source,out):
+def overlay(source,out,audit=False):
     src=source/'vllm_ascend'
+    ref={**REF,**(POOL_REF if audit else {})}
     assert not out.exists()
-    assert all(digest(src/p)==h for p,h in REF.items())
+    assert all(digest(src/p)==h for p,h in ref.items())
     dst=out/'vllm_ascend'
     shutil.copytree(src,dst,ignore=shutil.ignore_patterns('__pycache__','*.pyc'))
-    for path,pattern,patch in [(SPLIT,ORIGINAL,LOCAL),(SCHED,LOG,EXTRA)]:
+    changes=[(SPLIT,ORIGINAL,LOCAL),(SCHED,LOG,EXTRA)]
+    if audit:
+        changes.extend([
+            (RUNNER,'mamba_utils.do_mamba_copy_block(preprocess_bufs)',
+             'mamba_utils.do_mamba_copy_block(preprocess_bufs)\n                    __import__("state_probe").before_forward(self,scheduler_output,preprocess_bufs)'),
+            (PLANNER,'if self.kv_role == "kv_consumer" and (not self.consumer_is_to_load or',
+             'if self.kv_role == "kv_consumer" and (__import__("state_probe").mode()=="hbm" or not self.consumer_is_to_load or'),
+            (WORKER,'ret = self.m_store.get(key_list_c, addr_list_c, size_list_c)',
+             'ret = __import__("state_probe").read(self, request, key_list_c, addr_list_c, size_list_c, block_id_list_c)'),
+            (WORKER,'request.current_event = current_event\n            send_thread.add_stored_request(request.req_id)',
+             'request.current_event = current_event\n            __import__("state_probe").observe(self, request, "write")\n            send_thread.add_stored_request(request.req_id)'),
+        ])
+    for path,pattern,patch in changes:
         f=dst/path
         s=f.read_text()
-        assert s.count(pattern)==1
+        assert s.count(pattern)==1,(path,pattern,s.count(pattern))
         edited=s.replace(pattern,patch)
         ast.parse(edited)
         f.write_text(edited)
-    manifest=dict(before=REF,after={f:digest(dst/f) for f in REF})
+    manifest=dict(before=ref,after={f:digest(dst/f) for f in ref})
     (out/'manifest.json').write_text(json.dumps(manifest,indent=2)+'\n')
     print(manifest)
 
@@ -57,5 +77,6 @@ if __name__=='__main__':
     p=argparse.ArgumentParser()
     p.add_argument('source',type=Path)
     p.add_argument('out',type=Path)
+    p.add_argument('--audit',action='store_true')
     a=p.parse_args()
-    overlay(a.source,a.out)
+    overlay(a.source,a.out,a.audit)

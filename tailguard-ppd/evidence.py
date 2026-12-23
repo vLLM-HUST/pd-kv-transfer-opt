@@ -125,7 +125,7 @@ def load(folder):
                         assert i in batch and calls[i]['decode']==inst
                         samples[i].append(e['step_ns'])
                     steps.append((inst,e['begin'],e['step_ns'],batch,e['requests']))
-            elif typ not in ('layout','lookup','apc','dram'):
+            elif typ not in ('layout','lookup','apc','dram','state_page','state_get','forward_state'):
                 raise ValueError(typ)
     for i,r in calls.items():
         assert r['state']=='done' and len(r['tokens'])==r['target_tokens']==len(samples[i]),i

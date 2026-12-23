@@ -1,0 +1,32 @@
+[
+  {
+    "test": "checkh-swe-05-80",
+    "ref": "checkh-ref-swe-05-80",
+    "n": 97,
+    "pre_force_sha": "589f478ea7a9a4bba26bc6d7da1bf9eee3b4f8b552161087b76a7a74d7d55e1c",
+    "zeros": 0,
+    "reference_zeros": 0,
+    "reference_sha": "589f478ea7a9a4bba26bc6d7da1bf9eee3b4f8b552161087b76a7a74d7d55e1c",
+    "disagree": []
+  },
+  {
+    "test": "checkh-swe-05-81",
+    "ref": "checkh-ref-swe-05-81",
+    "n": 84,
+    "pre_force_sha": "069e031d37bb556d10827224477e82deec9e9fc225b2c49fd696a60dfd4dcdcd",
+    "zeros": 0,
+    "reference_zeros": 0,
+    "reference_sha": "069e031d37bb556d10827224477e82deec9e9fc225b2c49fd696a60dfd4dcdcd",
+    "disagree": []
+  },
+  {
+    "test": "checkh-swe-05-82",
+    "ref": "checkh-ref-swe-05-82",
+    "n": 66,
+    "pre_force_sha": "b9e633c792661e9f143bdc6da9c2430c3d8f2d24906062a5a309a108571d4f14",
+    "zeros": 0,
+    "reference_zeros": 0,
+    "reference_sha": "b9e633c792661e9f143bdc6da9c2430c3d8f2d24906062a5a309a108571d4f14",
+    "disagree": []
+  }
+]

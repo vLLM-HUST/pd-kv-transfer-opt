@@ -153,7 +153,8 @@ async def run(a):
     os.environ['PILOT_LOG']=str(out)
     async with make_client() as client:
         router=Route(a.mode,ROOT/a.profile,a.wt,a.wp,a.hint,a.threshold)
-        metadata=dict(vars(a),version=3,origin=router.start,align_file=(ROOT/'align_local').exists())
+        metadata=dict(vars(a),version=4,origin=router.start,align_file=(ROOT/'align_local').exists(),
+                      store=(ROOT/'d_store_policy').read_text().strip() if (ROOT/'d_store_policy').is_file() else 'native')
         (d/'config.json').write_text(json.dumps(metadata,indent=2)+'\n')
         completed=[]
         gates={d:Reservation(a.reserve) if a.reserve else None for d in ('D0','D1')}

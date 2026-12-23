@@ -36,7 +36,9 @@ def choices(start,rows):
 async def run(a):
     assert a.name.startswith('check')
     cfg=dict(mode='correctness',design='numeric',align_file=(ROOT/'align_local').exists(),
-             lanes=a.lanes,salt=a.salt,turns=a.turns)
+             lanes=a.lanes,salt=a.salt,turns=a.turns,defer=a.defer,
+             store=(ROOT/'d_store_policy').read_text().strip() if (ROOT/'d_store_policy').is_file() else 'native',
+             audit=(ROOT/'audit_pages').is_file())
     base=ROOT/'out'/a.name
     base.mkdir(parents=True,exist_ok=False)
     (base/'config.json').write_text(json.dumps(cfg,indent=2)+'\n')
@@ -50,23 +52,29 @@ async def run(a):
         record(dict(start_all=start_all,window=start_all))
         for j in a.lanes:
             name,side,seq=plan[j]
-            for k,(turn,info) in enumerate(seq[:a.turns]):
-                tested=await request(client,a.name+'-'+name,side,turn,k,info,
-                                     dict(local=k>0,why='test' if k else 'first'))
-                rows[tested['id']]=tested
-                # Mark the independent reference as a local follow-up for the
-                # shared inference client. original_k records its true position.
+            todo=[]
+            async def full(k,turn,info,tested):
                 ref=await request(client,a.name+'-ref-'+name,side,turn,k+1,info,
                     dict(local=True,why='full_reference',original_k=k),
                     cache_salt=f'{a.name}:{j}:{k}:independent-full-computation')
                 rows[ref['id']]=ref
                 pairs.append((tested['id'],ref['id']))
                 print(j,k,len(turn[1]),len(turn[2]),flush=True)
+            for k,(turn,info) in enumerate(seq[:a.turns]):
+                tested=await request(client,a.name+'-'+name,side,turn,k,info,
+                                     dict(local=k>0,why='test' if k else 'first'))
+                rows[tested['id']]=tested
+                # Mark the independent reference as a local follow-up for the
+                # shared inference client. original_k records its true position.
+                if a.defer:todo.append((k,turn,info,tested))
+                else:await full(k,turn,info,tested)
+            for entry in todo:await full(*entry)
     obs=choices(start,rows)
     summary=[]
     for left,right in pairs:
         b,c=obs[left],obs[right]
         summary.append(dict(test=left,ref=right,n=len(b),pre_force_sha=digest(b),
+                            zeros=b.count(0),reference_zeros=c.count(0),
                             reference_sha=digest(c),
                             disagree=[i for i,(x,y) in enumerate(zip(b,c)) if x!=y]))
     (base/'extra.json').write_text(json.dumps(summary,indent=2)+'\n')
@@ -80,4 +88,5 @@ if __name__=='__main__':
     p.add_argument('salt',type=int)
     p.add_argument('--lanes',nargs='+',type=int,default=[0,8,11])
     p.add_argument('--turns',type=int,default=3)
+    p.add_argument('--defer',action='store_true',help='run full references after the session')
     asyncio.run(run(p.parse_args()))

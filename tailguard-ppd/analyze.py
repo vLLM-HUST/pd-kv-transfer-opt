@@ -46,6 +46,24 @@ def verify_cal(arm,x,ref):
     assert all(r['rate']==1 for r in x['rqs'].values() if not r['local'])
 
 
+def verify_numeric(x,pairs):
+    result=[]
+    for e in pairs:
+        i,j=e['test'],e['ref']
+        r,ref=x['rqs'][i],x['rqs'][j]
+        v=x['vs'][i]
+        assert e['n']==r['y']==ref['y'] and ref['d']==ref['n']==r['n']
+        assert ref['local'] and r['decode']==ref['decode']
+        assert all(v[k]==x['vs'][j][k] for k in ('digest','target_sha'))
+        assert bool(e['disagree'])==(e['pre_force_sha']!=e['reference_sha'])
+        assert all(0<=t<e['n'] for t in e['disagree'])
+        result.append(dict(id=i,ref=j,lane=r['lane'],k=r['k'],prompt=r['n'],fa=r['fa'],ssm=r['ssm'],
+            selected=r['selected'],d=r['d'],reused=r['d_reused'],tokens=e['n'],
+            different=len(e['disagree']),zeros=e.get('zeros'),ref_zeros=e.get('reference_zeros')))
+    assert len(result)*2==len(x['vs'])
+    return result
+
+
 def verify_plan(a,x,ref):
     cfg,vs=x['cfg'],x['vs']
     m=cfg['mode']
@@ -193,6 +211,7 @@ def main(base=ROOT):
     plan={}
     data=[]
     detail=[]
+    numeric=[]
     arms=set()
     with tempfile.TemporaryDirectory() as d:
         root=Path(d)
@@ -204,6 +223,9 @@ def main(base=ROOT):
                 mode=x['cfg']['mode']
                 if mode=='profile':
                     verify_cal(a,x,read(folder/a/'result.json'))
+                if mode=='correctness':
+                    numeric.extend(verify_numeric(x,read(folder/a/'extra.json')))
+                    continue
                 verify_plan(a,x,plan)
                 route_check(x,root)
                 stages=['main']
@@ -221,6 +243,7 @@ def main(base=ROOT):
                         gate_ms=(v['d_submit']-v.get('d_eligible',v['d_submit']))/1e6))
     serialize(out/'summary.json',data)
     write(out/'requests.csv',detail)
+    if numeric:write(out/'before-force.csv',numeric)
 
 
 if __name__=='__main__':
