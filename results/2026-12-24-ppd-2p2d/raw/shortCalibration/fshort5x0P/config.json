@@ -1,0 +1,97 @@
+{
+  "config": "2P_2D",
+  "workload": "large_mid_bal",
+  "qps": 4,
+  "seed": 217,
+  "salt": 1520,
+  "t1": [
+    1024,
+    1024
+  ],
+  "t2": [
+    128,
+    128
+  ],
+  "arrival": [
+    0.8067611155554267,
+    0.873928310297962,
+    0.9463860175521303,
+    1.0182416523136886,
+    1.1224911682369414,
+    1.2007568075950716,
+    1.298659550647284,
+    1.6654495531287483,
+    1.8033739075872541,
+    2.022523644554742,
+    2.3362774943566365,
+    2.3956640968971574,
+    2.4170631200558175,
+    2.822534072255818,
+    2.9073051168127857,
+    2.9282528676617074,
+    3.133721200372202,
+    3.6226951475699387,
+    4.125509804072955,
+    4.1438731535505156,
+    4.21696759601069,
+    4.30248936495302,
+    4.814807054973258,
+    4.8592486323706146,
+    5.022725149996115,
+    5.2200978335671895,
+    6.0629236626029925,
+    6.5429521301941795,
+    6.770317005148913,
+    7.044343037280686,
+    7.167978381740271,
+    7.382625037638505,
+    7.662700185583718,
+    7.794420779956449,
+    8.202504478194369,
+    8.203171502776136,
+    9.42418598608173,
+    9.808999825264213,
+    9.84574462328259,
+    9.853835934155537
+  ],
+  "mode": "profile",
+  "dest": "freeprofiles",
+  "rate": 0,
+  "original": true,
+  "align_file": true,
+  "consumer_graph": {
+    "cudagraph_mode": "FULL_AND_PIECEWISE",
+    "cudagraph_capture_sizes": [
+      1,
+      2,
+      4,
+      8,
+      16,
+      1024,
+      2048,
+      3072,
+      4096
+    ]
+  },
+  "batched_budget": 4096,
+  "overlay": {
+    "before": {
+      "patch/platform/patch_mamba_block_aligned_split.py": "d7f5e7aafaae88e4a809dbb227cf03d4eceaf9459e151b060b3677d73ffbb0b2",
+      "core/recompute_scheduler.py": "3f12eb8dc19bbbbeb9eb642b5668abb27eea5d3d0d12415bce38a2207bac23d9",
+      "worker/model_runner_v1.py": "4e65e11bd2dddfae3f3a99f57496b2d0da061bb3314e699dca50327053feaa90",
+      "distributed/kv_transfer/kv_pool/ascend_store/pool_worker.py": "edd78b2175af6a3638bc6270ab7aa98c7071ff192d1f621eb2ad626310b16e30",
+      "distributed/kv_transfer/kv_pool/ascend_store/pool_scheduler.py": "edf650926acf51f273c27f454965861817a13b8bcc00389abf2a087310c87595",
+      "distributed/kv_transfer/kv_p2p/mooncake_connector.py": "eab9bba6dae188e7ae742a2e783893a8f7cdc339ca6e6b7b3683c5ef9c1bc4b6",
+      "patch/platform/patch_mamba_manager.py": "c962d7b4f0a1db456384b5e56d8dd5e124952127e7bcca7b9e4a35f11621bf53"
+    },
+    "after": {
+      "patch/platform/patch_mamba_block_aligned_split.py": "08e704295aaeb73a72c6d8894121657f6a1dd6fc4ded573ae69a3254ea036e20",
+      "core/recompute_scheduler.py": "3c86439b514a8c1b2dcfb55a74f1882e889bc2c2184862fa3c288cf73b3081be",
+      "worker/model_runner_v1.py": "49de398d518d45a4d8f4277c3c2306cfe7a075345d2ba2b86243e0afb9213be0",
+      "distributed/kv_transfer/kv_pool/ascend_store/pool_worker.py": "0da78f318c380859fe112af791817cfdd8d6c64a07fe4bd9df5956eb0135eb7b",
+      "distributed/kv_transfer/kv_pool/ascend_store/pool_scheduler.py": "1c8d197e91f3ae72aab9a6f30c21d38834a19b69961d50040c7b6585455f4840",
+      "distributed/kv_transfer/kv_p2p/mooncake_connector.py": "4f30072a14508b3e06a6ce869f60b2286ab8705082203f20ef3c772ace4b41b8",
+      "patch/platform/patch_mamba_manager.py": "82d5d1e96c41413d4d766c1c6d423c3895013ebb0701de451e5f2ef28c774216"
+    }
+  }
+}

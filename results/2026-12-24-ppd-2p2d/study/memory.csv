@@ -1,6 +1,12 @@
 arm,stage,instance,min_free,steps,native,admit,park,drain,fill,join,two_pages,released,release_calls
 bcut,main,D0,49,1489,1489,0,0,0,0,0,0,0,0
 bcut,main,D1,23,1836,1836,0,0,0,0,0,9,0,0
+mcst,main,D0,49,1892,1892,0,0,0,0,0,0,0,0
+mcst,main,D1,28,2226,2226,0,0,0,0,0,17,51,51
+freepaper,main,D0,65,2046,2046,0,0,0,0,0,0,0,0
+freepaper,main,D1,50,2174,2174,0,0,0,0,0,0,0,0
+freepaper2,main,D0,72,2086,2086,0,0,0,0,0,0,0,0
+freepaper2,main,D1,46,2319,2319,0,0,0,0,0,0,0,0
 gate7,main,D0,96,3032,0,86,0,2946,0,0,27,78,78
 gate7,main,D1,59,3288,0,101,0,3187,0,0,52,147,147
 gate7,prep,D0,101,823,823,0,0,0,0,0,0,0,0
