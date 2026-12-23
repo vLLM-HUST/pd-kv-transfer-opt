@@ -214,10 +214,10 @@ async def run(a):
     if a.fresh_turns:
         assert a.original and a.mode=='whole_p' and a.design=='probe' and a.arm.startswith('check')
     if whole:
-        assert a.design in ('cold','probe') and a.phase=='native' and a.reserve
+        assert a.design in ('cold','probe') and a.phase in ('native','separate') and a.reserve
     if a.phase=='pipeline':
         assert not whole and a.design in ('cold','probe','warm','smoke')
-    elif a.phase!='native':
+    elif a.phase!='native' and not whole:
         assert a.mode=='all_d' or (a.mode in ('boundary','static') and a.design!='cold')
     d=ROOT/'out'/a.arm
     d.mkdir(parents=True,exist_ok=False)

@@ -19,6 +19,7 @@ def process(d,prior,checks):
     work=defaultdict(list);sched=defaultdict(list);samples=defaultdict(list)
     def rid(k):
         return index[k.split('-0-')[0]]
+    phases=defaultdict(list)
     for role in 'PD':
         targets={i for i,r in seen.items() if r['whole_site']==role}
         fb=list(records(d/('feedback-'+role+'.jsonl.gz')))
@@ -35,6 +36,7 @@ def process(d,prior,checks):
                     i=rid(k)
                     assert i in targets and e['instance']==seen[i]['executor']
                     sched[i].append(n)
+                    phases[i].append(e.get('stream_stage','native'))
             if e['event']=='sample_step':
                 group={rid(k):n for k,n in e['batch'].items()}
                 for i,n in group.items():
@@ -60,6 +62,13 @@ def process(d,prior,checks):
             assert v['features']['gap']==old['features']['gap']
             assert all(v[f]==old[f] for f in ('input_tokens','target_tokens','target_sha','decode'))
             assert [n for _,n in work[i]]==sched[i]
+            if c['phase']=='separate':
+                assert all(t in ('park','drain') for t in phases[i])
+                assert all(t=='drain' for t in phases[i][-v['target_tokens']:])
+                assert all(n==1 for n in sched[i][-v['target_tokens']:])
+                assert all(t=='park' for t in phases[i][:-v['target_tokens']])
+            else:
+                assert all(t=='native' for t in phases[i])
             ss=samples[i]
             assert len(ss)==len(v['tokens'])==v['target_tokens'] and ss==sorted(ss)
             assert all(s<=t for s,t in zip(ss,v['tokens']))

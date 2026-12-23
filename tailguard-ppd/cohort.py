@@ -1,6 +1,6 @@
 """Bound interference by changing when a fresh stream can start.
 
-For local prefills only, never with speculative or multimodal inputs. This
+Never use with speculative or multimodal inputs. This
 module is called from a private copy of the Ascend scheduler, not the client.
 A 'park' step leaves at least the last input token uncomputed. No response
 tokens are held. A 'drain' step uses the original native decode path.
@@ -66,6 +66,17 @@ def select(stage,request,running):
     return stage,False
 
 
+def cached_last(stage,request,computed,loading,running):
+    # A synchronous HBM/Store hit is only known after select(). When the
+    # queue head already has N-1, parking would ask for zero work forever
+    # on an idle server. A started fill must finish first. With running
+    # work, zero new tokens stops admission until the parked batch finishes.
+    if not loading and not running and computed==request.num_prompt_tokens-1:
+        if stage=='park':return 'drain'
+        if stage=='fill':return 'join'
+    return stage
+
+
 def hooks(path):
     run='                num_new_tokens = self._mamba_block_aligned_split(request, num_new_tokens)'
     # Indentation of this call site is versioned with SCHED in consumer_overlay.
@@ -83,6 +94,8 @@ def hooks(path):
             (path,run,run+"""
             num_new_tokens = cohort.clip(stream_stage, request, request.num_computed_tokens, num_new_tokens)"""),
             (path,waiting,waiting+"""
+                    stream_stage = cohort.cached_last(
+                        stream_stage, request, num_computed_tokens, load_kv_async, self.running)
                     num_new_tokens = cohort.clip(stream_stage, request, num_computed_tokens, num_new_tokens)"""),
             (path,admit,admit+"""
                 if stream_stage == "drain":
