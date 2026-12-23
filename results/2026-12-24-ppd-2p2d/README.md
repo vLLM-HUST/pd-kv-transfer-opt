@@ -1,6 +1,6 @@
 # 1 Gbps 下，D 端能用多少计算换回 KV 传输？
 
-阶段记录，正式策略对照待完成。[论文、官方源码与平台适配](ppd.md) · [原始数据](raw/) · [逐项复算](../../tailguard-ppd/analyze.py) · [强制覆盖之前的检查](study/before-force.csv)
+阶段记录，正式策略对照待完成。[论文、官方源码与平台适配](ppd.md) · [状态恢复反例、修复与验收](cache-correctness.md) · [原始数据](raw/) · [逐项复算](../../tailguard-ppd/analyze.py)
 
 | 同一 200 条续轮 | 输出 token | 含排空时长 | token/s | 对 PD 变化 | 使用范围 |
 |---|---:|---:|---:|---:|---|
@@ -55,10 +55,10 @@ Static 的 11,480 个相邻输出间隔中，超过 200 ms 的间隔全部出现
 
 ### 主机池恢复存在正确性风险
 
-显存淘汰并从 D 本地 AscendStore 主机池恢复后，复用路径与完整重算出现连续 66 个不同 token。一次恢复同时有 Attention/Mamba 部分命中，另有 `dram` 事件要求恢复 40,960 token。读回边界上两个 TP 分片的四组哈希与重算一致，独立加入同步或串行 GET 均未修复。把 D 本地 Prefill 的起点限制在显存共同前缀后，247 个位置全部一致。需要继续检查模型实际读取的所有历史页。该问题不能归于 PPD 路由算法。
+显存淘汰并从 D 本地 AscendStore 主机池恢复后，复用路径与完整重算出现连续 66 个不同 token。机理是该版本 Ascend 重算调度器漏设同步读回标记，导致读回发生在使用之后。恢复同步读回标记后，显存未命中的 20 页注意力历史和三个循环状态组在模型前向入口全部匹配，247 个覆盖前采样位置一致。该问题不能归于 PPD 路由算法。
 
 ## 数据与下一步
 
 代码在 `tailguard-ppd/`，包括 `driver.py`、`profile_pair.py`、`policy.py`、`evidence.py`、`analyze.py`、`consumer_overlay.py` 和 `state_probe.py`。CPU 原始归档为 `/root/pd-kv-transfer/runs/tg-ppd-20261223-2341/`，发布数据在 `results/2026-12-24-ppd-2p2d/raw/`，失败 Dynamic 轮在 `excluded/`。
 
-下一步先单独验收 Mamba 状态的主机池恢复，要求每个缓存组的页哈希和独立完整重算都一致。修复后再跑 30 会话 Dynamic。策略研究应从“是否把请求送到 D”转为“D 有 headroom 且不打断在途 Decode 时才送到 D”，目标函数加入在途请求 P95/P99 出字间隔和实际 D 计算量。
+修复后在相同准入条件下重跑三组，测量吞吐变化和在途 Decode 的停顿。

@@ -42,7 +42,7 @@ def digest(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-def overlay(source,out,audit=False):
+def overlay(source,out,audit=False,sync=False):
     src=source/'vllm_ascend'
     ref={**REF,**(POOL_REF if audit else {})}
     assert not out.exists()
@@ -50,6 +50,20 @@ def overlay(source,out,audit=False):
     dst=out/'vllm_ascend'
     shutil.copytree(src,dst,ignore=shutil.ignore_patterns('__pycache__','*.pyc'))
     changes=[(SPLIT,ORIGINAL,LOCAL),(SCHED,LOG,EXTRA)]
+    if sync:
+        # Port the contract in vllm/v1/core/sched/scheduler.py:1229-32
+        # to the Ascend recompute scheduler. Async external handoffs have
+        # continued to the next request before self.running.append().
+        changes.extend([
+            (SCHED,'scheduled_new_reqs: list[Request] = []',
+             'has_sync_kv_loads = False\n        scheduled_new_reqs: list[Request] = []'),
+            (SCHED,'self.running.append(request)',
+             'self.running.append(request)\n                if num_external_computed_tokens > 0:\n                    assert not load_kv_async\n                    has_sync_kv_loads = True'),
+            (SCHED,'recomputed_reqs=recomputed_reqs,\n        )',
+             'recomputed_reqs=recomputed_reqs,\n            has_sync_kv_loads=has_sync_kv_loads,\n        )'),
+            (SCHED,'free_blocks=self.kv_cache_manager.block_pool.get_num_free_blocks(),',
+             'sync_load=has_sync_kv_loads, free_blocks=self.kv_cache_manager.block_pool.get_num_free_blocks(),'),
+        ])
     if audit:
         changes.extend([
             (RUNNER,'mamba_utils.do_mamba_copy_block(preprocess_bufs)',
@@ -78,5 +92,6 @@ if __name__=='__main__':
     p.add_argument('source',type=Path)
     p.add_argument('out',type=Path)
     p.add_argument('--audit',action='store_true')
+    p.add_argument('--sync',action='store_true')
     a=p.parse_args()
-    overlay(a.source,a.out,a.audit)
+    overlay(a.source,a.out,a.audit,a.sync)
