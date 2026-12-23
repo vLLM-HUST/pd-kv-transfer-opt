@@ -1,0 +1,172 @@
+"""Run paired arms on the archived 30 SWE sessions. No prompt content is logged."""
+import asyncio
+import argparse
+from collections import Counter
+from itertools import islice
+from pathlib import Path
+import time
+import os
+import json
+import aiohttp
+
+from replay import digest, history, record, ROOT, MODEL
+from policy import features, Route
+
+
+IDS = [16,29,17,14,20,25,12,15,4,21,9,5,23,10,30,24,28,19,1,7,2,31,6,26,8,11,18,3,27,0]
+
+
+def cases(salt):
+    sessions = {int(s['session'][-2:]):s for s in json.loads((ROOT/'intervals.json').read_text())}
+    plan = []
+    for j,i in enumerate(IDS):
+        s = dict(sessions[i])
+        s['warmup'] = s['warmup'] if j<12 else 0
+        assert s['decode'] == 'D'+str(j%2)
+        turns = list(islice(history(s), 8 if j<20 else 7))
+        seq, prev = [], []
+        for k,turn in enumerate(turns):
+            t,x,y,g = turn
+            sha = digest(x)
+            x[1] = salt
+            info = features(x, prev, y)
+            info.update(lane=j, original=sha, gap=g, turn=t)
+            seq.append((turn,info))
+            prev = x+y
+        plan.append((s['session'], s['decode'], seq))
+    assert len(plan)==30 and sum(len(e[2]) for e in plan)==230
+    return plan
+
+
+async def request(client,name,decode,turn,k,info,route):
+    t,ids,out,_ = turn
+    rid = f"{name}-{t}"
+    row = dict(id=rid,decode=decode,input_tokens=len(ids),target_tokens=len(out),
+               digest=digest(ids),target_sha=digest(out),start=time.time_ns(),tokens=[],k=k,features=info,**route)
+    try:
+        base = dict(model=MODEL,prompt=ids,temperature=0,ignore_eos=True,
+                    return_token_ids=True,teacher_forcing_request_id=rid)
+        params = None
+        if not route['local']:
+            params = dict(do_remote_decode=True,do_remote_prefill=False,remote_engine_id=None,
+                          remote_block_ids=None,remote_host=None,remote_port=None)
+            prefill = dict(base,max_tokens=1,min_tokens=1,stream=False,kv_transfer_params=params,
+                           teacher_forcing_token_ids=out[:1])
+            async with client.post("http://"+os.environ["PILOT_P_HOST"] + (":44871" if decode=="D0" else ":44872")+"/v1/completions",json=prefill) as resp:
+                resp.raise_for_status()
+                reply = await resp.json()
+                row["p_end"] = time.time_ns()
+                assert reply["choices"][0]["token_ids"] == out[:1]
+                row["p_id"] = reply["id"]
+                params = reply["kv_transfer_params"]
+                assert params["pilot_ticket"]
+        url = f"http://127.0.0.1:{45871+int(decode[1])}/v1/completions"
+        payload = dict(base,max_tokens=len(out),min_tokens=len(out),stream=True,
+                       teacher_forcing_token_ids=out)
+        if params is not None:
+            payload['kv_transfer_params']=params
+        row["d_submit"] = time.time_ns()
+        generated = []
+        async with client.post(url,json=payload) as resp:
+            resp.raise_for_status()
+            async for line in resp.content:
+                if not line.startswith(b"data: ") or line.strip()==b"data: [DONE]":
+                    continue
+                msg = json.loads(line[6:])
+                if "error" in msg:
+                    raise RuntimeError("engine stream error")
+                row["d_id"] = msg["id"]
+                for choice in msg["choices"]:
+                    chunk = choice.get("token_ids") or []
+                    row["tokens"].extend([time.time_ns()]*len(chunk))
+                    generated.extend(chunk)
+        if generated != out:
+            raise ValueError(("target mismatch",len(generated),len(out)))
+        row["state"]="done"
+        return row
+    except asyncio.CancelledError:
+        row["state"]="unfinished"
+        raise
+    except Exception as exc:
+        row.update(state="failed",error=type(exc).__name__)
+        raise
+    finally:
+        row["end"]=time.time_ns()
+        record(row)
+
+
+def make_client(total=420):
+    key=(ROOT/'api.key').read_text().strip()
+    return aiohttp.ClientSession(headers={'Authorization':'Bearer '+key},
+        connector=aiohttp.TCPConnector(force_close=True,limit=100),
+        read_bufsize=8*1024**2,timeout=aiohttp.ClientTimeout(total=total))
+
+
+async def run(a):
+    d=ROOT/'out'/a.arm
+    d.mkdir(parents=True,exist_ok=False)
+    plan = cases(a.salt)
+    if a.design=='smoke':
+        plan=[(s,side,t[:3]) for s,side,t in plan[:4]]
+    out=d/'client.jsonl'
+    os.environ['PILOT_LOG']=str(out)
+    async with make_client() as client:
+        router=Route(a.mode,ROOT/a.profile,a.wt,a.wp,a.hint,a.threshold)
+        metadata=dict(vars(a),version=1,origin=router.start)
+        (d/'config.json').write_text(json.dumps(metadata,indent=2)+'\n')
+        completed=[]
+        async def issue(j,k):
+            s,side,seq=plan[j]
+            turn,info=seq[k]
+            decision=router.decide(info,side,k)
+            v=await request(client,a.arm+'-'+s,side,turn,k,info,decision)
+            completed.append(v)
+            if len(completed)%20==0:
+                print(a.arm,len(completed),round((time.time_ns()-begin)/1e9,2),flush=True)
+        async def follow(j,first):
+            await asyncio.sleep(j//2*(0.7 if first==0 else 0.9))
+            for k in range(first,len(plan[j][2])):
+                if k>first:
+                    await asyncio.sleep(plan[j][2][k][0][3])
+                await issue(j,k)
+        async def warm(j):
+            await asyncio.sleep(j//2*0.7)
+            await issue(j,0)
+        begin=time.time_ns()
+        record(dict(start_all=begin))
+        if a.design in ('warm','smoke'):
+            await asyncio.gather(*(warm(j) for j in range(len(plan))))
+            record(dict(warm_end=time.time_ns()))
+            (d/'warm').touch()
+            await asyncio.sleep(5)
+            if a.hold:
+                while not (d/'go').is_file():
+                    await asyncio.sleep(.2)
+            first=1
+        else:
+            first=0
+        z=time.time_ns()
+        record(dict(window=z))
+        await asyncio.gather(*(follow(j,first) for j in range(len(plan))))
+        records=[v for v in completed if v['start']>=z]
+        tokens=sum(len(v['tokens']) for v in records)
+        secs=(max(v['end'] for v in records)-z)/1e9
+        print(a.arm,len(records),tokens,secs,tokens/secs,Counter(v['why'] for v in records),
+              'local',sum(v['local'] for v in records),flush=True)
+        record(dict(closed=time.time_ns()))
+        (d/'done').touch()
+
+
+if __name__=='__main__':
+    p=argparse.ArgumentParser()
+    p.add_argument('arm')
+    p.add_argument('mode')
+    p.add_argument('salt',type=int)
+    p.add_argument('--design',choices=['cold','warm','smoke'],default='warm')
+    p.add_argument('--profile',default='profiles')
+    p.add_argument('--threshold',default=512,type=int)
+    p.add_argument('--wt',default=1.,type=float)
+    p.add_argument('--wp',default=1.,type=float)
+    p.add_argument('--hint',default=0,type=int)
+    p.add_argument('--hold',action='store_true')
+    asyncio.run(run(p.parse_args()))
