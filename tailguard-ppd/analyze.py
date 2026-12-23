@@ -1,0 +1,230 @@
+"""Reproduce inclusive output throughput, routing, work and user-visible stalls.
+
+Run python -B tailguard-ppd/analyze.py. No model or private prompt is required.
+"""
+import argparse
+from collections import Counter, defaultdict
+from pathlib import Path
+from statistics import mean
+import math
+import tempfile
+from evidence import ROOT, NS, area, batches, load, quant, read, serialize, write
+from policy import Route, classify_workload, classify_context_length, find_nearest_qps
+
+
+def profile_tables(base):
+    refs={}
+    for d in batches(base):
+        for f in d.glob('*/result.json'):
+            r=read(f)
+            if r.get('mode')!='profile':continue
+            key=(r.get('dest','profiles'),r['config'],r['workload'],r['qps'])
+            assert key not in refs,key
+            refs[key]=r
+    return refs
+
+
+def rebuild(folder,refs):
+    for (dest,cfg,label,q),v in refs.items():
+        serialize(folder/dest/cfg/f'{cfg}_{label}_{q}.json',v)
+
+
+def mean_or_none(seq):
+    a=list(seq)
+    return mean(a) if a else None
+
+
+def verify_cal(arm,x,ref):
+    for k in (0,1):
+        req=[r for r in x['rqs'].values() if r['k']==k]
+        assert len(req)==len(ref['arrival'])
+        assert all([r['n'],r['y']]==(ref['t1'] if not k else
+            [sum(ref['t1'])+ref['t2'][0],ref['t2'][1]]) for r in req)
+        v=ref['turn'+str(k+1)]
+        for key in ('ttft_ms','tpot_ms'):
+            assert math.isclose(mean(r[key] for r in req),v['avg_'+key])
+    assert all(r['rate']==1 for r in x['rqs'].values() if not r['local'])
+
+
+def verify_plan(a,x,ref):
+    cfg,vs=x['cfg'],x['vs']
+    m=cfg['mode']
+    if m in ('profile','correctness'):return
+    plan={}
+    by_lane=defaultdict(list)
+    for i,v in vs.items():
+        assert v['id'].startswith(a+'-')
+        f=v['features']
+        assert f['append']+f['context']==v['input_tokens']
+        j,k=f['lane'],v['k']
+        assert v['decode']=='D'+str(j%2)
+        assert (j,k) not in plan
+        plan[j,k]=(i[len(a)+1:],v['decode'],v['input_tokens'],v['target_tokens'],
+                   f['gap'],f['original'],v['target_sha'],f['append'],f['context'])
+        by_lane[j].append(v)
+        if not v['local'] and k>0:
+            assert x['rqs'][i]['rate']==cfg.get('rate',1),(a,i)
+    for j,seq in by_lane.items():
+        seq=sorted(seq,key=lambda v:v['k'])
+        assert [v['k'] for v in seq]==list(range(len(seq)))
+        for l,r in zip(seq,seq[1:]):
+            assert r['start']>=l['end']
+            if r['k']>1 or cfg['design']=='cold':
+                dt=(r['start']-l['end'])/NS
+                assert dt>=r['features']['gap']-.005
+        assert not seq[0]['local']
+    if cfg['design'] in ('smoke','probe'):return
+    assert len(by_lane)==30 and len(plan)==230
+    assert sum(v['target_tokens'] for v in vs.values() if v['k'])==11680
+    if not ref:ref.update(plan)
+    assert plan==ref,a
+
+
+def route_check(x,folder):
+    c=x['cfg']
+    if c['mode'] not in ('dynamic','literal','paper','aligned'):return
+    rule=Route(c['mode'],folder/c['profile'],c['wt'],c['wp'],c['hint'],c['threshold'])
+    for j,v in enumerate(sorted(x['vs'].values(),key=lambda v:v['ordinal'])):
+        assert j+1==v['ordinal']
+        q=j/max(1.,(v['when']-c['origin'])/NS)
+        assert math.isclose(q,v['qps'])
+        ni,no,nc=v['ni'],v['no'],v['nc']
+        assert v['ctx']==classify_context_length(nc) and v['work']==classify_workload(ni,no)
+        assert v['qbin']==find_nearest_qps(q)
+        use=rule.engine.should_use_ppd(v['k']+1,ni,no,q,nc)
+        assert use==v['local']
+        if v['why'] in ('lookup','large_for_huge'):
+            t=rule.engine.performance_data['large' if v['ctx']=='huge' else v['ctx'],v['work'],v['qbin']]
+            assert t==v['table'] and (t['score']>0)==use
+        assert v['why']!='missing',v['id']
+
+
+def concurrency(rows):
+    events=sorted((t,n) for r in rows for t,n in ((r['start'],1),(r['end'],-1)))
+    k=high=0
+    for t,n in events:
+        k+=n
+        high=max(k,high)
+    return high
+
+
+def summary(a,x,stage):
+    c=x['cfg']
+    z=x['window'] if stage=='main' else x['start']
+    ids={i for i,v in x['vs'].items() if
+         (stage=='all' or (v['start']>=x['window'])==(stage=='main'))}
+    rqs={i:x['rqs'][i] for i in ids}
+    vs={i:x['vs'][i] for i in ids}
+    req=list(rqs.values())
+    remote=[r for r in req if not r['local']]
+    local=[r for r in req if r['local']]
+    out=sum(r['y'] for r in req)
+    sec=(max(r['end'] for r in req)-z)/NS
+    b=sum(r['bytes'] for r in remote)
+    rx=area([iv for r in remote for iv in r['rx']])
+    gaps=[]
+    for i,v in vs.items():
+        gaps.extend((b-a)/1e6 for a,b in zip(v['tokens'],v['tokens'][1:]))
+    s=dict(arm=a,stage=stage,mode=c['mode'],design=c.get('design','profile'),
+        reserve=c.get('reserve',0),done=len(req),lanes=len({r['lane'] for r in req}),
+        tokens=out,seconds=sec,tps=out/sec,local=len(local),remote=len(remote),
+        bytes=b,rx_s=rx,gbps=b*8/NS/rx if rx else 0,duty=rx/sec,wire_floor_s=b*8/NS,
+        p=sum(r['p'] for r in req),d=sum(r['d'] for r in req),
+        d_local=sum(r['d'] for r in local),append_local=sum(r['append'] for r in local),
+        d_reused=sum(r['d_reused'] for r in local),
+        peak=concurrency(req),inflight=sum(r['end']-r['start'] for r in req)/NS/sec,
+        dt_admit_ms=mean((v['d_submit']-v.get('d_eligible',v['d_submit']))/1e6 for v in vs.values()),
+        reasons=dict(sorted(Counter(v['why'] for v in vs.values()).items())),
+        qbins=dict(sorted(Counter(v['qbin'] for v in vs.values() if 'table' in v).items())),
+        cap=dict(sorted(Counter(r['rate'] for r in remote).items())))
+    for k in ('ttft_ms','tpot_ms','latency_ms','worst_ms'):
+        y=[r[k] for r in req if r[k] is not None]
+        s[k]=mean_or_none(y)
+        s[k+'_p95']=quant(y,.95)
+        s[k+'_p99']=quant(y,.99)
+    s['gaps']=len(gaps)
+    for q in (50,95,99,100):s['itl_p'+str(q)]=quant(gaps,q/100)
+    for t in (100,200,500,1000):
+        s[f'gap{t}']=sum(g>t for g in gaps)
+        s[f'req{t}']=sum(r['worst_ms']>t for r in req)
+        s[f'excess{t}_s']=sum(max(g-t,0) for g in gaps)/1000
+    s['decode_streams']=sum(r['last']-r['first'] for r in req)/NS/sec/2
+    waits=0
+    for side in ('D0','D1'):
+        subset=[r for r in req if r['decode']==side]
+        waiting=[(r['queued'],r['ready']) for r in subset if not r['local']]
+        ready=[(r['first'] if r['local'] else r['ready'],r['last']) for r in subset]
+        waits+=area(waiting+ready)-area(ready)
+        s[side+'_peak']=concurrency(subset)
+        s[side+'_finish_s']=(max(r['end'] for r in subset)-z)/NS
+    s['await_no_ready']=waits/(2*sec)
+    both=0
+    mixed=[]
+    pure=[]
+    long=[]
+    observed=0
+    units=[]
+    prev={}
+    for d,begin,end,batch,sampled in sorted(x['steps'],key=lambda e:e[2]):
+        if not any(i in ids for i in batch):continue
+        assert all(i in ids for i in batch)
+        already=[i for i in sampled if rqs[i]['first']<end]
+        if sampled:units.append(len(sampled))
+        sizes=[n for i,n in batch.items() if rqs[i]['local'] and rqs[i]['first']>=end]
+        if sizes and already:both+=1
+        if sizes:long.append((end-begin)/1e6)
+        for i in sampled:
+            if i in prev:
+                g=(end-prev[i])/1e6
+                (mixed if sizes else pure).append(g)
+                observed+=1
+            prev[i]=end
+    assert sum(units)==out and observed==len(gaps)
+    s.update(mixed_steps=both,prompt_steps=len(long),prompt_sum_s=sum(long)/1000,
+        sample_steps=len(units),batch=out/len(units),max_batch=max(units),
+        mixed_gaps=len(mixed),pure_gaps=len(pure),mixed_ms=mean_or_none(mixed),pure_ms=mean_or_none(pure),
+        mixed_gt200=sum(g>200 for g in mixed),pure_gt200=sum(g>200 for g in pure),
+        mixed_sum_s=sum(mixed)/1000,pure_sum_s=sum(pure)/1000)
+    return s
+
+
+def main(base=ROOT):
+    out=base/'study'
+    plan={}
+    data=[]
+    detail=[]
+    arms=set()
+    with tempfile.TemporaryDirectory() as d:
+        root=Path(d)
+        rebuild(root,profile_tables(base))
+        for folder in batches(base):
+            for a,x in load(folder).items():
+                assert a not in arms
+                arms.add(a)
+                mode=x['cfg']['mode']
+                if mode=='profile':
+                    verify_cal(a,x,read(folder/a/'result.json'))
+                verify_plan(a,x,plan)
+                route_check(x,root)
+                stages=['main']
+                if x['cfg'].get('design') in ('warm','smoke','probe'):
+                    stages+=['first','all']
+                for stage in stages:
+                    s=summary(a,x,stage)
+                    print(a,stage,s['tokens'],round(s['seconds'],3),round(s['tps'],3),
+                          'TTFT',round(s['ttft_ms']),'TPOT',round(s['tpot_ms'],2),'D',s['d'],flush=True)
+                    data.append(s)
+                for i,r in sorted(x['rqs'].items()):
+                    v=x['vs'][i]
+                    detail.append(dict(id=i,**{k:a for k,a in r.items() if k!='rx'},
+                        qbin=v.get('qbin'),work=v.get('work'),score=v.get('table',{}).get('score'),
+                        gate_ms=(v['d_submit']-v.get('d_eligible',v['d_submit']))/1e6))
+    serialize(out/'summary.json',data)
+    write(out/'requests.csv',detail)
+
+
+if __name__=='__main__':
+    if not __debug__:raise RuntimeError('Do not run with -O')
+    p=argparse.ArgumentParser()
+    p.add_argument('--base',type=Path,default=ROOT)
+    main(p.parse_args().base)

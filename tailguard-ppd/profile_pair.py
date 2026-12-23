@@ -40,7 +40,7 @@ def metrics(records):
     return dict(avg_ttft_ms=mean(ttft),avg_tpot_ms=mean(tpot),count=len(records))
 
 
-async def endpoint(client, name, workload, q, seed, local, salt, shape, context):
+async def endpoint(client, name, workload, q, seed, local, salt, shape, context, dest):
     d=ROOT/'out'/name
     d.mkdir(parents=True,exist_ok=False)
     os.environ['PILOT_LOG']=str(d/'client.jsonl')
@@ -61,7 +61,8 @@ async def endpoint(client, name, workload, q, seed, local, salt, shape, context)
         plan.append(seq)
     cfg='2P_2pD' if local else '2P_2D'
     settings=dict(config=cfg,workload=workload,qps=q,seed=seed,salt=salt,
-                  t1=context,t2=shape,arrival=times,mode='profile')
+                  t1=context,t2=shape,arrival=times,mode='profile',dest=dest,
+                  align_file=(ROOT/'align_local').exists())
     (d/'config.json').write_text(json.dumps(settings,indent=2)+'\n')
     async def pair(j):
         await asyncio.sleep(max(0.,times[j]-(time.monotonic()-start)))
@@ -100,7 +101,7 @@ async def run(a):
             for local in endpoints:
                 name=a.batch+str(idx)+('D' if local else 'P')
                 results[local]=await endpoint(client,name,label,q,seed,local,
-                    a.salt+idx*2+int(local),[shape['input'],shape['output']],context)
+                    a.salt+idx*2+int(local),[shape['input'],shape['output']],context,a.dest)
                 await asyncio.sleep(1)
             for obj in results.values():
                 target=p/obj["config"]/f'{obj["config"]}_{label}_{q}.json'

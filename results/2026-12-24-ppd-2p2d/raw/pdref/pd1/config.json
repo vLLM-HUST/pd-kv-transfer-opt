@@ -1,0 +1,14 @@
+{
+  "arm": "pd1",
+  "mode": "pd",
+  "salt": 352,
+  "design": "warm",
+  "profile": "profiles",
+  "threshold": 512,
+  "wt": 1.0,
+  "wp": 1.0,
+  "hint": 0,
+  "hold": false,
+  "version": 1,
+  "origin": 1798041797957352470
+}

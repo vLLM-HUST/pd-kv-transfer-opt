@@ -16,6 +16,38 @@ from policy import features, Route
 IDS = [16,29,17,14,20,25,12,15,4,21,9,5,23,10,30,24,28,19,1,7,2,31,6,26,8,11,18,3,27,0]
 
 
+class Reservation:
+    """FCFS D admission, inclusive of all in-service and receiving sequences.
+
+    Keep the arrival, P completion and response clocks independent of D admission.
+    Charge one attention page per 2048 positions, and room for three recurrent
+    groups (an old state, a current state and a transient page per group).
+    This is an admission estimate, not measured allocation.
+    """
+    def __init__(self, budget):
+        self.budget=budget
+        self.used=0
+        self.lock=asyncio.Lock()
+        self.changed=asyncio.Event()
+
+    async def reserve(self,row):
+        need=(row['input_tokens']+row['target_tokens']-1+2047)//2048+9
+        assert need<=self.budget
+        row.update(d_eligible=time.time_ns(),reserve=need)
+        async with self.lock:
+            while self.used+need>self.budget:
+                self.changed.clear()
+                await self.changed.wait()
+            self.used+=need
+            row['in_use']=self.used
+        return need
+
+    def release(self,n):
+        self.used-=n
+        assert self.used>=0
+        self.changed.set()
+
+
 def cases(salt):
     sessions = {int(s['session'][-2:]):s for s in json.loads((ROOT/'intervals.json').read_text())}
     plan = []
@@ -38,14 +70,17 @@ def cases(salt):
     return plan
 
 
-async def request(client,name,decode,turn,k,info,route):
+async def request(client,name,decode,turn,k,info,route,guard=None,cache_salt=None):
     t,ids,out,_ = turn
     rid = f"{name}-{t}"
     row = dict(id=rid,decode=decode,input_tokens=len(ids),target_tokens=len(out),
                digest=digest(ids),target_sha=digest(out),start=time.time_ns(),tokens=[],k=k,features=info,**route)
+    reserved=0
     try:
         base = dict(model=MODEL,prompt=ids,temperature=0,ignore_eos=True,
                     return_token_ids=True,teacher_forcing_request_id=rid)
+        if cache_salt is not None:
+            base['cache_salt']=cache_salt
         params = None
         if not route['local']:
             params = dict(do_remote_decode=True,do_remote_prefill=False,remote_engine_id=None,
@@ -65,6 +100,8 @@ async def request(client,name,decode,turn,k,info,route):
                        teacher_forcing_token_ids=out)
         if params is not None:
             payload['kv_transfer_params']=params
+        if guard is not None:
+            reserved=await guard.reserve(row)
         row["d_submit"] = time.time_ns()
         generated = []
         async with client.post(url,json=payload) as resp:
@@ -91,6 +128,8 @@ async def request(client,name,decode,turn,k,info,route):
         row.update(state="failed",error=type(exc).__name__)
         raise
     finally:
+        if reserved:
+            guard.release(reserved)
         row["end"]=time.time_ns()
         record(row)
 
@@ -108,18 +147,21 @@ async def run(a):
     plan = cases(a.salt)
     if a.design=='smoke':
         plan=[(s,side,t[:3]) for s,side,t in plan[:4]]
+    if a.design=='probe':
+        plan=[(s,side,t[:3]) for j,(s,side,t) in enumerate(plan) if j in (0,1,8,11)]
     out=d/'client.jsonl'
     os.environ['PILOT_LOG']=str(out)
     async with make_client() as client:
         router=Route(a.mode,ROOT/a.profile,a.wt,a.wp,a.hint,a.threshold)
-        metadata=dict(vars(a),version=1,origin=router.start)
+        metadata=dict(vars(a),version=3,origin=router.start,align_file=(ROOT/'align_local').exists())
         (d/'config.json').write_text(json.dumps(metadata,indent=2)+'\n')
         completed=[]
+        gates={d:Reservation(a.reserve) if a.reserve else None for d in ('D0','D1')}
         async def issue(j,k):
             s,side,seq=plan[j]
             turn,info=seq[k]
             decision=router.decide(info,side,k)
-            v=await request(client,a.arm+'-'+s,side,turn,k,info,decision)
+            v=await request(client,a.arm+'-'+s,side,turn,k,info,decision,gates[side])
             completed.append(v)
             if len(completed)%20==0:
                 print(a.arm,len(completed),round((time.time_ns()-begin)/1e9,2),flush=True)
@@ -134,7 +176,7 @@ async def run(a):
             await issue(j,0)
         begin=time.time_ns()
         record(dict(start_all=begin))
-        if a.design in ('warm','smoke'):
+        if a.design in ('warm','smoke','probe'):
             await asyncio.gather(*(warm(j) for j in range(len(plan))))
             record(dict(warm_end=time.time_ns()))
             (d/'warm').touch()
@@ -162,11 +204,12 @@ if __name__=='__main__':
     p.add_argument('arm')
     p.add_argument('mode')
     p.add_argument('salt',type=int)
-    p.add_argument('--design',choices=['cold','warm','smoke'],default='warm')
+    p.add_argument('--design',choices=['cold','warm','smoke','probe'],default='warm')
     p.add_argument('--profile',default='profiles')
     p.add_argument('--threshold',default=512,type=int)
     p.add_argument('--wt',default=1.,type=float)
     p.add_argument('--wp',default=1.,type=float)
     p.add_argument('--hint',default=0,type=int)
     p.add_argument('--hold',action='store_true')
+    p.add_argument('--reserve',type=int,default=0,help='optional FIFO admission budget per D, in physical blocks')
     asyncio.run(run(p.parse_args()))
