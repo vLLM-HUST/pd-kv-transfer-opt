@@ -1,0 +1,80 @@
+{
+  "config": "2P_2pD",
+  "workload": "large_huge_paste",
+  "qps": 1,
+  "seed": 112,
+  "salt": 2101,
+  "t1": [
+    1024,
+    1024
+  ],
+  "t2": [
+    1024,
+    32
+  ],
+  "arrival": [
+    0.656326718924898,
+    1.7532031866770181,
+    2.720349664295374,
+    3.9224681961968617,
+    6.2479391230984636,
+    7.6415138868000305,
+    7.81893960458612,
+    8.068585068710393,
+    8.675175954582299,
+    9.169681496849377
+  ],
+  "mode": "profile",
+  "dest": "scPackTable",
+  "rate": 1,
+  "original": true,
+  "cache_v2": true,
+  "align_file": true,
+  "consumer_graph": {
+    "cudagraph_mode": "FULL_AND_PIECEWISE",
+    "cudagraph_capture_sizes": [
+      1,
+      2,
+      4,
+      8,
+      16,
+      1024,
+      2048,
+      3072,
+      4096
+    ]
+  },
+  "batched_budget": 4096,
+  "overlay": {
+    "before": {
+      "patch/platform/patch_mamba_block_aligned_split.py": "d7f5e7aafaae88e4a809dbb227cf03d4eceaf9459e151b060b3677d73ffbb0b2",
+      "core/recompute_scheduler.py": "3f12eb8dc19bbbbeb9eb642b5668abb27eea5d3d0d12415bce38a2207bac23d9",
+      "worker/model_runner_v1.py": "4e65e11bd2dddfae3f3a99f57496b2d0da061bb3314e699dca50327053feaa90",
+      "distributed/kv_transfer/kv_pool/ascend_store/pool_worker.py": "edd78b2175af6a3638bc6270ab7aa98c7071ff192d1f621eb2ad626310b16e30",
+      "distributed/kv_transfer/kv_pool/ascend_store/pool_scheduler.py": "edf650926acf51f273c27f454965861817a13b8bcc00389abf2a087310c87595",
+      "distributed/kv_transfer/kv_p2p/mooncake_connector.py": "eab9bba6dae188e7ae742a2e783893a8f7cdc339ca6e6b7b3683c5ef9c1bc4b6",
+      "patch/platform/patch_mamba_manager.py": "c962d7b4f0a1db456384b5e56d8dd5e124952127e7bcca7b9e4a35f11621bf53"
+    },
+    "after": {
+      "patch/platform/patch_mamba_block_aligned_split.py": "b09ec48de651e45c349409ac276d927be6390377d7278e74e7569be2d6ad1fb2",
+      "core/recompute_scheduler.py": "d16f655cd39362a13a78b7cc6d85b2ab052e279b20614ab5880e6ec23dbe3e99",
+      "worker/model_runner_v1.py": "a62b44f5e25d6b8fac9be03d8f72e32233ac5c1f86ec3f42c98f2062abf06c15",
+      "distributed/kv_transfer/kv_pool/ascend_store/pool_worker.py": "0da78f318c380859fe112af791817cfdd8d6c64a07fe4bd9df5956eb0135eb7b",
+      "distributed/kv_transfer/kv_pool/ascend_store/pool_scheduler.py": "a2740fb242f591636fd7791857d9b223129b76a6a5f4367ec34bc1b00e0a175a",
+      "distributed/kv_transfer/kv_p2p/mooncake_connector.py": "5a0d0088d008d703c069040c180a23c34c88ffc507bf4b68608c40916cf9b874",
+      "patch/platform/patch_mamba_manager.py": "82d5d1e96c41413d4d766c1c6d423c3895013ebb0701de451e5f2ef28c774216"
+    }
+  },
+  "success_rate": 1.0,
+  "turn1": {
+    "avg_ttft_ms": 2127.1890396,
+    "avg_tpot_ms": 26.11792172179863,
+    "count": 10
+  },
+  "turn2": {
+    "avg_ttft_ms": 432.476085,
+    "avg_tpot_ms": 23.14168086451613,
+    "count": 10
+  },
+  "seconds": 41.693467659
+}

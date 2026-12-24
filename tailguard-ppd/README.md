@@ -4,7 +4,39 @@
 
 服务沿用两套 TP2/EP2 的 P 和 D、双侧独立 Mooncake 和 Host TCP。与已有 30 会话实验共用服务脚本、replay.py 和私有输入。部署时将本目录的运行脚本和 upstream/ppd_decision_engine.py 放在 D 侧 replay.py 旁，保留服务目录下的配置。运行须先确定两端无其他实验占用，发送端四进程共享限速设为 1 Gbps。不要把凭据、服务日志、模型和原始输入放进结果目录。
 
-以下是正式测量用的配置。D 使用 consumer_overlay.py 从冻结的 packages 生成私有副本，在载入服务前将 layer4 放到 PYTHONPATH 首位。启动时开启 align_local，d_store_policy 内容为 native。audit_pages 只在数值诊断时创建，正式阶段移除。启动与收尾沿用私有服务脚本。
+## 复现修正后的三组实验
+
+[双侧混合缓存与验证方法](../results/2026-12-24-ppd-2p2d/session-method.md) · [修正后的正式结果](../results/2026-12-24-ppd-2p2d/session-report.md)
+
+在原环境的私有目录使用冻结的 packages，P 和 D 都需放置 session_cache.py、packed_state.py、state_probe.py、consumer_overlay.py 及其依赖。两端原始 Store 布局、模型、限速和运行脚本不变。以下文件开关在实例启动前设置。两侧均开启 pack_state，均关闭 audit_pages 和 local_phase。D 的 d_store_policy 为 native，align_local 打开。以下每条命令按注释在相应节点执行。
+
+```sh
+# P 节点。180 是冻结启动器中的 producer 角色名。
+python3 -B consumer_overlay.py packages sess3 --audit --sync --boundary --holes --graphs --session
+cp sess3/manifest.json deployment.json
+touch pack_state
+PYTHONPATH="$ROOT/sess3:$PYTHONPATH" python -B launch.py 180 P0 P1
+
+# D 节点。cohort、small 和 repair 仅安装可选代码，正式实验没有开启它们。
+python3 -B consumer_overlay.py packages sess3 --audit --sync --boundary --holes --graphs --session --cohort --small --repair
+cp sess3/manifest.json deployment.json
+touch pack_state align_local
+PYTHONPATH="$ROOT/sess3:$PYTHONPATH" python -B graph_variant.py
+
+# 服务就绪后在 D 端运行。改名重跑时保持表目录与 --profile 一致。
+python -Bu profile_pair.py scgF huge_paste@1,huge_paste@2,huge_paste@0.5 2100 --original --dest scPackTable --reverse --cache-v2
+python -Bu profile_pair.py scgFq huge_paste@4 2106 --seed 217 --original --dest scPackTable --cache-v2
+python -Bu driver.py scStatic static 651 --reserve 169 --original --design cold --cache-v2 --profile scPackTable
+# 本次在这里重启两端释放旧池对象，仍加载相同的 sess3。每轮用独立隔离键。
+python -Bu driver.py scPD pd 652 --reserve 169 --original --design cold --cache-v2 --profile scPackTable
+python -Bu driver.py scDynamic dynamic 653 --reserve 169 --original --design cold --cache-v2 --profile scPackTable
+```
+
+无需 NPU 的复核可在仓库根目录运行 `python -B tailguard-ppd/test_session_cache.py` 和 `python -B tailguard-ppd/reproduce.py`。后者重算全部已发表的 CPU 表。只核对本次结果时，按顺序执行 session_audit.py、session_metrics.py 和 session_compare.py。保留 Python 断言。完整原始事件、配置、输入摘要和双 rank 回执位于结果目录的 raw 下。私有输入和模型另存。
+
+## 旧版实验的复现配置
+
+下列命令用于复核历史数据。D 使用 consumer_overlay.py 从冻结的 packages 生成私有副本，在载入服务前将 layer4 放到 PYTHONPATH 首位。启动时开启 align_local，d_store_policy 内容为 native。audit_pages 只在数值诊断时创建，正式阶段移除。启动与收尾沿用私有服务脚本。
 
 ```sh
 python3 -B consumer_overlay.py packages layer4 --audit --sync

@@ -47,7 +47,10 @@ def inspect(folder,x,ev):
             need=[r['n']-1]
             if role=='D':need.append(r['n']+r['y']-1)
             assert {(e['boundary'],e['rank']) for e in puts}=={(b,k) for b in need for k in range(2)},i
-            repeat=role=='P' and r['p_samples']>1
+            repeat=role=='P' and len(gets)>2
+            if repeat:
+                assert len(gets)==4 and resume
+                row['P_loads']=len(gets)//2
             if repeat:
                 assert (not gets)==(not resume) and len(gets)%2==0
             else:
@@ -58,7 +61,7 @@ def inspect(folder,x,ev):
                 assert all(n%2==0 for n in Counter(e['hbm'] for e in gets).values())
                 assert resume<=r['ctx']
                 if repeat:
-                    assert r['n']-resume<=r['p']+r['d']
+                    assert r['n']-resume<r['p']+r['d']
                 else:
                     assert r['n']-resume==r['p']+r['d'],(i,resume,r['n'],r['p'],r['d'])
                 row['hbm']=gets[0]['hbm']
@@ -104,8 +107,9 @@ def inspect(folder,x,ev):
             row[role+'_checked']=checked
             for name,z in [('put',puts),('get',gets)]:
                 row[role+'_'+name+'_B']=sum(e['bytes'] for e in z)
-                row[role+'_'+name+'_ms']=sum(max((e['ts_ns']-e['begin'])/1e6 for e in z if e['boundary']==b)
-                                                for b in {e['boundary'] for e in z})
+                by_rank=[[e for e in z if e['rank']==k] for k in (0,1)]
+                row[role+'_'+name+'_ms']=sum(max(e['ts_ns']-e['begin'] for e in pair)/1e6
+                                             for pair in zip(*by_rank,strict=True))
                 totals[role+'_'+name]+=len(z)//2
                 totals[role+'_'+name+'_B']+=row[role+'_'+name+'_B']
             totals[role+'_checked']+=checked
@@ -119,7 +123,7 @@ def reason(row,r):
     if row['extra']==0:return 'exact'
     if row['extra']<0:return 'cross_prefix'
     if row['transition']=='DP':return 'unseen_at_P'
-    if r['p_samples']>1:return 'rescheduled'
+    if row.get('P_loads',0)>1:return 'rescheduled'
     if row['logical']==23729 and row['common']==2410:return 'edited_history'
     if r['arm'].startswith('scg') or r['arm'] in ('checkScFinal','checkPackFull'):return 'unprocessed_history'
     if r['arm']=='checkScSplit':return 'cold_reference'

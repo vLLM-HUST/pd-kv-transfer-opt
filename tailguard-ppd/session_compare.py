@@ -29,8 +29,17 @@ def collect(new,base=ROOT):
     old={m:load(base/'raw'/p)[a]for m,(p,a)in OLD.items()}
     fresh={}
     checks={}
+    grid=base/'raw/scPackedGrid'
+    hashes={n:read(grid/(n+'.json'))['hash_at_export'] for n in 'PD'}
+    overlays={n:read(grid/(n+'-overlay.json'))for n in 'PD'}
     for folder in new:
         path=base/'raw'/folder
+        for n in 'PD':
+            assert read(path/(n+'.json'))['hash_at_export']==hashes[n]
+            assert read(path/(n+'-overlay.json'))==overlays[n]
+            assert all(e.get('packed') and 'hashes' not in e
+                       for e in records(path/f'events-{n}.jsonl.gz')
+                       if e['event'] in ('session_put','session_get') and e['bytes'])
         rows,_=audit(path)
         checks.update({v['id']:v for v in rows})
         for arm,x in load(path).items():
@@ -56,7 +65,7 @@ def collect(new,base=ROOT):
                     tables=profile_tables(base,done)
                     matched={k:v for k,v in tables.items()if k[0]==c['profile'] and done[k]<c['origin']}
                     if seq:
-                        assert len(matched)>=8 and all(r['cache_v2']for r in matched.values())
+                        assert len(matched)==8 and all(r['cache_v2']for r in matched.values())
                         assert all(v['why']!='missing'for v in x['vs'].values())
                     rebuild(Path(d),matched)
                     route_check(x,Path(d))
@@ -102,4 +111,4 @@ def collect(new,base=ROOT):
 
 if __name__=='__main__':
     import sys
-    collect(sys.argv[1:] or ['scPD','scStatic','scDynamic'])
+    collect(sys.argv[1:] or ['scPD','scPackStatic','scDynamic'])
