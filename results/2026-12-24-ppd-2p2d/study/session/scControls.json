@@ -1,0 +1,27 @@
+{
+  "checkScMiss": {
+    "P_put": 6,
+    "P_put_B": 763822080,
+    "P_get": 4,
+    "P_get_B": 635043840,
+    "P_checked": 66,
+    "D_put": 20,
+    "D_put_B": 2252472320,
+    "D_get": 4,
+    "D_get_B": 593100800,
+    "D_checked": 64,
+    "greedy": 539,
+    "diff": 6,
+    "paired_zero_tokens": 0
+  },
+  "checkScSplit": {
+    "D_put": 20,
+    "D_put_B": 2629959680,
+    "D_get": 0,
+    "D_get_B": 0,
+    "D_checked": 0,
+    "greedy": 539,
+    "diff": 4,
+    "paired_zero_tokens": 0
+  }
+}

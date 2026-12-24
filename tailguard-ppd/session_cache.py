@@ -172,7 +172,10 @@ def hooks(moon,runner,sched,planner,split):
     return [(moon,match,local+match),(moon,alloc,save+alloc),
             (moon,meta,meta+"""
         meta.tg_save=self.__dict__.pop("_tg_save",{})
-        meta.tg_load=self.__dict__.pop("_tg_load",{})"""),
+        meta.tg_load=self.__dict__.pop("_tg_load",{})
+        # A one-step prompt must install its save target before that very forward.
+        if meta.tg_load or meta.tg_save:
+            scheduler_output.has_sync_kv_loads=True"""),
             (moon,use,'        __import__("session_cache").load_meta(metadata)\n'+use),
             (planner,skip,'        if "tg_hbm" in (request.kv_transfer_params or {}):return 0,False\n'+skip),
             (sched,candidate,candidate.replace('request.kv_transfer_params.get("do_remote_prefill")',

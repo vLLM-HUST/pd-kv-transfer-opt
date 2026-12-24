@@ -40,6 +40,7 @@ async def run(a):
              lanes=a.lanes,salt=a.salt,turns=a.turns,defer=a.defer,boundary=a.boundary,repair=a.repair,
              store=(ROOT/'d_store_policy').read_text().strip() if (ROOT/'d_store_policy').is_file() else 'native',
              audit=(ROOT/'audit_pages').is_file())
+    cfg.update(continuation=a.continuation)
     cfg.update(runtime(),cache_v2=a.cache_v2,pattern=a.pattern,original=a.cache_v2,split_control=a.split_control,cold_apc=a.cold_apc,borrow=a.borrow,isolated=a.isolate_keys,checkpoint=a.checkpoint)
     if a.checkpoint!='none':assert a.isolate_keys and not a.boundary and not a.repair
     base=ROOT/'out'/a.name
@@ -47,6 +48,20 @@ async def run(a):
     (base/'config.json').write_text(json.dumps(cfg,indent=2)+'\n')
     os.environ['PILOT_LOG']=str(base/'client.jsonl')
     plan=cases(None if a.cache_v2 else a.salt)
+    if a.continuation:
+        from profile_pair import sample,features
+        assert a.turns==3 and a.cache_v2
+        for j in a.lanes:
+            seq=plan[j][2]
+            seq.clear()
+            history=[]
+            for k in range(a.turns):
+                x=history+sample(1024,112000+5*j+2*k)
+                y=sample(32,112000+5*j+2*k+1)
+                f=features(x,history,y)
+                f.update(lane=j,turn=k)
+                seq.append(((k,x,y,0.),f))
+                history=x+y
     start={p:p.stat().st_size for p in ROOT.glob('events-*.jsonl')}
     rows={}
     pairs=[]
@@ -115,6 +130,7 @@ if __name__=='__main__':
     p.add_argument('--borrow',action='store_true',help='Use with --repair to reuse cached state at B')
     p.add_argument('--isolate-keys',action='store_true')
     p.add_argument('--cache-v2',action='store_true')
+    p.add_argument('--continuation',action='store_true',help='Diagnostic with an unedited generated history')
     p.add_argument('--split-control',action='store_true')
     p.add_argument('--cold-apc',action='store_true',help='Isolate native APC, retain local session store')
     p.add_argument('--pattern',default='PDDPPDDD')

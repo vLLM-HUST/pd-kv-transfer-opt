@@ -1,0 +1,75 @@
+[
+  {
+    "test": "checkScFinal-swe-16-0",
+    "ref": "checkScFinal-ref-swe-16-0",
+    "n": 32,
+    "pre_force_sha": "0a7972eb063e08103f49d229e71eed64c95be0acff524a452fd35d5958829c92",
+    "zeros": 0,
+    "reference_zeros": 0,
+    "reference_sha": "6f881edc6b1b08a12dbd83146171f070f74efa84a55d517001a0639d4b96478c",
+    "disagree": [
+      8,
+      12
+    ]
+  },
+  {
+    "test": "checkScFinal-swe-16-1",
+    "ref": "checkScFinal-ref-swe-16-1",
+    "n": 32,
+    "pre_force_sha": "8d877761e05dd1dc0c03e3d66ed271e7e00181eac6a81ec60f902162b25bada9",
+    "zeros": 0,
+    "reference_zeros": 0,
+    "reference_sha": "940120a659a63771856f64ebcf40989d1dbb4e65ad73c42e54c8cfbb96958fe4",
+    "disagree": [
+      25
+    ]
+  },
+  {
+    "test": "checkScFinal-swe-16-2",
+    "ref": "checkScFinal-ref-swe-16-2",
+    "n": 32,
+    "pre_force_sha": "be519d8238e95a67cc2b9b53fa8afd771ffca70eef0600e45ea451fb28ebc52e",
+    "zeros": 0,
+    "reference_zeros": 0,
+    "reference_sha": "bf9929c940b8247b4f9f77739db783bef0073a713bf198b594a486dde305f98b",
+    "disagree": [
+      24
+    ]
+  },
+  {
+    "test": "checkScFinal-swe-29-0",
+    "ref": "checkScFinal-ref-swe-29-0",
+    "n": 32,
+    "pre_force_sha": "7738107c91354765219ba0607eb9f1e16eefa1c572f40de37f4fa98ea48a054b",
+    "zeros": 0,
+    "reference_zeros": 0,
+    "reference_sha": "7f0ae736ace094b04d52c5258118bd9678788aab652c2299f31ecde59711e5cf",
+    "disagree": [
+      29
+    ]
+  },
+  {
+    "test": "checkScFinal-swe-29-1",
+    "ref": "checkScFinal-ref-swe-29-1",
+    "n": 32,
+    "pre_force_sha": "05cfecf75697883c69cdae825e7e55139df82704e45f8febd043c8627cbee601",
+    "zeros": 0,
+    "reference_zeros": 0,
+    "reference_sha": "9644fbc6119724bc4ce738f71dabbd39b80e7ac60d06ac58f8ec405002cce51d",
+    "disagree": [
+      21
+    ]
+  },
+  {
+    "test": "checkScFinal-swe-29-2",
+    "ref": "checkScFinal-ref-swe-29-2",
+    "n": 32,
+    "pre_force_sha": "31cb5a40c961c489e6466b957a1775ccfedd9bb0c05922602045f7a8c6c69d2d",
+    "zeros": 0,
+    "reference_zeros": 0,
+    "reference_sha": "5c304f3868ffe98b4f9fc12d4ae74988a9ce07398864976c1dce84cf0e592cb6",
+    "disagree": [
+      17
+    ]
+  }
+]

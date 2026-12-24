@@ -101,7 +101,8 @@ def reason(row,r):
     if row['transition']=='DP':return 'unseen_at_P'
     if r['p_samples']>1:return 'rescheduled'
     if row['logical']==23729 and row['common']==2410:return 'edited_history'
-    if r['arm'].startswith('scg'):return 'unprocessed_history'
+    if r['arm'].startswith('scg') or r['arm']=='checkScFinal':return 'unprocessed_history'
+    if r['arm']=='checkScSplit':return 'cold_reference'
     return 'investigate'
 
 

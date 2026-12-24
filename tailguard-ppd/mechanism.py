@@ -48,6 +48,10 @@ def decompose(x):
         prev[r['lane']]=r
         if not p:continue
         level=min(r['n']-1,r['ctx'])//2048*2048
+        if x['cfg'].get('cache_v2'):
+            # The session directory supports sub-page hits. Use the actual
+            # LCP as benchmark; count an edited branch as residual work.
+            level=min(r['n']-1,r['ctx'])
         extra=(r['d']-r['n']+level) if r['local'] else None
         rows.append(dict(arm=r['arm'],id=i,lane=r['lane'],turn=r['k'],side=r['decode'],
             from_local=int(p['local']),to_local=int(r['local']),n=r['n'],out=r['y'],
