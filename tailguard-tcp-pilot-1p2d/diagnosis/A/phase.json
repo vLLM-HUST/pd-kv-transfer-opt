@@ -1,0 +1,30 @@
+{
+  "seconds": {
+    "denied": 158.86151743299956,
+    "pre_staging_alone": 83.9551527629998,
+    "staging_alone": 15.267805780999979,
+    "sending_alone": 78.40852740500034,
+    "send_or_later": 128.43238170800018,
+    "matched_only": 157.8906218179996,
+    "post_send_alone": 75.1590796179999,
+    "unmatched_alone": 115.16568328200026
+  },
+  "block_seconds": {
+    "staging": 717.1953192570003,
+    "sending": 4220.909529195014,
+    "pre_staging": 5185.957731662008,
+    "post_send": 3632.1693216870153,
+    "unmatched": 9608.647834979984
+  },
+  "transitions": {
+    "later_scheduled": 135,
+    "after_release": 122,
+    "sufficient_release": 122
+  },
+  "last_reject_to_admit_ms": {
+    "mean": 87.70013599259259,
+    "p50": 17.526895,
+    "p90": 310.34332380000006,
+    "p99": 853.6083024999994
+  }
+}

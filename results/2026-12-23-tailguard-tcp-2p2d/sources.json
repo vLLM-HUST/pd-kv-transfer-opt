@@ -1,0 +1,30 @@
+{
+  "tg-steady-20261223-2053": {
+    "SHA256SUMS": "d175461ab1fd25999adc4d2875d62def387f2d2c2faa0c7793c83cdbacb9cb75",
+    "raw/P.sha256": "802d5847640f4f2ca33d2cae06859ae2fe0fa8727d8a8f5ed7a834caff578baf",
+    "raw/D.sha256": "5e87ddf497d1eba21568f4f7ad3820829b4975ac630b372e290033387a8c31c0",
+    "raw/client.jsonl.gz": "428229f62e7bc47f7c9b836e16055b6e7a81c72b68ff6c16ce0673a90cac9da6",
+    "raw/H.csv": "4f519cb88263493da066b234cbef066d5aa4f27468826635cdfe4ec7ae866dc3",
+    "raw/L.csv": "a5e3a15e90b62c622a3466332b3104bfcab328fbf18f6d0ca17e6cb4cd1dea2d",
+    "raw/steady.py": "81a490f70ede467f2ae5c828dfa3f9416d890411f9fa46f219732420587482a5",
+    "raw/host_tcp.py": "22d590a94fe77d03702e1e50b3116563bcb57498a2bb4b722c90d9901eb8ec65",
+    "raw/hybrid.py": "f305326a26f6c934982889e2f2f848f05ea99bbead2143d1e552443fca517dcc",
+    "raw/replay.py": "77d7556a9ec127458182d891ffd44a75fc406fc85d26560a458ff0fa23890474",
+    "H/requests.csv": "101d98bcd530bb7742430327521760d89e8aa07c53c6e88cd5f2a8e3fab0c192",
+    "L/requests.csv": "7d184e1d6666d2de771c639134b853f3580dd0c2dbb0b4b3679265c2b49aab80",
+    "live.py": "f388ba3de0cfbc6aabd50e9f09a4e67b999a81a47138aa9cade69563a86aa3ed",
+    "validate.py": "fe2175a17c5cd2bd5e1a640ff6bd684a806298edfee3b2374248fe769847f1f8",
+    "slices.py": "700353623dd4f0be97dff5c8fa75a99804dca93f830399a9331d2bbb605f297e",
+    "comparison.json": "07497a0c448caf7e4da405698aada6a990574b75ae8bbaa67341e69c6c771c2a",
+    "sessions.csv": "ebd42d1173250352103892da56597ec7048d16981ea80324dc44b301853446fc",
+    "slices.csv": "4cd41006f98a9e82dd4d116d3acd6245b2f3dc77e917a540fc85f38f1750343e",
+    "milestones.csv": "733029568c08d697b4107de12111c73522ee0348a52066e29894fc6d84cc39e4"
+  },
+  "tg-cap-20261223-2026": {
+    "SHA256SUMS": "4c834acc1e09427138f2d6d0713b9f84767199eb4e91d540d413aeb2c3885c52",
+    "evidence/H/summary.json": "f3250334af4aa103f2c603528aac0c161a19879ece76440fae59d74a2eb070f2",
+    "evidence/L/summary.json": "39e2477ebe0d84d3232ca84e0b9596e47d775a371929575bab5ab802daf12c8c",
+    "calibration/calibration.jsonl": "b23335bda82ad96b9d2638b4e8745e68e4c8facb963608fbe9dc65fcad39975a",
+    "calibration/previous/previous.jsonl": "0c055c45def94c6cb4ab91ff31e32280f65327352c73c481913c8be556c75928"
+  }
+}

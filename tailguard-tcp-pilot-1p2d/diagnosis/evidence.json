@@ -1,0 +1,11 @@
+{
+  "run_id":"tailguard-diag",
+  "date_utc":"2026-12-22",
+  "source":"Selected fields transcribed from the 180 engine logs and both stop.py receipts",
+  "A":{"ready_180":"13:48:20","ready_112":"13:48:04","finished_112":"14:01:02","released_groups_180":[3170,3169],"released_groups_112":[107499,107498,107497]},
+  "B":{"ready_180":"14:06:04","ready_112":"14:06:18","finished_112":"14:19:45","released_groups_180":[24268,24267],"released_groups_112":[129402,129401,129400]},
+  "B_head":{"utc":"14:16:05","source":"pool_scheduler.py:533","request":"cmpl-8edd1a26a936447e-0-8e4fa183","total_tokens":123037,"kvpool_hit_tokens":120832,"need_to_load":120832},
+  "B_timeout":{"utc":"14:21:21","source":"mooncake_connector.py:244","ranks":[0,1],"request":"cmpl-99ed607ab24ff147-0-8b8b1a48","threshold_s":480,"message":"Force freed expired request","after_client_close":true},
+  "npu_smi_no_processes":{"180":[1,2],"112":[0,5,6,7]},
+  "no_system_shaping":true
+}

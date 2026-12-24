@@ -1,0 +1,24 @@
+{
+  "observed_utc": "2026-12-22T10:28:38Z",
+  "180": {"role":"P","physical_ids":[1,5],"hbm_used_mib":[3424,3420],"available_kib":1716864292,"cgroup_max_bytes":412316860416,"cgroup_used_bytes":129331200,"shm_gib":16},
+  "112": {"role":"D","physical_ids":[0,5,6,7],"hbm_used_mib":[3424,3418,3421,3419],"available_kib":1748919188,"cgroup_max_bytes":824633720832,"cgroup_used_bytes":119873536,"shm_gib":32},
+  "both": {
+    "device":"910B2","hbm_mib_per_device":65536,"health":"OK","npu_processes":0,
+    "npu_smi":"26.1.1","memlock_soft_hard_bytes":[67108864,67108864],
+    "CAP_NET_ADMIN":false,"tc_on_path":false,
+    "model_shards":14,"model_bytes":71903878016,
+    "config_sha256":"5e4d7f74fec2f360eb9cfbfcd6ec0c4c76e684d3a11caaed259d9fd9bfbc7944",
+    "index_sha256":"d8d0b7ca4e61ae107e3e87a3ff21136b3ac7c789e64bb24267227ca804e04205",
+    "tokenizer_hashes_match_selection":true,
+    "source_tree":"exp2-c-20261209-r1/packages",
+    "runtime":"restored-env venv-abi-diagnostic with private package copies",
+    "versions":{"vllm":"0.28.1.post1.dev103+ga67f6a5dd","vllm_ascend":"0.25.1rc2.dev125+hust.20260903.4.g74f0c0a2.d20261208","mooncake":"0.3.13.post1","cann":"9.1.0"},
+    "active_connector_before_patch_sha256":"fe80f5bdccbdfa5d10956e11b4705a578df944bd9895bc9a914fc462adf5652a",
+    "active_connector":"kv_p2p/mooncake_connector.py",
+    "reported_kv_tokens_per_instance":338439,
+    "mooncake_hybrid_connector_sha256":"7bcc56a089d47c6fb314708bee3176fec824609e4ecfeee24cb3335d80e3b5bc",
+    "runner_sha256":"39f79894e09cf5c51d485295ed8e1f8071e79780de6dae7e4b5bb21ebbdc71ec",
+    "gpu_runner_sha256":"5c246e2c6c2178d98df69bc3b6a63b44cd815eb129547051816782bcd3cd00b4",
+    "completion_protocol_sha256":"269d5da76913280d61a8a38e3e27ae5799254dcf4e4acb3d38b0ec982e4d7cf8"
+  }
+}
