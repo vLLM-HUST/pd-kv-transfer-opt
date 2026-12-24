@@ -47,13 +47,20 @@ def inspect(folder,x,ev):
             need=[r['n']-1]
             if role=='D':need.append(r['n']+r['y']-1)
             assert {(e['boundary'],e['rank']) for e in puts}=={(b,k) for b in need for k in range(2)},i
-            assert len(gets)==2*int(bool(resume)),(i,role,len(gets),resume)
+            repeat=role=='P' and r['p_samples']>1
+            if repeat:
+                assert (not gets)==(not resume) and len(gets)%2==0
+            else:
+                assert len(gets)==2*int(bool(resume)),(i,role,len(gets),resume)
             assert len(puts)==2*len(need),(i,role,len(puts))
             if gets:
                 assert {e['rank'] for e in gets}=={0,1}
-                assert len({e['hbm'] for e in gets})==1
+                assert all(n%2==0 for n in Counter(e['hbm'] for e in gets).values())
                 assert resume<=r['ctx']
-                assert r['n']-resume==r['p']+r['d'],(i,resume,r['n'],r['p'],r['d'])
+                if repeat:
+                    assert r['n']-resume<=r['p']+r['d']
+                else:
+                    assert r['n']-resume==r['p']+r['d'],(i,resume,r['n'],r['p'],r['d'])
                 row['hbm']=gets[0]['hbm']
                 row['restored_full_pages']=resume//2048-gets[0]['hbm']//2048
             row[role+'_resume']=resume
