@@ -1,10 +1,12 @@
 {
   "checkScFinal": {
+    "packed_calls": 0,
     "P_put": 4,
     "P_put_B": 509214720,
     "P_get": 2,
     "P_get_B": 212664320,
     "P_checked": 28,
+    "cross_checked": 56,
     "D_put": 12,
     "D_put_B": 1359872000,
     "D_get": 2,
@@ -15,11 +17,13 @@
     "paired_zero_tokens": 0
   },
   "checkScFixed": {
+    "packed_calls": 0,
     "P_put": 6,
     "P_put_B": 763822080,
     "P_get": 4,
     "P_get_B": 635043840,
     "P_checked": 66,
+    "cross_checked": 84,
     "D_put": 20,
     "D_put_B": 2252472320,
     "D_get": 4,

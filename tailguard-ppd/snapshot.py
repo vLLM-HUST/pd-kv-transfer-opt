@@ -131,7 +131,7 @@ def snapshot(role, batch, names):
     assert len(keys)==2*len(lookup),(len(keys),len(lookup))
     save('feedback-'+role+'.jsonl.gz',gz(bytes(fb)))
     sources=['host_tcp.py','staging.py','hybrid.py','block_diag.py','launch.py',
-             'cohort.py','repair.py','producer_phase.py','delayed.py','session_cache.py','state_probe.py','consumer_overlay.py']
+             'cohort.py','repair.py','producer_phase.py','delayed.py','session_cache.py','state_probe.py','consumer_overlay.py','packed_state.py']
     if Path('deployment.json').is_file():
         save(role+'-overlay.json',Path('deployment.json').read_bytes())
     if role=='D':

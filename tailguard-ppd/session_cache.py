@@ -101,16 +101,22 @@ def io(rid,blocks,n,tag,pages,hbm,load):
         present=pool.m_store.exists([e[0] for e in items])
         assert len(present)==len(items)
         items=[e for e,v in zip(items,present) if v!=1]
+    packed=Path('pack_state').exists() and len(items)>=4
     if items:
-        args=[[e[j]for e in items] for j in range(3)]
+        if packed:
+            from packed_state import prepare
+            args,scatter=prepare(pool,items,load)
+        else:
+            args=[[e[j]for e in items] for j in range(3)]
         if load:
             rc=pool.m_store.get(*args)
             assert rc is not None and list(rc)==[0]*len(items),(rid,n,rc)
+            if packed:scatter()
         else:
             pool.m_store.put(*args)
             assert list(pool.m_store.exists(args[0]))==[1]*len(items),(rid,n)
     event('session_get' if load else 'session_put',request=rid,rank=pool.tp_rank,
-          begin=t,boundary=n,tag=tag,hbm=hbm,pages=len(items)-3,
+          begin=t,boundary=n,tag=tag,hbm=hbm,pages=max(0,len(items)-3),packed=packed,
           bytes=sum(sum(e[2]) for e in items),**audit(pool,items))
 
 

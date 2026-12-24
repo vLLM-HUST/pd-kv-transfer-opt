@@ -23,6 +23,8 @@ def inspect(folder,x,ev):
     saved={}
     history={}
     totals=Counter()
+    cross={}
+    formal=x["cfg"]["mode"]!="correctness"
     output=[]
     for i,r in sorted(x['rqs'].items(),key=lambda t:t[1]['start']):
         v=x['vs'][i]
@@ -59,12 +61,23 @@ def inspect(folder,x,ev):
             for e in seq:
                 n=e['boundary']
                 key=(role,lane,e['rank'],n,e['tag'])
+                if formal:assert 'hashes' not in e
+                totals['packed_calls']+=int(e.get('packed',False))
                 if not e['bytes']:
                     assert e['event']=='session_put' and key in saved
                     continue
                 assert e['pages']>=1 and e['bytes']==32194560+20971520*e['pages']
                 if e['event']=='session_put':
                     saved[key]=e
+                    if 'hashes' in e and not r['local'] and n==r['n']-1:
+                        # Same handoff on corresponding TP ranks. Complete KV pages
+                        # can have separate owners, but the handoff tail is sent.
+                        z=(i,e['rank'])
+                        tail={k:v for k,v in e['hashes'].items() if k.split('/')[-1]==str((n-1)//2048)}
+                        if role=='P':cross[z]=tail
+                        else:
+                            assert cross[z]==tail and len(tail)==7,(z,set(tail),set(cross[z]))
+                            totals['cross_checked']+=len(tail)
                     continue
                 old=saved[key]
                 assert old['ts_ns']<=e['begin'] and n==resume
@@ -101,7 +114,7 @@ def reason(row,r):
     if row['transition']=='DP':return 'unseen_at_P'
     if r['p_samples']>1:return 'rescheduled'
     if row['logical']==23729 and row['common']==2410:return 'edited_history'
-    if r['arm'].startswith('scg') or r['arm']=='checkScFinal':return 'unprocessed_history'
+    if r['arm'].startswith('scg') or r['arm'] in ('checkScFinal','checkPackFull'):return 'unprocessed_history'
     if r['arm']=='checkScSplit':return 'cold_reference'
     return 'investigate'
 
