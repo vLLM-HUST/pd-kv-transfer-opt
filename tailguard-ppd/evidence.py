@@ -142,9 +142,9 @@ def load(folder):
                     assert all(i in batch for i in e['requests'])
                     p_samples.update(e['requests'])
             elif typ=='sparse_release':
-                assert role=='D' and key(e['request']) in calls
+                assert key(e['request']) in calls
                 assert 0<e['count']<=e['exclusive_stop']<=(e['processed']-1)//2048
-            elif typ not in ('layout','lookup','apc','dram','state_page','state_get','forward_state','end_saved','end_loaded'):
+            elif typ not in ('layout','lookup','apc','dram','state_page','state_get','forward_state','end_saved','end_loaded','session_put','session_get'):
                 raise ValueError(typ)
         if role=='P':
             # P can be preempted and issue the single-token step twice.

@@ -1,0 +1,17 @@
+{
+  "checkSc1": {
+    "P_put": 12,
+    "P_put_B": 4086169600,
+    "P_get": 8,
+    "P_get_B": 850657280,
+    "P_checked": 112,
+    "D_put": 40,
+    "D_put_B": 7063470080,
+    "D_get": 8,
+    "D_get_B": 850657280,
+    "D_checked": 112,
+    "greedy": 1290,
+    "diff": 7,
+    "paired_zero_tokens": 1
+  }
+}

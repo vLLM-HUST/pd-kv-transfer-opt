@@ -46,7 +46,7 @@ def digest(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-def overlay(source,out,audit=False,sync=False,boundary=False,cohort=False,holes=False,graphs=False,repair=False,small=False,exact=False):
+def overlay(source,out,audit=False,sync=False,boundary=False,cohort=False,holes=False,graphs=False,repair=False,small=False,exact=False,session=False):
     src=source/'vllm_ascend'
     ref={**REF,**(POOL_REF if audit else {}),**(BREF if boundary else {}),**(MREF if holes else {})}
     assert not out.exists()
@@ -119,6 +119,10 @@ def overlay(source,out,audit=False,sync=False,boundary=False,cohort=False,holes=
         assert audit and sync
         from checkpoint import hooks
         changes.extend(hooks(MOON,RUNNER,SCHED,PLANNER))
+    if session:
+        assert audit and sync and boundary and not exact
+        from session_cache import hooks
+        changes.extend(hooks(MOON,RUNNER,SCHED,PLANNER,SPLIT))
     if holes:
         # Upstream uses a contiguous scan that stops at the first null block.
         # With two-page aligned advances there can be older, non-null states
@@ -176,5 +180,6 @@ if __name__=='__main__':
     p.add_argument('--repair',action='store_true')
     p.add_argument('--small',action='store_true')
     p.add_argument('--exact',action='store_true')
+    p.add_argument('--session',action='store_true')
     a=p.parse_args()
-    overlay(a.source,a.out,a.audit,a.sync,a.boundary,a.cohort,a.holes,a.graphs,a.repair,a.small,a.exact)
+    overlay(a.source,a.out,a.audit,a.sync,a.boundary,a.cohort,a.holes,a.graphs,a.repair,a.small,a.exact,a.session)

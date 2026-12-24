@@ -40,7 +40,7 @@ def metrics(records):
     return dict(avg_ttft_ms=mean(ttft),avg_tpot_ms=mean(tpot),count=len(records))
 
 
-async def endpoint(client, name, workload, q, seed, local, salt, shape, context, dest, rate, original):
+async def endpoint(client, name, workload, q, seed, local, salt, shape, context, dest, rate, original, cache_v2):
     d=ROOT/'out'/name
     d.mkdir(parents=True,exist_ok=False)
     os.environ['PILOT_LOG']=str(d/'client.jsonl')
@@ -62,15 +62,17 @@ async def endpoint(client, name, workload, q, seed, local, salt, shape, context,
     cfg='2P_2pD' if local else '2P_2D'
     settings=dict(config=cfg,workload=workload,qps=q,seed=seed,salt=salt,
                   t1=context,t2=shape,arrival=times,mode='profile',dest=dest,
-                  rate=rate,original=original,align_file=(ROOT/'align_local').exists(),**runtime())
+                  rate=rate,original=original,cache_v2=cache_v2,align_file=(ROOT/'align_local').exists(),**runtime())
     (d/'config.json').write_text(json.dumps(settings,indent=2)+'\n')
     async def pair(j):
         await asyncio.sleep(max(0.,times[j]-(time.monotonic()-start)))
+        from session_cache import History
+        cache=History() if cache_v2 else None
         rows=[]
         for k,(turn,f) in enumerate(plan[j]):
             r=await request(client,name+'-cal-'+str(j),'D'+str(j%2),turn,k,f,
                             dict(local=bool(k and local),why='profile' if k else 'first'),
-                            cache_salt=f'cal:{name}:{salt}' if original else None)
+                            cache=cache,cache_salt=f'cal:{name}:{salt}' if original else None)
             rows.append(r)
         return rows
     start=time.monotonic()
@@ -102,7 +104,7 @@ async def run(a):
             for local in endpoints:
                 name=a.batch+str(idx)+('D' if local else 'P')
                 results[local]=await endpoint(client,name,label,q,seed,local,
-                    a.salt+idx*2+int(local),[shape['input'],shape['output']],context,a.dest,a.rate,a.original)
+                    a.salt+idx*2+int(local),[shape['input'],shape['output']],context,a.dest,a.rate,a.original,a.cache_v2)
                 await asyncio.sleep(1)
             for obj in results.values():
                 target=p/obj["config"]/f'{obj["config"]}_{label}_{q}.json'
@@ -121,6 +123,7 @@ if __name__=='__main__':
     ap.add_argument('points')
     ap.add_argument('salt',type=int)
     ap.add_argument('--seed',type=int,default=112)
+    ap.add_argument('--cache-v2',action='store_true')
     ap.add_argument('--reverse',action='store_true')
     ap.add_argument('--original',action='store_true')
     ap.add_argument('--rate',type=int,choices=(0,1,5,10),default=1)

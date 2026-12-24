@@ -101,7 +101,7 @@ def cases(salt, start_from="window"):
 
 
 async def request(client,name,decode,turn,k,info,route,guard=None,cache_salt=None,live=None,
-                  checkpoint='none',prior=0):
+                  checkpoint='none',prior=0,cache=None,cold_apc=False):
     t,ids,out,_ = turn
     rid = f"{name}-{t}"
     row = dict(id=rid,decode=decode,input_tokens=len(ids),target_tokens=len(out),
@@ -117,7 +117,7 @@ async def request(client,name,decode,turn,k,info,route,guard=None,cache_salt=Non
         base = dict(model=MODEL,prompt=ids,temperature=0,ignore_eos=True,
                     return_token_ids=True,teacher_forcing_request_id=rid)
         if cache_salt is not None:
-            base['cache_salt']=cache_salt
+            base['cache_salt']=cache_salt+(f':cold-apc:{k}' if cold_apc else '')
         params = None
         options={}
         if checkpoint!='none':
@@ -133,9 +133,13 @@ async def request(client,name,decode,turn,k,info,route,guard=None,cache_salt=Non
             assert not route['local'] and cut==landing(len(ids))
         if repair:
             assert cut and k==1 and info['context']>=cut
+        if cache is not None:
+            assert cache_salt and not options and not cut
+            p_options,options=cache.plan(cache_salt+':'+name,ids,out,not route['local'],row)
         if not route['local']:
             params = dict(do_remote_decode=True,do_remote_prefill=False,remote_engine_id=None,
                           remote_block_ids=None,remote_host=None,remote_port=None)
+            if cache is not None:params.update(p_options)
             if repair:params['borrow_at' if borrow else 'repair_end']=cut
             # The P worker removes the last prompt element. On a split the
             # extra element is the known next input, not a generated output.
@@ -190,6 +194,7 @@ async def request(client,name,decode,turn,k,info,route,guard=None,cache_salt=Non
                     generated.extend(chunk)
         if generated != out:
             raise ValueError(("target mismatch",len(generated),len(out)))
+        if cache is not None:cache.commit(p_options,options)
         row["state"]="done"
         if live:
             t=live.finish(info["lane"],k)
@@ -266,6 +271,9 @@ async def run(a):
         metadata["source"]={f:hashlib.sha256((ROOT/f).read_bytes()).hexdigest() for f in
             ['driver.py','policy.py','placement.py','cohort.py','delayed.py','ppd_decision_engine.py'] if (ROOT/f).exists()}
         (d/'config.json').write_text(json.dumps(metadata,indent=2)+'\n')
+        from session_cache import History
+        if a.cache_v2:assert a.original and a.phase=='native' and a.mode in ('static','dynamic','pd')
+        histories=[History() if a.cache_v2 else None for _ in plan]
         completed=[]
         gates={d:Reservation(a.reserve) if a.reserve else None for d in ('D0','D1','P0','P1')}
         async def issue(j,k):
@@ -284,7 +292,7 @@ async def run(a):
                 decision=router.decide(info,side,k)
             key=f'swe:{a.arm}:{a.salt}' if a.original else None
             if a.fresh_turns:key+=f':{j}:{k}'
-            v=await request(client,a.arm+'-'+s,side,turn,k,info,decision,gates[server],cache_salt=key,live=live,
+            v=await request(client,a.arm+'-'+s,side,turn,k,info,decision,gates[server],cache_salt=key,live=live,cache=histories[j],
                             checkpoint=a.checkpoint,prior=seq[k-1][1]['input']-1 if k else 0)
             completed.append(v)
             if len(completed)%20==0:
@@ -332,6 +340,7 @@ if __name__=='__main__':
     p.add_argument('--design',choices=['cold','warm','smoke','probe'],default='warm')
     p.add_argument('--profile',default='profiles')
     p.add_argument('--original',action='store_true',help='Unchanged token IDs, new vLLM cache_salt per run')
+    p.add_argument('--cache-v2',action='store_true')
     p.add_argument('--fresh-turns',action='store_true',help='No prefix reuse, P correctness reference only')
     p.add_argument('--rate',type=int,default=1,choices=(0,1,5,10),help='Expected shared sender rate, checked offline')
     p.add_argument('--start-from',choices=['window','origin','next5'],default='window')
