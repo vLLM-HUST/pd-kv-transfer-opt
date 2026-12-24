@@ -128,6 +128,15 @@ checkrepair-swe-04-32,checkrepair-ref-swe-04-32,8,2,51110,49152,49152,49152,1958
 checkrepair-swe-05-80,checkrepair-ref-swe-05-80,11,0,78548,0,0,0,1,,97,0,0,0
 checkrepair-swe-05-81,checkrepair-ref-swe-05-81,11,1,79226,77824,0,77824,1402,,84,1,0,0
 checkrepair-swe-05-82,checkrepair-ref-swe-05-82,11,2,79369,77824,77824,77824,1545,77824,66,0,0,0
+checkend-swe-16-0,checkend-ref-swe-16-0,0,0,3084,0,0,0,1,,75,0,0,0
+checkend-swe-16-1,checkend-ref-swe-16-1,0,1,3680,2048,0,2048,597,3083,42,1,0,0
+checkend-swe-16-2,checkend-ref-swe-16-2,0,2,4017,2048,0,0,4017,0,69,0,0,0
+checkend-swe-04-30,checkend-ref-swe-04-30,8,0,50362,0,0,0,1,,75,0,0,0
+checkend-swe-04-31,checkend-ref-swe-04-31,8,1,50822,49152,0,49152,461,50361,97,0,0,0
+checkend-swe-04-32,checkend-ref-swe-04-32,8,2,51110,49152,0,0,51110,0,64,0,0,0
+checkend-swe-05-80,checkend-ref-swe-05-80,11,0,78548,0,0,0,1,,97,0,0,0
+checkend-swe-05-81,checkend-ref-swe-05-81,11,1,79226,77824,0,77824,679,78547,84,0,0,0
+checkend-swe-05-82,checkend-ref-swe-05-82,11,2,79369,77824,0,0,79369,0,66,0,0,0
 checkfix-swe-05-80,checkfix-ref-swe-05-80,11,0,78548,0,0,0,1,,97,0,0,0
 checkfix-swe-05-81,checkfix-ref-swe-05-81,11,1,79226,77824,0,0,79226,0,84,0,0,0
 checkfix-swe-05-82,checkfix-ref-swe-05-82,11,2,79369,38912,73728,36864,1545,77824,66,0,0,0
