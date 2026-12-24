@@ -1,0 +1,16 @@
+{
+  "arm": "npr",
+  "mode": "static",
+  "salt": 356,
+  "design": "probe",
+  "profile": "profiles",
+  "threshold": 512,
+  "wt": 1.0,
+  "wp": 1.0,
+  "hint": 0,
+  "hold": false,
+  "reserve": 0,
+  "version": 3,
+  "origin": 1798042603413574702,
+  "align_file": false
+}

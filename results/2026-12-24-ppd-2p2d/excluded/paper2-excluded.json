@@ -1,0 +1,14 @@
+{
+  "arm": "paper2",
+  "mode": "paper",
+  "threshold": 0,
+  "salt": 376,
+  "expected_warm": 30,
+  "completed_warm": 24,
+  "completed_main": 0,
+  "excluded": true,
+  "layer": "layer4",
+  "time_utc": "2026-12-23 17:39:22",
+  "error": "D1 rank 1: ACL EE9999 rtMemcpyAsyncTask can not be null during graph update; incomplete. Terminated the driver before subsequent arms.",
+  "driver_sha256": "bf7ce698d53e69c8cef5c6ffc5a32da339fc32eb08641721544219d7a640aac2"
+}

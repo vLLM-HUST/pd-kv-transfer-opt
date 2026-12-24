@@ -1,0 +1,52 @@
+{
+  "arm": "dy1",
+  "mode": "dynamic",
+  "salt": 350,
+  "excluded": true,
+  "driver_sha256": "d80115f5831a537e93d5b69b21f09b8970a25d248cad57a8b49d9e9bab06a424",
+  "states": {
+    "done": 43,
+    "failed": 2,
+    "unfinished": 22
+  },
+  "bad": [
+    {
+      "id": "dy1-swe-19-1",
+      "target": 41,
+      "observed": 0,
+      "error": "ValueError"
+    },
+    {
+      "id": "dy1-swe-24-1",
+      "target": 126,
+      "observed": 0,
+      "error": "ValueError"
+    }
+  ],
+  "preempt": [
+    {
+      "instance": "D1",
+      "utc": "16:02:17",
+      "request": "cmpl-9538f06219b9be06-0-b6088de9",
+      "computed": 373
+    },
+    {
+      "instance": "D1",
+      "utc": "16:02:17",
+      "request": "cmpl-beca1b16d680cef1-0-862c4922",
+      "computed": 2679
+    },
+    {
+      "instance": "D1",
+      "utc": "16:02:17",
+      "request": "cmpl-8ef7eea504c83ec2-0-a35daf9f",
+      "computed": 3211
+    },
+    {
+      "instance": "D1",
+      "utc": "16:02:17",
+      "request": "cmpl-bbb8b53cd5439ccd-0-bd11634e",
+      "computed": 2949
+    }
+  ]
+}

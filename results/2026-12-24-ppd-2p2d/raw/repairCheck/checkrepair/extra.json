@@ -1,0 +1,67 @@
+[
+  {
+    "test": "checkrepair-swe-04-30",
+    "ref": "checkrepair-ref-swe-04-30",
+    "n": 75,
+    "pre_force_sha": "d2d7b79f3c7d8919e9320e691b7463a50345180701485b466c72c28fafb7824b",
+    "zeros": 0,
+    "reference_zeros": 0,
+    "reference_sha": "d2d7b79f3c7d8919e9320e691b7463a50345180701485b466c72c28fafb7824b",
+    "disagree": []
+  },
+  {
+    "test": "checkrepair-swe-04-31",
+    "ref": "checkrepair-ref-swe-04-31",
+    "n": 97,
+    "pre_force_sha": "121f723444f955cd2782320dfc043a8ff42e9dc3f205f62ce914d0665c00f200",
+    "zeros": 0,
+    "reference_zeros": 0,
+    "reference_sha": "6c5e2be7cda3dc42366a41519e01be2297785a8089e0a58ed0b502fb69d58d1c",
+    "disagree": [
+      3,
+      52
+    ]
+  },
+  {
+    "test": "checkrepair-swe-04-32",
+    "ref": "checkrepair-ref-swe-04-32",
+    "n": 64,
+    "pre_force_sha": "24485a76b774cbca15ac0450647844f6f032cb7fec79aea3aab209320276362c",
+    "zeros": 0,
+    "reference_zeros": 0,
+    "reference_sha": "24485a76b774cbca15ac0450647844f6f032cb7fec79aea3aab209320276362c",
+    "disagree": []
+  },
+  {
+    "test": "checkrepair-swe-05-80",
+    "ref": "checkrepair-ref-swe-05-80",
+    "n": 97,
+    "pre_force_sha": "589f478ea7a9a4bba26bc6d7da1bf9eee3b4f8b552161087b76a7a74d7d55e1c",
+    "zeros": 0,
+    "reference_zeros": 0,
+    "reference_sha": "589f478ea7a9a4bba26bc6d7da1bf9eee3b4f8b552161087b76a7a74d7d55e1c",
+    "disagree": []
+  },
+  {
+    "test": "checkrepair-swe-05-81",
+    "ref": "checkrepair-ref-swe-05-81",
+    "n": 84,
+    "pre_force_sha": "3ec416d7ab6519c5bcd7e4935fc3d1a151f88213a9dce7b7a13cc4905b8bda5c",
+    "zeros": 0,
+    "reference_zeros": 0,
+    "reference_sha": "1c1bb8e72472c50b7691c8e8e1896e0f3efb2f8300fc0038b5c835659ff5b595",
+    "disagree": [
+      83
+    ]
+  },
+  {
+    "test": "checkrepair-swe-05-82",
+    "ref": "checkrepair-ref-swe-05-82",
+    "n": 66,
+    "pre_force_sha": "b9e633c792661e9f143bdc6da9c2430c3d8f2d24906062a5a309a108571d4f14",
+    "zeros": 0,
+    "reference_zeros": 0,
+    "reference_sha": "b9e633c792661e9f143bdc6da9c2430c3d8f2d24906062a5a309a108571d4f14",
+    "disagree": []
+  }
+]

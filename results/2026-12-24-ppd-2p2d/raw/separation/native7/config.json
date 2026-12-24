@@ -1,0 +1,38 @@
+{
+  "arm": "native7",
+  "mode": "static",
+  "salt": 398,
+  "design": "warm",
+  "profile": "profiles",
+  "start_from": "window",
+  "phase": "native",
+  "threshold": 512,
+  "wt": 1.0,
+  "wp": 1.0,
+  "hint": 0,
+  "seed": 0,
+  "hold": false,
+  "reserve": 169,
+  "version": 6,
+  "origin": 1798052100919029094,
+  "align_file": true,
+  "store": "native",
+  "batched_budget": 4096,
+  "consumer_graph": {
+    "cudagraph_capture_sizes": [
+      1,
+      2,
+      4,
+      8,
+      16
+    ],
+    "cudagraph_mode": "FULL_DECODE_ONLY"
+  },
+  "source": {
+    "driver.py": "71cffdd8df4271498a3466a93d9f0d1ed3a41f6f46f15dd09a7ea638f3726a89",
+    "policy.py": "34bfa7b41d3c0e2043feb2a43fc4041e22e9ad220d6db3132e3075deecd3a405",
+    "placement.py": "cf32b0dc6173a1dcf1c883ec658400c9a6e71c1e051cc3a881a344aefc3cd48b",
+    "cohort.py": "b3c9283e6280ad6b43f9e277f17360721ec66d75675275ba0150df6e5b2f5524",
+    "ppd_decision_engine.py": "7c5bccac85a22320e4b230a40ce8ffbe7e6f6b927522f2512cdbfafc18d45e12"
+  }
+}

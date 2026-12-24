@@ -1,0 +1,32 @@
+[
+  {
+    "test": "checkfix-swe-05-80",
+    "ref": "checkfix-ref-swe-05-80",
+    "n": 97,
+    "pre_force_sha": "589f478ea7a9a4bba26bc6d7da1bf9eee3b4f8b552161087b76a7a74d7d55e1c",
+    "zeros": 0,
+    "reference_zeros": 0,
+    "reference_sha": "589f478ea7a9a4bba26bc6d7da1bf9eee3b4f8b552161087b76a7a74d7d55e1c",
+    "disagree": []
+  },
+  {
+    "test": "checkfix-swe-05-81",
+    "ref": "checkfix-ref-swe-05-81",
+    "n": 84,
+    "pre_force_sha": "1f1475b014243c87a6b1ba77557e19723d734f6a96e344c4be1243907cf7d658",
+    "zeros": 0,
+    "reference_zeros": 0,
+    "reference_sha": "1f1475b014243c87a6b1ba77557e19723d734f6a96e344c4be1243907cf7d658",
+    "disagree": []
+  },
+  {
+    "test": "checkfix-swe-05-82",
+    "ref": "checkfix-ref-swe-05-82",
+    "n": 66,
+    "pre_force_sha": "fa71c300c74495892e4ee08b6003563766c8d5e68b06fc70c0d08bfd62b61c86",
+    "zeros": 0,
+    "reference_zeros": 0,
+    "reference_sha": "fa71c300c74495892e4ee08b6003563766c8d5e68b06fc70c0d08bfd62b61c86",
+    "disagree": []
+  }
+]

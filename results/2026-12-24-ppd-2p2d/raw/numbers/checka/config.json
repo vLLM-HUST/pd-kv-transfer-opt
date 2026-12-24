@@ -1,0 +1,12 @@
+{
+  "mode": "correctness",
+  "design": "numeric",
+  "align_file": true,
+  "lanes": [
+    0,
+    8,
+    11
+  ],
+  "salt": 357,
+  "turns": 3
+}

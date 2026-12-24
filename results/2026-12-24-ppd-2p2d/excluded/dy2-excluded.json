@@ -1,0 +1,77 @@
+{
+  "arm": "dy2",
+  "mode": "dynamic",
+  "salt": 353,
+  "reserve": 169,
+  "excluded": true,
+  "driver_sha256": "c0770b577c465900aa07a48c1358c3d3fa3e0ef5a1405e6f44072faeceac089f",
+  "states": {
+    "done": 37,
+    "failed": 7,
+    "unfinished": 23
+  },
+  "bad": [
+    {
+      "id": "dy2-swe-19-1",
+      "target": 41,
+      "observed": 0,
+      "error": "ValueError"
+    },
+    {
+      "id": "dy2-swe-24-1",
+      "target": 126,
+      "observed": 1,
+      "error": "ValueError"
+    },
+    {
+      "id": "dy2-swe-26-1",
+      "target": 53,
+      "observed": 0,
+      "error": "RuntimeError"
+    },
+    {
+      "id": "dy2-swe-11-1",
+      "target": 41,
+      "observed": 0,
+      "error": "RuntimeError"
+    },
+    {
+      "id": "dy2-swe-03-1",
+      "target": 45,
+      "observed": 0,
+      "error": "RuntimeError"
+    },
+    {
+      "id": "dy2-swe-31-1",
+      "target": 41,
+      "observed": 0,
+      "error": "ClientConnectionError"
+    },
+    {
+      "id": "dy2-swe-00-1",
+      "target": 45,
+      "observed": 0,
+      "error": "RuntimeError"
+    }
+  ],
+  "preempt": [
+    {
+      "instance": "D1",
+      "utc": "16:10:00",
+      "request": "cmpl-9119ea4ecd170979-0-8c9b8058",
+      "computed": 2172
+    },
+    {
+      "instance": "D1",
+      "utc": "16:10:00",
+      "request": "cmpl-8508b68841865a7f-0-b017fe56",
+      "computed": 2680
+    },
+    {
+      "instance": "D1",
+      "utc": "16:10:00",
+      "request": "cmpl-ac417e617dc4a8f5-0-9ac47d16",
+      "computed": 2949
+    }
+  ]
+}

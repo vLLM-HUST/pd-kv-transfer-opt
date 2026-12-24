@@ -1,0 +1,16 @@
+{
+  "arm": "apr",
+  "mode": "static",
+  "salt": 355,
+  "design": "probe",
+  "profile": "profiles",
+  "threshold": 512,
+  "wt": 1.0,
+  "wp": 1.0,
+  "hint": 0,
+  "hold": false,
+  "reserve": 0,
+  "version": 3,
+  "origin": 1798042545301862980,
+  "align_file": true
+}

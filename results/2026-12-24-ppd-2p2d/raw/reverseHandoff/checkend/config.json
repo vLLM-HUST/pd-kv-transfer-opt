@@ -1,0 +1,55 @@
+{
+  "mode": "correctness",
+  "design": "numeric",
+  "align_file": true,
+  "lanes": [
+    0,
+    8,
+    11
+  ],
+  "salt": 424,
+  "turns": 3,
+  "defer": true,
+  "boundary": false,
+  "repair": false,
+  "store": "native",
+  "audit": true,
+  "consumer_graph": {
+    "cudagraph_mode": "FULL_AND_PIECEWISE",
+    "cudagraph_capture_sizes": [
+      1,
+      2,
+      4,
+      8,
+      16,
+      1024,
+      2048,
+      3072,
+      4096
+    ]
+  },
+  "batched_budget": 4096,
+  "overlay": {
+    "before": {
+      "patch/platform/patch_mamba_block_aligned_split.py": "d7f5e7aafaae88e4a809dbb227cf03d4eceaf9459e151b060b3677d73ffbb0b2",
+      "core/recompute_scheduler.py": "3f12eb8dc19bbbbeb9eb642b5668abb27eea5d3d0d12415bce38a2207bac23d9",
+      "worker/model_runner_v1.py": "4e65e11bd2dddfae3f3a99f57496b2d0da061bb3314e699dca50327053feaa90",
+      "distributed/kv_transfer/kv_pool/ascend_store/pool_worker.py": "edd78b2175af6a3638bc6270ab7aa98c7071ff192d1f621eb2ad626310b16e30",
+      "distributed/kv_transfer/kv_pool/ascend_store/pool_scheduler.py": "edf650926acf51f273c27f454965861817a13b8bcc00389abf2a087310c87595",
+      "distributed/kv_transfer/kv_p2p/mooncake_connector.py": "eab9bba6dae188e7ae742a2e783893a8f7cdc339ca6e6b7b3683c5ef9c1bc4b6",
+      "patch/platform/patch_mamba_manager.py": "c962d7b4f0a1db456384b5e56d8dd5e124952127e7bcca7b9e4a35f11621bf53"
+    },
+    "after": {
+      "patch/platform/patch_mamba_block_aligned_split.py": "08e704295aaeb73a72c6d8894121657f6a1dd6fc4ded573ae69a3254ea036e20",
+      "core/recompute_scheduler.py": "5f235c8f2addc83419d76dee1a4c64b14ea7276f5fdb5b22c16cc7257681cc7a",
+      "worker/model_runner_v1.py": "38501ec6292f8aa2d29c34450041a5b8569c14c6964dec51af086e8de12bef9d",
+      "distributed/kv_transfer/kv_pool/ascend_store/pool_worker.py": "0da78f318c380859fe112af791817cfdd8d6c64a07fe4bd9df5956eb0135eb7b",
+      "distributed/kv_transfer/kv_pool/ascend_store/pool_scheduler.py": "7db15dfe2179387a761e201d813340b093c8ae5fa5af52b5be4b470fa79e150a",
+      "distributed/kv_transfer/kv_p2p/mooncake_connector.py": "833b99686dac49ce758e0e5381d7746ed35c3983831028435d35abbd68149480",
+      "patch/platform/patch_mamba_manager.py": "82d5d1e96c41413d4d766c1c6d423c3895013ebb0701de451e5f2ef28c774216"
+    }
+  },
+  "borrow": false,
+  "isolated": true,
+  "checkpoint": "first"
+}

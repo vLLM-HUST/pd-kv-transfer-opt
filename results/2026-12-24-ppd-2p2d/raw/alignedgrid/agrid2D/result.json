@@ -1,0 +1,37 @@
+{
+  "config": "2P_2pD",
+  "workload": "large_huge_paste",
+  "qps": 0.5,
+  "seed": 114,
+  "salt": 1205,
+  "t1": [
+    1024,
+    1024
+  ],
+  "t2": [
+    1024,
+    32
+  ],
+  "arrival": [
+    0.5513370530250613,
+    0.7573685376138336,
+    2.9501545903027897,
+    3.508191690457011,
+    5.46593423444725
+  ],
+  "mode": "profile",
+  "dest": "aprofiles",
+  "align_file": true,
+  "success_rate": 1.0,
+  "turn1": {
+    "avg_ttft_ms": 1705.1808114,
+    "avg_tpot_ms": 18.611396478396873,
+    "count": 5
+  },
+  "turn2": {
+    "avg_ttft_ms": 817.2949442,
+    "avg_tpot_ms": 16.630359096774193,
+    "count": 5
+  },
+  "seconds": 28.669175744
+}

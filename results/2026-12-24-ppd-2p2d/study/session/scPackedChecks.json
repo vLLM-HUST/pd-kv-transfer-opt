@@ -1,0 +1,36 @@
+{
+  "checkPack": {
+    "packed_calls": 102,
+    "P_put": 9,
+    "P_put_B": 2718597120,
+    "P_get": 6,
+    "P_get_B": 4077322240,
+    "P_checked": 248,
+    "cross_checked": 126,
+    "D_put": 30,
+    "D_put_B": 4951572480,
+    "D_get": 6,
+    "D_get_B": 3993436160,
+    "D_checked": 244,
+    "greedy": 932,
+    "diff": 7,
+    "paired_zero_tokens": 1
+  },
+  "checkPackFull": {
+    "packed_calls": 40,
+    "P_put": 4,
+    "P_put_B": 509214720,
+    "P_get": 2,
+    "P_get_B": 212664320,
+    "P_checked": 28,
+    "cross_checked": 56,
+    "D_put": 12,
+    "D_put_B": 1359872000,
+    "D_get": 2,
+    "D_get_B": 296550400,
+    "D_checked": 32,
+    "greedy": 192,
+    "diff": 7,
+    "paired_zero_tokens": 0
+  }
+}

@@ -1,0 +1,116 @@
+{
+  "checkm": {
+    "arm": "checkm",
+    "request": "checkm-swe-05-82",
+    "explicit_sync_load": null,
+    "ranks": [
+      {
+        "rank": 0,
+        "checked_attention": 38,
+        "attention_differences": [
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37
+        ],
+        "state_groups_different": [
+          1,
+          2,
+          3
+        ],
+        "checkpoint_hash_after_read_matches": true,
+        "bytes": 451624960,
+        "objects": 23,
+        "get_done_before_forward": false,
+        "event_delta_ms": -627.646402
+      },
+      {
+        "rank": 1,
+        "checked_attention": 38,
+        "attention_differences": [
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37
+        ],
+        "state_groups_different": [
+          1,
+          2,
+          3
+        ],
+        "checkpoint_hash_after_read_matches": true,
+        "bytes": 451624960,
+        "objects": 23,
+        "get_done_before_forward": false,
+        "event_delta_ms": -1563.615871
+      }
+    ],
+    "different": 66,
+    "tokens": 66,
+    "zeros": 66
+  },
+  "checkfix": {
+    "arm": "checkfix",
+    "request": "checkfix-swe-05-82",
+    "explicit_sync_load": true,
+    "ranks": [
+      {
+        "rank": 0,
+        "checked_attention": 38,
+        "attention_differences": [],
+        "state_groups_different": [],
+        "checkpoint_hash_after_read_matches": true,
+        "bytes": 451624960,
+        "objects": 23,
+        "get_done_before_forward": true,
+        "event_delta_ms": 825.461511
+      },
+      {
+        "rank": 1,
+        "checked_attention": 38,
+        "attention_differences": [],
+        "state_groups_different": [],
+        "checkpoint_hash_after_read_matches": true,
+        "bytes": 451624960,
+        "objects": 23,
+        "get_done_before_forward": true,
+        "event_delta_ms": 817.042272
+      }
+    ],
+    "different": 0,
+    "tokens": 66,
+    "zeros": 0
+  }
+}

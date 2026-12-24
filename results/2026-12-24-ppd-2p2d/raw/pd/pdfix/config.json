@@ -1,0 +1,17 @@
+{
+  "arm": "pdfix",
+  "mode": "pd",
+  "salt": 369,
+  "design": "warm",
+  "profile": "profiles",
+  "threshold": 512,
+  "wt": 1.0,
+  "wp": 1.0,
+  "hint": 0,
+  "hold": false,
+  "reserve": 169,
+  "version": 4,
+  "origin": 1798045310876540688,
+  "align_file": true,
+  "store": "native"
+}

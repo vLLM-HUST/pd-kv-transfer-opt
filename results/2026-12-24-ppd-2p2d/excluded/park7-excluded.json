@@ -1,0 +1,30 @@
+{
+  "arm": "park7",
+  "mode": "static",
+  "salt": 397,
+  "reserve": 169,
+  "budget": 4112,
+  "layer": "layer7",
+  "excluded": true,
+  "driver_sha256": "81bec18721fecb724956e8cf9168115cbec2017b3a3e13c4fff3fea621dad1e2",
+  "states": {
+    "failed": 2
+  },
+  "bad": [
+    {
+      "id": "park7-swe-29-0",
+      "target": 41,
+      "observed": 0,
+      "error": "ClientConnectorError"
+    },
+    {
+      "id": "park7-swe-16-0",
+      "target": 75,
+      "observed": 0,
+      "error": "ServerDisconnectedError"
+    }
+  ],
+  "preempt": [],
+  "cause": "D1 stopped as the previous completed run cleared local_phase. FileNotFoundError between is_file() and read_text() in cohort.decide. No main-window request ran.",
+  "remedy": "Use one open and atomic rename."
+}

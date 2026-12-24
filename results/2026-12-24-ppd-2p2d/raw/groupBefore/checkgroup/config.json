@@ -1,0 +1,17 @@
+{
+  "mode": "correctness",
+  "design": "numeric",
+  "phase": "separate",
+  "lanes": [
+    0,
+    1,
+    2,
+    3,
+    8,
+    11
+  ],
+  "turns": 2,
+  "salt": 392,
+  "grouped": true,
+  "audit": false
+}
