@@ -2,7 +2,7 @@
 from collections import Counter,defaultdict
 from statistics import mean
 from evidence import ROOT,records,read,load,write,serialize,batches,quant,NS
-from analyze import summary,verify_numeric,verify_cal
+from analyze import summary,verify_numeric,verify_cal,concurrency
 
 
 def events(folder,arms):
@@ -144,6 +144,16 @@ def audit(folder):
             counts.update(greedy=sum(r['tokens']for r in nums),diff=sum(r['different']for r in nums))
             assert all(r['zeros']==r['ref_zeros']<r['tokens'] for r in nums)
             counts['paired_zero_tokens']=sum(r['zeros'] for r in nums)
+            if x['cfg'].get('parallel_clients'):
+                assert all(x['rqs'][r['id']]['n']==r['prompt'] for r in nums)
+                counts['peak']=concurrency([x['rqs'][r['id']] for r in nums])
+                counts['per_turn']=[]
+                for k in range(x['cfg']['turns']):
+                    v=[r for r in nums if r['k']==k]
+                    assert len(v)==x['cfg']['parallel_clients']
+                    counts['per_turn'].append(dict(k=k,positions=sum(r['tokens'] for r in v),
+                        disagree=sum(r['different'] for r in v),
+                        affected=sum(bool(r['different']) for r in v)))
         elif m=='profile':
             verify_cal(a,x,read(folder/a/'result.json'))
         else:

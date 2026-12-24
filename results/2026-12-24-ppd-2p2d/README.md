@@ -1,5 +1,11 @@
 # 1 Gbps 跨域 P/D 分离，PPD 解决了什么？
 
+**请先读 [双侧缓存修正后的正式报告](session-report.md)。** 按相同的 30 会话、230 条请求重新标定并实测，PD、Static、Dynamic 分别为 43.83、128.10、127.53 token/s。两种 PPD 均有 199/200 条续轮只计算新增部分。原始 79,226-token 重算已降至 679。下文是修正前的历史记录，旧版额外重算及其他方法的相对收益不再作为当前结论。
+
+[逐请求对照](study/session/paired.csv) · [数值核验](session-method.md) · [正式标定](raw/scPackedGrid/) · [PD](raw/scPD/) · [Static](raw/scPackStatic/) · [Dynamic](raw/scDynamic/)
+
+## 历史记录，修正前
+
 **PPD 大幅缓解了带宽瓶颈，但默认动态策略没有比静态策略多做一次有效分流。** 1 Gbps 下，200 个续轮全部留在 D。问题从等网络变成了两件事。D 上的历史能不能接着用？新来的长输入会让已经开始的回复停多久？
 
 ## 一、先看同一负载下的结果

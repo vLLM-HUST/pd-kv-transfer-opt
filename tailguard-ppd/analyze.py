@@ -232,7 +232,7 @@ def summary(a,x,stage):
     for t in (100,200,500,1000):
         s[f'gap{t}']=sum(g>t for g in gaps)
         s[f'req{t}']=sum(r['worst_ms']>t for r in req)
-        s[f'excess{t}_s']=sum(max(g-t,0) for g in gaps)/1000
+        s[f'excess{t}_s']=math.fsum(max(g-t,0) for g in gaps)/1000
     s['decode_streams']=sum(r['last']-r['first'] for r in req)/NS/sec/2
     waits=0
     for side in ('D0','D1'):

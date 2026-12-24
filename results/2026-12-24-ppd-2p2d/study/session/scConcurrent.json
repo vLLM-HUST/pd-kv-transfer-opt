@@ -1,0 +1,39 @@
+{
+  "checkSc30": {
+    "packed_calls": 538,
+    "P_put": 30,
+    "P_put_B": 6755123200,
+    "P_get": 0,
+    "P_get_B": 0,
+    "P_checked": 0,
+    "D_put": 180,
+    "D_put_B": 25557073920,
+    "D_get": 59,
+    "D_get_B": 6273597440,
+    "D_checked": 0,
+    "greedy": 5028,
+    "diff": 26,
+    "paired_zero_tokens": 0,
+    "peak": 29,
+    "per_turn": [
+      {
+        "k": 0,
+        "positions": 1720,
+        "disagree": 5,
+        "affected": 5
+      },
+      {
+        "k": 1,
+        "positions": 1650,
+        "disagree": 12,
+        "affected": 10
+      },
+      {
+        "k": 2,
+        "positions": 1658,
+        "disagree": 9,
+        "affected": 9
+      }
+    ]
+  }
+}

@@ -24,7 +24,30 @@ def classify(r):
     return 'shorter_D_hit'
 
 
+def numerical_checks(base):
+    def positions(batch,arm):
+        return {r['test'][len(arm):]:r for r in read(base/'raw'/batch/arm/'extra.json')}
+    original=positions('scNumerics','checkSc1')
+    cold=positions('scControls','checkScMiss')
+    split=positions('scControls','checkScSplit')
+    final=positions('scFinalChecks','checkScFixed')
+    packed=positions('scPackedChecks','checkPack')
+    assert set(cold)==set(split)==set(final) and set(cold)<=set(packed)<=set(original)
+    assert sum(r['n'] for r in cold.values())==539
+    assert sum(len(set(r['disagree'])&set(split[i]['disagree']))for i,r in cold.items())==2
+    for i,r in cold.items():
+        assert all(t[i]['reference_sha']==r['reference_sha'] for t in (original,split,final))
+        assert all(t[i]['pre_force_sha']==r['pre_force_sha'] for t in (original,final))
+    for i,r in packed.items():
+        assert r['pre_force_sha']==original[i]['pre_force_sha']
+    full=positions('scPackedChecks','checkPackFull')
+    ref=positions('scFinalChecks','checkScFinal')
+    assert set(full)==set(ref)
+    assert all(r['pre_force_sha']==ref[i]['pre_force_sha'] for i,r in full.items())
+
+
 def collect(new,base=ROOT):
+    numerical_checks(base)
     plan={}
     old={m:load(base/'raw'/p)[a]for m,(p,a)in OLD.items()}
     fresh={}
