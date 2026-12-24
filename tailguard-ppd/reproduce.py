@@ -11,7 +11,7 @@ def main():
     import evidence
     if not __debug__:raise RuntimeError("Integrity checks require assertions")
     modules=('analyze','mechanism','externality','streams','packing','timing',
-             'verify_restore','verify_boundary','verify_batches','replicas','starvation','chains')
+             'verify_restore','verify_boundary','verify_batches','replicas','starvation','chains','audit_checkpoint')
     evidence.load=cache(evidence.load)
     with open(os.devnull,'w') as sink:
         for mod in modules:

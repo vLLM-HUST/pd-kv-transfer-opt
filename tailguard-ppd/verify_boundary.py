@@ -38,7 +38,7 @@ def run():
         data=load(d)
         for a in matches:rows.extend(verify(d,a,data[a]))
     assert all(v['matched_pages']==v['attention'] and v['matched_state']==3
-               and not v['different'] for v in rows if v['arm']=='checkcut')
+               and not v['different'] for v in rows if v['arm'] in ('checkcut','checkborrow'))
     write(ROOT/'study/boundary-check.csv',rows)
     print(len(rows),'rank comparisons',sum(v['count'] for v in rows if not v['rank']),'output positions')
 
