@@ -1,0 +1,3 @@
+head,at_s,need,free,snapshot,early,inflight,detail
+swe-31-41,12.3008307,26,15,9,54,swe-15-1|swe-20-1|swe-23-35|swe-10-30|swe-28-39,swe-15-1 5held 0hist 106.332MB age9.3148s toD2H-1.1773s | swe-20-1 4held 0hist 106.332MB age9.3139s toD2H-0.3470s | swe-23-35 70held 0hist 1196.851MB age3.1015s toD2H3.1792s | swe-10-30 31held 24hist 148.275MB age2.7941s toD2H0.6138s | swe-28-39 28held 21hist 148.275MB age2.6479s toD2H20.3977s
+swe-11-36,14.7517966,30,4,0,33,swe-23-35|swe-28-39|swe-21-11|swe-31-41,swe-23-35 70held 0hist 1196.851MB age5.5525s toD2H0.7282s | swe-28-39 28held 21hist 148.275MB age5.0989s toD2H17.9468s | swe-21-11 16held 0hist 567.706MB age2.2697s toD2H1.0868s | swe-31-41 23held 12hist 232.161MB age0.5927s toD2H10.9209s

@@ -1,0 +1,13 @@
+size,method,relative_per_cost,height
+4,DistServe-Homo,1,12.5299988
+4,Sarathi-Hetero,0.44589,5.5869751
+4,HMA-Serve,0.8,10.0239868
+8,DistServe-Homo,1,12.5299988
+8,Sarathi-Hetero,0.60345,7.56121826
+8,HMA-Serve,3.5,43.8550415
+14,DistServe-Homo,1,12.5299988
+14,Sarathi-Hetero,0.91667,11.4858398
+14,HMA-Serve,4.75001,59.5175781
+32,DistServe-Homo,1,12.5299988
+32,Sarathi-Hetero,2.4,30.0720215
+32,HMA-Serve,3,37.5900269

@@ -1,10 +1,18 @@
 # P/D KV Transfer Optimization
 
+**R113 · 课题分工**　陈彦博（`@cybber695`，远读）、张盛翔（`@zhangshengxiang682`，直接搬运）  
+**论文仓**　[intellistream/pd-kv-transfer-opt-paper](https://github.com/intellistream/pd-kv-transfer-opt-paper)
+
 研究 Prefill/Decode 分离推理中的 KV 传输与整轮吞吐，配套原生实机对照、分阶段 profiling 和 CPU 模拟。用双侧 APC 的原生 2P2D 和 Terminal-Bench，研究跨机回读、交接和计算重叠怎样影响 D 供给及最后完工。 [NPU 实验计划](docs/terminal-throughput-plan.md) · [关键实测数据](results/2026-11-24-native-npu-reference/README.md)
 
 r69 的原生长会话在 100 Gbps 实测含排空吞吐比 200 Gbps 低 8.11%/9.34%。关闭 P APC、固定短输出的 r14 提供同步传输主导时的硬限速诊断。两种负载和归因证据见实验报告。 [部署与负载边界](docs/experiment-audit.md) · [实验报告](docs/results.md)
 
 **后续 SWE 交接与调度实验暂定使用 C09。** 该负载由 8,064 条完整工具回复索引请求组成，采用 96 客户端闭环。在原生整页交接下，25 Gbps/口比 12.5 Gbps/口的合并含排空吞吐高 28.92%。[冻结负载、可复现数据与实机结果](results/2026-12-03-swe-c09/README.md)
+
+## TailGuard 技术报告
+
+- [八卡 2P2D 交接与带宽复测](results/2026-12-23-tailguard-stream-2p2d/README.md)提供拷贝优化前后的吞吐、分阶段耗时、原始事件和复核方法。
+- [跨域状态交接与解码合批](results/2026-12-24-tailguard/README.md)收录六卡 1P2D 的实测分析、公开轨迹对照、相关工作和调度上限推导。
 
 ## 项目路径
 

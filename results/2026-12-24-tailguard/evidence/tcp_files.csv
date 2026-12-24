@@ -1,0 +1,8 @@
+source,bytes,sha256,url,author,license
+results/safe_runs.csv,227241,b3e6b6a7abb610dd54ad4836a3318f44f3ccbccfcfd82caed8ca7c7dc46ce3e4,https://raw.githubusercontent.com/sunghyunjun/pd-disaggregation-over-tcp/80f2cb1064163d0440b7beff03edb77f56a5be83/results/safe_runs.csv,Sunghyun Jun,CC BY 4.0
+results/all_runs.csv,216502,6ed639cb0fd7f525c9415e138d1a31779a91c31fdfd7ad1e14f353b4e083a22f,https://raw.githubusercontent.com/sunghyunjun/pd-disaggregation-over-tcp/80f2cb1064163d0440b7beff03edb77f56a5be83/results/all_runs.csv,Sunghyun Jun,CC BY 4.0
+results/per_request.json.gz,3142666,d6159d33523a59b0d759a6038f488a549930fad20a89aed518608a7a0ac6da4e,https://raw.githubusercontent.com/sunghyunjun/pd-disaggregation-over-tcp/80f2cb1064163d0440b7beff03edb77f56a5be83/results/per_request.json.gz,Sunghyun Jun,CC BY 4.0
+LICENSE,380,ca8ff4dd37571fa61edb09f03f67813ed50a3c463e30e4c975a791c06bf50681,https://raw.githubusercontent.com/sunghyunjun/pd-disaggregation-over-tcp/80f2cb1064163d0440b7beff03edb77f56a5be83/LICENSE,Sunghyun Jun,CC BY 4.0
+E7.tar.gz,538529128,189cf5cf9a01d99ba7ed5649ca54ad6a49a82e90f647564d48edefc22f38bf1e,https://github.com/sunghyunjun/pd-disaggregation-over-tcp/releases/download/v1.0/results-E7.tar.gz,Sunghyun Jun,CC BY 4.0
+E8.tar.gz,320897363,3f3b49e6c4c8f96351131e5c736f496dc3a92354f8771da6ea3efc45cc0baf02,https://github.com/sunghyunjun/pd-disaggregation-over-tcp/releases/download/v1.0/results-E8.tar.gz,Sunghyun Jun,CC BY 4.0
+E9.tar.gz,191985766,8ccb0b6a1b0b03d45ea0c593f025840e55af33194ca9708a42c35a19b2f9f63e,https://github.com/sunghyunjun/pd-disaggregation-over-tcp/releases/download/v1.0/results-E9.tar.gz,Sunghyun Jun,CC BY 4.0

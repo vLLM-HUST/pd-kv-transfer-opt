@@ -1,0 +1,464 @@
+series,arm,mode,n,solo,certified,nodes,pruned,ids
+diag,A,share,1,9,9,1,0,swe-10-30
+diag,A,share,1,27,27,1,0,swe-21-11
+diag,A,share,1,42,42,1,0,swe-31-41
+diag,A,share,1,10,10,1,0,swe-04-31
+diag,A,share,1,25,25,1,0,swe-02-29
+diag,A,share,1,15,15,1,0,swe-06-65
+diag,A,share,3,51,51,1,0,swe-08-36 swe-00-75 swe-18-23
+diag,A,share,4,44,44,1,0,swe-13-53 swe-22-40 swe-03-67 swe-27-105
+diag,A,share,8,141,141,1,0,swe-14-2 swe-09-2 swe-25-2 swe-12-2 swe-20-2 swe-15-2 swe-10-31 swe-23-36
+diag,A,share,2,28,28,1,0,swe-31-42 swe-04-32
+diag,A,share,1,12,12,1,0,swe-30-82
+diag,A,share,1,9,9,1,0,swe-02-30
+diag,A,share,1,8,8,1,0,swe-06-66
+diag,A,share,1,20,20,1,0,swe-08-37
+diag,A,share,1,19,19,1,0,swe-22-41
+diag,A,share,2,27,27,1,0,swe-13-54 swe-27-106
+diag,A,share,6,92,92,1,0,swe-17-3 swe-09-3 swe-12-3 swe-20-3 swe-03-68 swe-28-41
+diag,A,share,5,89,89,1,0,swe-21-13 swe-30-83 swe-10-32 swe-01-80 swe-11-38
+diag,A,share,1,33,33,1,0,swe-26-95
+diag,A,share,1,23,23,1,0,swe-22-42
+diag,A,share,1,25,25,1,0,swe-27-107
+diag,A,share,1,7,7,1,0,swe-17-4
+diag,A,share,1,7,7,1,0,swe-29-4
+diag,A,share,1,5,5,1,0,swe-18-25
+diag,A,share,2,45,45,1,0,swe-31-43 swe-09-4
+diag,A,share,1,21,21,1,0,swe-12-4
+diag,A,share,1,23,23,1,0,swe-20-4
+diag,A,share,1,13,13,1,0,swe-28-42
+diag,A,share,2,38,38,1,0,swe-23-38 swe-13-55
+diag,A,share,1,15,15,1,0,swe-04-34
+diag,A,share,1,16,16,1,0,swe-02-32
+diag,A,share,1,18,18,1,0,swe-06-68
+diag,A,share,1,41,41,1,0,swe-01-81
+diag,A,share,1,10,10,1,0,swe-00-78
+diag,A,share,1,9,9,1,0,swe-05-84
+diag,A,share,1,14,14,1,0,swe-29-5
+diag,A,share,1,10,10,1,0,swe-26-96
+diag,A,share,2,30,30,1,0,swe-12-5 swe-14-5
+diag,A,share,1,27,27,1,0,swe-20-5
+diag,A,share,1,39,39,1,0,swe-09-5
+diag,A,hold,13,78,78,1,0,swe-29-1 swe-16-1 swe-14-1 swe-09-1 swe-25-1 swe-17-1 swe-12-1 swe-15-1 swe-20-1 swe-23-35 swe-10-30 swe-21-11 swe-31-41
+diag,A,hold,4,10,10,1,0,swe-28-39 swe-11-36 swe-04-31 swe-24-84
+diag,A,hold,1,0,0,1,0,swe-30-81
+diag,A,hold,3,25,25,1,0,swe-01-78 swe-02-29 swe-07-105
+diag,A,hold,2,15,15,1,0,swe-06-65 swe-26-93
+diag,A,hold,3,51,51,1,0,swe-08-36 swe-00-75 swe-18-23
+diag,A,hold,24,225,225,1,0,swe-13-53 swe-22-40 swe-03-67 swe-27-105 swe-05-81 swe-16-2 swe-29-2 swe-17-2 swe-14-2 swe-09-2 swe-25-2 swe-12-2 swe-20-2 swe-15-2 swe-10-31 swe-23-36 swe-21-12 swe-31-42 swe-28-40 swe-11-37 swe-04-32 swe-24-85 swe-30-82 swe-01-79
+diag,A,hold,1,9,9,1,0,swe-02-30
+diag,A,hold,2,8,8,1,0,swe-07-106 swe-06-66
+diag,A,hold,3,39,39,1,0,swe-08-37 swe-26-94 swe-22-41
+diag,A,hold,26,208,208,1,0,swe-00-76 swe-18-24 swe-13-54 swe-27-106 swe-05-82 swe-16-3 swe-29-3 swe-17-3 swe-09-3 swe-14-3 swe-12-3 swe-20-3 swe-03-68 swe-28-41 swe-15-3 swe-23-37 swe-25-3 swe-04-33 swe-21-13 swe-30-83 swe-10-32 swe-01-80 swe-11-38 swe-02-31 swe-24-86 swe-06-67
+diag,A,hold,1,33,33,1,0,swe-26-95
+diag,A,hold,2,23,23,1,0,swe-22-42 swe-00-77
+diag,A,hold,1,0,0,1,0,swe-05-83
+diag,A,hold,1,0,0,1,0,swe-16-4
+diag,A,hold,1,25,25,1,0,swe-27-107
+diag,A,hold,1,7,7,1,0,swe-17-4
+diag,A,hold,1,7,7,1,0,swe-29-4
+diag,A,hold,6,94,94,1,0,swe-18-25 swe-31-43 swe-09-4 swe-14-4 swe-12-4 swe-20-4
+diag,A,hold,1,13,13,1,0,swe-28-42
+diag,A,hold,2,38,38,1,0,swe-23-38 swe-13-55
+diag,A,hold,2,15,15,1,0,swe-04-34 swe-15-4
+diag,A,hold,1,0,0,1,0,swe-25-4
+diag,A,hold,1,0,0,1,0,swe-03-69
+diag,A,hold,1,0,0,1,0,swe-21-14
+diag,A,hold,1,0,0,1,0,swe-30-84
+diag,A,hold,1,16,16,1,0,swe-02-32
+diag,A,hold,1,0,0,1,0,swe-10-33
+diag,A,hold,1,18,18,1,0,swe-06-68
+diag,A,hold,1,0,0,1,0,swe-24-87
+diag,A,hold,3,41,41,1,0,swe-22-43 swe-01-81 swe-11-39
+diag,A,hold,1,10,10,1,0,swe-00-78
+diag,A,hold,2,9,9,1,0,swe-05-84 swe-16-5
+diag,A,hold,3,24,24,1,0,swe-29-5 swe-17-5 swe-26-96
+diag,A,hold,4,57,57,1,0,swe-18-26 swe-12-5 swe-14-5 swe-20-5
+diag,A,hold,2,39,39,1,0,swe-09-5 swe-28-43
+diag,A,hold,5,0,0,1,0,swe-23-39 swe-04-35 swe-15-5 swe-31-44 swe-25-5
+diag,A,hold,1,0,0,1,0,swe-03-70
+diag,A,hold,2,0,0,1,0,swe-21-15 swe-30-85
+diag,A,hold,1,0,0,1,0,swe-02-33
+diag,A,hold,1,0,0,1,0,swe-06-69
+diag,A,hold,2,0,0,1,0,swe-22-44 swe-01-82
+diag,A,hold,1,0,0,1,0,swe-13-56
+diag,A,hold,2,0,0,1,0,swe-10-34 swe-16-6
+diag,A,hold,1,0,0,1,0,swe-11-40
+diag,A,hold,1,0,0,1,0,swe-24-88
+diag,A,hold,2,0,0,1,0,swe-17-6 swe-29-6
+diag,A,hold,1,0,0,1,0,swe-05-85
+diag,A,hold,3,0,0,1,0,swe-18-27 swe-26-97 swe-12-6
+diag,A,hold,2,0,0,1,0,swe-14-6 swe-20-6
+diag,A,hold,1,0,0,1,0,swe-19-27
+diag,A,hold,1,0,0,1,0,swe-28-44
+diag,A,hold,1,0,0,1,0,swe-09-6
+diag,A,hold,2,0,0,1,0,swe-23-40 swe-15-6
+diag,A,hold,3,0,0,1,0,swe-04-36 swe-25-6 swe-31-45
+diag,A,hold,1,0,0,1,0,swe-03-71
+diag,A,hold,2,0,0,1,0,swe-21-16 swe-02-34
+diag,A,hold,1,0,0,1,0,swe-30-86
+diag,A,hold,1,0,0,1,0,swe-06-70
+diag,A,hold,2,0,0,1,0,swe-22-45 swe-00-79
+diag,A,hold,1,0,0,1,0,swe-16-7
+diag,A,hold,1,0,0,1,0,swe-01-83
+diag,A,hold,3,0,0,1,0,swe-24-89 swe-10-35 swe-17-7
+diag,A,hold,1,0,0,1,0,swe-29-7
+diag,A,hold,1,0,0,1,0,swe-11-41
+diag,A,hold,2,0,0,1,0,swe-12-7 swe-05-86
+diag,A,hold,1,0,0,1,0,swe-20-7
+diag,A,hold,1,0,0,1,0,swe-26-98
+diag,A,hold,1,0,0,1,0,swe-14-7
+diag,A,hold,7,0,0,1,0,swe-28-45 swe-19-28 swe-09-7 swe-15-7 swe-25-7 swe-23-41 swe-04-37
+diag,A,hold,1,0,0,1,0,swe-03-72
+diag,A,hold,1,0,0,1,0,swe-31-46
+diag,A,hold,1,0,0,1,0,swe-21-17
+diag,A,hold,1,0,0,1,0,swe-02-35
+diag,A,hold,1,0,0,1,0,swe-18-28
+diag,A,hold,1,0,0,1,0,swe-30-87
+diag,A,hold,1,0,0,1,0,swe-22-46
+diag,A,hold,2,0,0,1,0,swe-06-71 swe-00-80
+diag,A,hold,2,0,0,1,0,swe-16-8 swe-13-57
+diag,A,hold,2,0,0,1,0,swe-29-8 swe-01-84
+diag,A,hold,2,0,0,1,0,swe-17-8 swe-10-36
+diag,A,hold,2,0,0,1,0,swe-12-8 swe-05-87
+diag,A,hold,2,0,0,1,0,swe-20-8 swe-24-90
+diag,A,hold,2,0,0,1,0,swe-28-46 swe-26-99
+diag,A,hold,2,0,0,1,0,swe-14-8 swe-09-8
+diag,A,hold,1,0,0,1,0,swe-19-29
+diag,A,hold,1,0,0,1,0,swe-11-42
+diag,A,hold,1,0,0,1,0,swe-15-8
+diag,A,hold,2,0,0,1,0,swe-23-42 swe-25-8
+diag,A,hold,1,0,0,1,0,swe-04-38
+diag,A,hold,1,0,0,1,0,swe-03-73
+diag,A,hold,2,0,0,1,0,swe-31-47 swe-02-36
+diag,A,hold,2,0,0,1,0,swe-21-18 swe-30-88
+diag,A,hold,2,0,0,1,0,swe-22-47 swe-00-81
+diag,A,hold,2,0,0,1,0,swe-06-72 swe-13-58
+diag,A,hold,2,0,0,1,0,swe-29-9 swe-16-9
+diag,A,hold,2,0,0,1,0,swe-01-85 swe-10-37
+diag,A,hold,1,0,0,1,0,swe-17-9
+diag,B,share,1,34,34,1,0,swe-14-1
+diag,B,share,1,10,10,1,0,swe-17-1
+diag,B,share,4,76,71,11,0,swe-12-1 swe-15-1 swe-20-1 swe-10-30
+diag,B,share,1,2,2,1,0,swe-31-41
+diag,B,share,1,30,30,1,0,swe-28-39
+diag,B,share,4,81,81,1,0,swe-04-31 swe-30-81 swe-01-78 swe-02-29
+diag,B,share,2,64,64,1,0,swe-06-65 swe-08-36
+diag,B,share,1,15,15,1,0,swe-18-23
+diag,B,share,1,16,16,1,0,swe-22-40
+diag,B,share,1,13,13,1,0,swe-13-53
+diag,B,share,1,17,17,1,0,swe-03-67
+diag,B,share,2,39,39,1,0,swe-27-105 swe-14-2
+diag,B,share,7,213,188,251,142,swe-25-2 swe-09-2 swe-15-2 swe-10-31 swe-12-2 swe-31-42 swe-20-2
+diag,B,share,1,32,32,1,0,swe-23-36
+diag,B,share,1,14,14,1,0,swe-04-32
+diag,B,share,1,19,19,1,0,swe-30-82
+diag,B,share,1,1,1,1,0,swe-02-30
+diag,B,share,1,35,35,1,0,swe-06-66
+diag,B,share,1,45,45,1,0,swe-00-76
+diag,B,share,1,12,12,1,0,swe-05-82
+diag,B,share,1,19,19,1,0,swe-13-54
+diag,B,share,4,89,71,114,55,swe-15-3 swe-10-32 swe-20-3 swe-12-3
+diag,B,share,7,240,210,252,0,swe-28-41 swe-21-13 swe-23-37 swe-04-33 swe-11-38 swe-30-83 swe-01-80
+diag,B,share,1,5,5,1,0,swe-31-43
+diag,B,share,1,4,4,1,0,swe-16-4
+diag,B,share,4,55,55,1,0,swe-29-4 swe-17-4 swe-18-25 swe-14-4
+diag,B,share,2,52,52,1,0,swe-13-55 swe-12-4
+diag,B,share,1,26,26,1,0,swe-04-34
+diag,B,share,1,28,28,1,0,swe-02-32
+diag,B,share,1,34,34,1,0,swe-06-68
+diag,B,share,1,2,2,1,0,swe-19-27
+diag,B,share,1,18,18,1,0,swe-16-5
+diag,B,share,1,13,13,1,0,swe-22-43
+diag,B,share,3,63,57,13,0,swe-05-84 swe-18-26 swe-31-44
+diag,B,share,2,67,67,1,0,swe-29-5 swe-14-5
+diag,B,share,2,68,63,11,0,swe-25-5 swe-20-5
+diag,B,share,1,12,12,1,0,swe-12-5
+diag,B,hold,15,152,147,11,0,swe-29-1 swe-16-1 swe-14-1 swe-09-1 swe-25-1 swe-17-1 swe-12-1 swe-15-1 swe-20-1 swe-10-30 swe-23-35 swe-21-11 swe-31-41 swe-11-36 swe-28-39
+diag,B,hold,5,81,81,1,0,swe-04-31 swe-30-81 swe-01-78 swe-02-29 swe-07-105
+diag,B,hold,3,64,64,1,0,swe-06-65 swe-26-93 swe-08-36
+diag,B,hold,5,44,44,1,0,swe-18-23 swe-00-75 swe-22-40 swe-05-81 swe-13-53
+diag,B,hold,1,17,17,1,0,swe-03-67
+diag,B,hold,18,317,292,251,142,swe-16-2 swe-29-2 swe-27-105 swe-14-2 swe-17-2 swe-25-2 swe-09-2 swe-15-2 swe-10-31 swe-12-2 swe-31-42 swe-20-2 swe-21-12 swe-23-36 swe-28-40 swe-11-37 swe-04-32 swe-30-82
+diag,B,hold,1,0,0,1,0,swe-01-79
+diag,B,hold,1,1,1,1,0,swe-02-30
+diag,B,hold,2,35,35,1,0,swe-06-66 swe-07-106
+diag,B,hold,2,0,0,1,0,swe-08-37 swe-26-94
+diag,B,hold,5,76,76,1,0,swe-00-76 swe-22-41 swe-05-82 swe-18-24 swe-13-54
+diag,B,hold,23,329,278,1302,121,swe-16-3 swe-29-3 swe-14-3 swe-17-3 swe-03-68 swe-25-3 swe-27-106 swe-15-3 swe-09-3 swe-10-32 swe-20-3 swe-12-3 swe-28-41 swe-21-13 swe-23-37 swe-04-33 swe-11-38 swe-30-83 swe-01-80 swe-02-31 swe-06-67 swe-08-38 swe-07-107
+diag,B,hold,24,142,142,1,0,swe-26-95 swe-31-43 swe-00-77 swe-05-83 swe-22-42 swe-16-4 swe-29-4 swe-17-4 swe-18-25 swe-14-4 swe-27-107 swe-25-4 swe-09-4 swe-13-55 swe-03-69 swe-20-4 swe-12-4 swe-15-4 swe-10-33 swe-28-42 swe-21-14 swe-23-38 swe-04-34 swe-30-84
+diag,B,hold,3,62,62,1,0,swe-02-32 swe-11-39 swe-06-68
+diag,B,hold,2,0,0,1,0,swe-07-108 swe-08-39
+diag,B,hold,2,2,2,1,0,swe-19-27 swe-01-81
+diag,B,hold,3,31,31,1,0,swe-16-5 swe-00-78 swe-22-43
+diag,B,hold,5,63,57,7,0,swe-26-96 swe-17-5 swe-05-84 swe-18-26 swe-31-44
+diag,B,hold,5,135,130,11,0,swe-29-5 swe-09-5 swe-14-5 swe-25-5 swe-20-5
+diag,B,hold,1,12,12,1,0,swe-12-5
+pilot,A,share,2,54,54,1,0,swe-14-1 swe-25-1
+pilot,A,share,6,85,85,1,0,swe-15-1 swe-17-1 swe-10-30 swe-12-1 swe-31-41 swe-20-1
+pilot,A,share,8,97,97,1,0,swe-02-29 swe-01-78 swe-04-31 swe-18-23 swe-22-40 swe-30-81 swe-07-105 swe-06-65
+pilot,A,share,1,23,23,1,0,swe-00-75
+pilot,A,share,1,11,11,1,0,swe-13-53
+pilot,A,share,1,8,8,1,0,swe-05-81
+pilot,A,share,2,14,14,1,0,swe-03-67 swe-09-2
+pilot,A,share,1,20,20,1,0,swe-16-2
+pilot,A,share,1,23,23,1,0,swe-23-36
+pilot,A,share,4,126,126,1,0,swe-15-2 swe-12-2 swe-21-12 swe-20-2
+pilot,A,share,2,62,62,1,0,swe-28-40 swe-31-42
+pilot,A,share,1,16,16,1,0,swe-02-30
+pilot,A,share,1,17,17,1,0,swe-01-79
+pilot,A,share,1,14,14,1,0,swe-08-37
+pilot,A,share,1,12,12,1,0,swe-22-41
+pilot,A,share,1,6,6,1,0,swe-13-54
+pilot,A,share,1,24,24,1,0,swe-16-3
+pilot,A,share,1,11,11,1,0,swe-23-37
+pilot,A,share,1,46,46,1,0,swe-17-3
+pilot,A,share,1,34,34,1,0,swe-12-3
+pilot,A,share,2,29,29,1,0,swe-03-68 swe-20-3
+pilot,A,share,1,26,26,1,0,swe-28-41
+pilot,A,share,1,18,18,1,0,swe-02-31
+pilot,A,share,1,19,19,1,0,swe-01-80
+pilot,A,share,1,43,43,1,0,swe-21-13
+pilot,A,share,1,38,38,1,0,swe-11-38
+pilot,A,share,1,44,44,1,0,swe-06-67
+pilot,A,share,1,6,6,1,0,swe-26-95
+pilot,A,share,1,26,26,1,0,swe-30-83
+pilot,A,share,1,8,8,1,0,swe-09-4
+pilot,A,share,1,23,23,1,0,swe-27-107
+pilot,A,share,1,14,14,1,0,swe-16-4
+pilot,A,share,3,40,40,1,0,swe-31-43 swe-18-25 swe-17-4
+pilot,A,share,1,7,7,1,0,swe-12-4
+pilot,A,share,1,29,29,1,0,swe-23-38
+pilot,A,share,1,3,3,1,0,swe-20-4
+pilot,A,share,1,37,37,1,0,swe-28-42
+pilot,A,share,1,14,14,1,0,swe-02-32
+pilot,A,share,1,15,15,1,0,swe-13-55
+pilot,A,share,3,47,47,1,0,swe-24-87 swe-10-33 swe-30-84
+pilot,A,share,1,23,23,1,0,swe-27-108
+pilot,A,share,1,2,2,1,0,swe-00-78
+pilot,A,share,3,20,20,1,0,swe-26-96 swe-17-5 swe-29-5
+pilot,A,share,1,6,6,1,0,swe-12-5
+pilot,A,share,2,50,50,1,0,swe-05-84 swe-20-5
+pilot,A,share,1,7,7,1,0,swe-23-39
+pilot,A,share,1,2,2,1,0,swe-28-43
+pilot,A,share,2,11,11,1,0,swe-14-5 swe-25-5
+pilot,A,share,1,10,10,1,0,swe-04-35
+pilot,A,share,2,45,45,1,0,swe-08-40 swe-15-5
+pilot,A,share,1,21,21,1,0,swe-03-70
+pilot,A,share,1,6,6,1,0,swe-21-15
+pilot,A,share,4,62,62,1,0,swe-13-56 swe-09-6 swe-24-88 swe-30-85
+pilot,A,share,3,36,36,1,0,swe-10-34 swe-07-109 swe-18-27
+pilot,A,share,1,6,6,1,0,swe-05-85
+pilot,A,share,1,15,15,1,0,swe-03-71
+pilot,A,share,1,16,16,1,0,swe-01-83
+pilot,A,share,1,11,11,1,0,swe-09-7
+pilot,A,share,1,5,5,1,0,swe-16-7
+pilot,A,share,1,3,3,1,0,swe-11-41
+pilot,A,share,3,69,69,1,0,swe-12-7 swe-17-7 swe-20-7
+pilot,A,share,1,14,14,1,0,swe-23-41
+pilot,A,share,3,46,46,1,0,swe-05-86 swe-02-35 swe-14-7
+pilot,A,share,1,24,24,1,0,swe-25-7
+pilot,A,share,2,32,32,1,0,swe-15-7 swe-31-46
+pilot,A,share,1,4,4,1,0,swe-03-72
+pilot,A,share,1,5,5,1,0,swe-21-17
+pilot,A,share,1,5,5,1,0,swe-00-80
+pilot,A,share,1,24,24,1,0,swe-13-57
+pilot,A,share,2,12,12,1,0,swe-11-42 swe-23-42
+pilot,A,share,1,12,12,1,0,swe-05-87
+pilot,A,hold,2,0,0,1,0,swe-29-1 swe-09-1
+pilot,A,hold,23,236,236,1,0,swe-23-35 swe-21-11 swe-14-1 swe-25-1 swe-16-1 swe-15-1 swe-17-1 swe-10-30 swe-12-1 swe-31-41 swe-20-1 swe-28-39 swe-02-29 swe-11-36 swe-01-78 swe-04-31 swe-08-36 swe-18-23 swe-22-40 swe-30-81 swe-24-84 swe-07-105 swe-06-65
+pilot,A,hold,1,0,0,1,0,swe-26-93
+pilot,A,hold,1,23,23,1,0,swe-00-75
+pilot,A,hold,1,11,11,1,0,swe-13-53
+pilot,A,hold,1,8,8,1,0,swe-05-81
+pilot,A,hold,1,0,0,1,0,swe-27-105
+pilot,A,hold,2,14,14,1,0,swe-03-67 swe-09-2
+pilot,A,hold,1,0,0,1,0,swe-29-2
+pilot,A,hold,1,20,20,1,0,swe-16-2
+pilot,A,hold,8,149,149,1,0,swe-14-2 swe-23-36 swe-25-2 swe-17-2 swe-15-2 swe-12-2 swe-21-12 swe-20-2
+pilot,A,hold,2,62,62,1,0,swe-28-40 swe-31-42
+pilot,A,hold,4,33,33,1,0,swe-02-30 swe-10-31 swe-01-79 swe-11-37
+pilot,A,hold,1,0,0,1,0,swe-04-32
+pilot,A,hold,1,0,0,1,0,swe-24-85
+pilot,A,hold,1,14,14,1,0,swe-08-37
+pilot,A,hold,1,12,12,1,0,swe-22-41
+pilot,A,hold,2,0,0,1,0,swe-30-82 swe-26-94
+pilot,A,hold,1,0,0,1,0,swe-06-66
+pilot,A,hold,1,0,0,1,0,swe-07-106
+pilot,A,hold,2,0,0,1,0,swe-18-24 swe-00-76
+pilot,A,hold,1,6,6,1,0,swe-13-54
+pilot,A,hold,1,0,0,1,0,swe-27-106
+pilot,A,hold,2,0,0,1,0,swe-09-3 swe-05-82
+pilot,A,hold,1,24,24,1,0,swe-16-3
+pilot,A,hold,2,11,11,1,0,swe-29-3 swe-23-37
+pilot,A,hold,2,46,46,1,0,swe-17-3 swe-14-3
+pilot,A,hold,1,34,34,1,0,swe-12-3
+pilot,A,hold,2,29,29,1,0,swe-03-68 swe-20-3
+pilot,A,hold,1,26,26,1,0,swe-28-41
+pilot,A,hold,2,18,18,1,0,swe-25-3 swe-02-31
+pilot,A,hold,1,19,19,1,0,swe-01-80
+pilot,A,hold,2,0,0,1,0,swe-04-33 swe-15-3
+pilot,A,hold,2,43,43,1,0,swe-08-38 swe-21-13
+pilot,A,hold,1,38,38,1,0,swe-11-38
+pilot,A,hold,1,0,0,1,0,swe-24-86
+pilot,A,hold,1,0,0,1,0,swe-10-32
+pilot,A,hold,1,44,44,1,0,swe-06-67
+pilot,A,hold,1,6,6,1,0,swe-26-95
+pilot,A,hold,1,26,26,1,0,swe-30-83
+pilot,A,hold,2,0,0,1,0,swe-07-107 swe-22-42
+pilot,A,hold,3,31,31,1,0,swe-09-4 swe-00-77 swe-27-107
+pilot,A,hold,1,14,14,1,0,swe-16-4
+pilot,A,hold,3,40,40,1,0,swe-31-43 swe-18-25 swe-17-4
+pilot,A,hold,1,7,7,1,0,swe-12-4
+pilot,A,hold,24,168,168,1,0,swe-29-4 swe-23-38 swe-05-83 swe-20-4 swe-14-4 swe-28-42 swe-02-32 swe-04-34 swe-13-55 swe-25-4 swe-08-39 swe-15-4 swe-03-69 swe-21-14 swe-24-87 swe-01-81 swe-06-68 swe-10-33 swe-22-43 swe-07-108 swe-30-84 swe-09-5 swe-11-39 swe-27-108
+pilot,A,hold,1,0,0,1,0,swe-16-5
+pilot,A,hold,5,22,22,1,0,swe-00-78 swe-18-26 swe-26-96 swe-17-5 swe-29-5
+pilot,A,hold,1,6,6,1,0,swe-12-5
+pilot,A,hold,2,50,50,1,0,swe-05-84 swe-20-5
+pilot,A,hold,1,7,7,1,0,swe-23-39
+pilot,A,hold,2,2,2,1,0,swe-28-43 swe-31-44
+pilot,A,hold,3,11,11,1,0,swe-14-5 swe-02-33 swe-25-5
+pilot,A,hold,3,55,55,1,0,swe-04-35 swe-08-40 swe-15-5
+pilot,A,hold,4,27,27,1,0,swe-03-70 swe-01-82 swe-06-69 swe-21-15
+pilot,A,hold,5,62,62,1,0,swe-22-44 swe-13-56 swe-09-6 swe-24-88 swe-30-85
+pilot,A,hold,8,36,36,1,0,swe-11-40 swe-10-34 swe-16-6 swe-07-109 swe-27-109 swe-18-27 swe-26-97 swe-12-6
+pilot,A,hold,3,0,0,1,0,swe-17-6 swe-29-6 swe-20-6
+pilot,A,hold,2,6,6,1,0,swe-05-85 swe-23-40
+pilot,A,hold,8,15,15,1,0,swe-31-45 swe-28-44 swe-14-6 swe-25-6 swe-02-34 swe-15-6 swe-04-36 swe-03-71
+pilot,A,hold,2,0,0,1,0,swe-08-41 swe-21-16
+pilot,A,hold,17,118,118,1,0,swe-01-83 swe-24-89 swe-06-70 swe-22-45 swe-09-7 swe-16-7 swe-00-79 swe-27-110 swe-11-41 swe-30-86 swe-10-35 swe-12-7 swe-17-7 swe-26-98 swe-20-7 swe-07-110 swe-23-41
+pilot,A,hold,2,0,0,1,0,swe-28-45 swe-29-7
+pilot,A,hold,3,46,46,1,0,swe-05-86 swe-02-35 swe-14-7
+pilot,A,hold,1,24,24,1,0,swe-25-7
+pilot,A,hold,3,32,32,1,0,swe-15-7 swe-31-46 swe-04-37
+pilot,A,hold,1,4,4,1,0,swe-03-72
+pilot,A,hold,3,5,5,1,0,swe-21-17 swe-18-28 swe-01-84
+pilot,A,hold,9,29,29,1,0,swe-08-42 swe-06-71 swe-24-90 swe-00-80 swe-22-46 swe-13-57 swe-16-8 swe-09-8 swe-27-111
+pilot,A,hold,5,0,0,1,0,swe-30-87 swe-12-8 swe-26-99 swe-17-8 swe-20-8
+pilot,A,hold,1,0,0,1,0,swe-07-111
+pilot,A,hold,1,0,0,1,0,swe-10-36
+pilot,A,hold,5,12,12,1,0,swe-28-46 swe-11-42 swe-23-42 swe-29-8 swe-02-36
+pilot,A,hold,9,12,12,1,0,swe-05-87 swe-14-8 swe-04-38 swe-19-27 swe-15-8 swe-25-8 swe-31-47 swe-03-73 swe-01-85
+pilot,A,hold,1,0,0,1,0,swe-21-18
+pilot,A,hold,1,0,0,1,0,swe-08-43
+pilot,A,hold,1,0,0,1,0,swe-24-91
+pilot,A,hold,4,0,0,1,0,swe-06-72 swe-00-81 swe-13-58 swe-22-47
+pilot,A,hold,1,0,0,1,0,swe-16-9
+pilot,A,hold,2,0,0,1,0,swe-26-100 swe-09-9
+pilot,A,hold,1,0,0,1,0,swe-27-112
+pilot,A,hold,2,0,0,1,0,swe-30-88 swe-12-9
+pilot,A,hold,1,0,0,1,0,swe-07-112
+pilot,A,hold,1,0,0,1,0,swe-17-9
+pilot,A,hold,1,0,0,1,0,swe-20-9
+pilot,A,hold,1,0,0,1,0,swe-18-29
+pilot,B,share,1,7,7,1,0,swe-14-1
+pilot,B,share,1,23,23,1,0,swe-17-1
+pilot,B,share,3,66,62,9,0,swe-12-1 swe-20-1 swe-15-1
+pilot,B,share,1,16,16,1,0,swe-04-31
+pilot,B,share,9,235,221,32,0,swe-30-81 swe-01-78 swe-02-29 swe-06-65 swe-08-36 swe-18-23 swe-22-40 swe-05-81 swe-24-84
+pilot,B,share,1,22,22,1,0,swe-07-105
+pilot,B,share,1,7,7,1,0,swe-03-67
+pilot,B,share,1,30,30,1,0,swe-27-105
+pilot,B,share,2,61,36,303,210,swe-09-2 swe-14-2
+pilot,B,share,4,81,73,17,0,swe-12-2 swe-25-2 swe-20-2 swe-15-2
+pilot,B,share,1,49,49,1,0,swe-23-36
+pilot,B,share,8,258,241,170,105,swe-04-32 swe-30-82 swe-11-37 swe-01-79 swe-31-42 swe-02-30 swe-06-66 swe-08-37
+pilot,B,share,1,55,55,1,0,swe-13-54
+pilot,B,share,5,137,137,1,0,swe-07-106 swe-14-3 swe-03-68 swe-20-3 swe-23-37
+pilot,B,share,8,233,206,225,136,swe-28-41 swe-15-3 swe-21-13 swe-02-31 swe-10-32 swe-11-38 swe-01-80 swe-26-95
+pilot,B,share,3,146,129,35,0,swe-17-4 swe-31-43 swe-18-25
+pilot,B,share,1,2,2,1,0,swe-27-107
+pilot,B,share,1,7,7,1,0,swe-09-4
+pilot,B,share,2,65,65,1,0,swe-20-4 swe-13-55
+pilot,B,share,1,1,1,1,0,swe-02-32
+pilot,B,share,3,69,69,1,0,swe-15-4 swe-21-14 swe-10-33
+pilot,B,share,1,28,28,1,0,swe-05-84
+pilot,B,share,1,15,15,1,0,swe-18-26
+pilot,B,share,1,7,7,1,0,swe-12-5
+pilot,B,share,1,6,6,1,0,swe-20-5
+pilot,B,share,1,2,2,1,0,swe-27-108
+pilot,B,share,1,8,8,1,0,swe-09-5
+pilot,B,share,3,78,69,19,0,swe-28-43 swe-19-27 swe-23-39
+pilot,B,share,1,28,28,1,0,swe-04-35
+pilot,B,share,1,16,16,1,0,swe-14-5
+pilot,B,share,2,58,43,31,0,swe-16-6 swe-25-5
+pilot,B,share,1,63,63,1,0,swe-22-44
+pilot,B,share,1,40,40,1,0,swe-21-15
+pilot,B,share,1,4,4,1,0,swe-10-34
+pilot,B,share,1,61,61,1,0,swe-11-40
+pilot,B,share,1,21,21,1,0,swe-26-97
+pilot,B,share,1,6,6,1,0,swe-31-45
+pilot,B,share,1,19,19,1,0,swe-00-79
+pilot,B,share,1,27,27,1,0,swe-03-71
+pilot,B,share,1,7,7,1,0,swe-30-86
+pilot,B,share,2,42,33,19,0,swe-16-7 swe-21-16
+pilot,B,share,1,13,13,1,0,swe-22-45
+pilot,B,share,1,22,22,1,0,swe-01-83
+pilot,B,share,1,30,30,1,0,swe-17-7
+pilot,B,share,2,59,38,97,36,swe-20-7 swe-11-41
+pilot,B,share,1,20,20,1,0,swe-25-7
+pilot,B,share,1,23,23,1,0,swe-15-7
+pilot,B,share,1,12,12,1,0,swe-01-84
+pilot,B,share,1,10,10,1,0,swe-20-8
+pilot,B,share,1,6,6,1,0,swe-11-42
+pilot,B,share,1,68,68,1,0,swe-31-47
+pilot,B,share,1,4,4,1,0,swe-14-8
+pilot,B,hold,2,0,0,1,0,swe-29-1 swe-16-1
+pilot,B,hold,11,96,92,9,0,swe-14-1 swe-09-1 swe-25-1 swe-17-1 swe-12-1 swe-20-1 swe-15-1 swe-23-35 swe-10-30 swe-21-11 swe-11-36
+pilot,B,hold,1,0,0,1,0,swe-28-39
+pilot,B,hold,1,16,16,1,0,swe-04-31
+pilot,B,hold,13,235,219,25,0,swe-30-81 swe-01-78 swe-31-41 swe-02-29 swe-06-65 swe-26-93 swe-08-36 swe-00-75 swe-18-23 swe-22-40 swe-13-53 swe-05-81 swe-24-84
+pilot,B,hold,1,22,22,1,0,swe-07-105
+pilot,B,hold,2,7,7,1,0,swe-03-67 swe-16-2
+pilot,B,hold,3,30,30,1,0,swe-27-105 swe-29-2 swe-17-2
+pilot,B,hold,20,449,386,2369,1180,swe-09-2 swe-14-2 swe-12-2 swe-25-2 swe-20-2 swe-15-2 swe-23-36 swe-10-31 swe-28-40 swe-21-12 swe-04-32 swe-30-82 swe-11-37 swe-01-79 swe-31-42 swe-02-30 swe-26-94 swe-06-66 swe-08-37 swe-00-76
+pilot,B,hold,2,55,55,1,0,swe-13-54 swe-22-41
+pilot,B,hold,26,370,343,225,136,swe-18-24 swe-05-82 swe-16-3 swe-24-85 swe-29-3 swe-17-3 swe-07-106 swe-27-106 swe-14-3 swe-12-3 swe-09-3 swe-03-68 swe-20-3 swe-25-3 swe-23-37 swe-28-41 swe-15-3 swe-04-33 swe-21-13 swe-30-83 swe-02-31 swe-10-32 swe-11-38 swe-01-80 swe-26-95 swe-06-67
+pilot,B,hold,8,146,129,35,0,swe-00-77 swe-08-38 swe-05-83 swe-16-4 swe-22-42 swe-17-4 swe-31-43 swe-18-25
+pilot,B,hold,3,2,2,1,0,swe-12-4 swe-29-4 swe-27-107
+pilot,B,hold,10,72,72,1,0,swe-24-86 swe-09-4 swe-20-4 swe-13-55 swe-28-42 swe-07-107 swe-23-38 swe-14-4 swe-04-34 swe-30-84
+pilot,B,hold,19,126,126,1,0,swe-03-69 swe-02-32 swe-25-4 swe-15-4 swe-08-39 swe-16-5 swe-21-14 swe-10-33 swe-00-78 swe-11-39 swe-22-43 swe-01-81 swe-05-84 swe-17-5 swe-26-96 swe-18-26 swe-12-5 swe-29-5 swe-20-5
+pilot,B,hold,4,10,8,2,0,swe-27-108 swe-24-87 swe-09-5 swe-31-44
+pilot,B,hold,5,106,97,19,0,swe-28-43 swe-19-27 swe-23-39 swe-04-35 swe-07-108
+pilot,B,hold,4,16,16,1,0,swe-30-85 swe-14-5 swe-02-33 swe-03-70
+pilot,B,hold,6,121,106,30,0,swe-08-40 swe-13-56 swe-16-6 swe-25-5 swe-15-5 swe-22-44
+pilot,B,hold,3,44,44,1,0,swe-21-15 swe-01-82 swe-10-34
+pilot,B,hold,2,61,9,22,0,swe-17-6 swe-11-40
+pilot,B,hold,1,0,0,1,0,swe-12-6
+pilot,B,hold,2,0,0,1,0,swe-05-85 swe-18-27
+pilot,B,hold,2,21,21,1,0,swe-20-6 swe-26-97
+pilot,B,hold,7,6,6,1,0,swe-27-109 swe-29-6 swe-28-44 swe-31-45 swe-09-6 swe-24-88 swe-23-40
+pilot,B,hold,3,0,0,1,0,swe-19-28 swe-04-36 swe-07-109
+pilot,B,hold,1,0,0,1,0,swe-14-6
+pilot,B,hold,1,19,19,1,0,swe-00-79
+pilot,B,hold,2,27,27,1,0,swe-03-71 swe-02-34
+pilot,B,hold,2,0,0,1,0,swe-08-41 swe-25-6
+pilot,B,hold,4,49,39,11,0,swe-30-86 swe-15-6 swe-16-7 swe-21-16
+pilot,B,hold,9,124,81,98,36,swe-22-45 swe-10-35 swe-01-83 swe-17-7 swe-05-86 swe-12-7 swe-20-7 swe-11-41 swe-26-98
+pilot,B,hold,2,0,0,1,0,swe-29-7 swe-28-45
+pilot,B,hold,1,0,0,1,0,swe-09-7
+pilot,B,hold,1,0,0,1,0,swe-24-89
+pilot,B,hold,2,0,0,1,0,swe-23-41 swe-31-46
+pilot,B,hold,1,0,0,1,0,swe-19-29
+pilot,B,hold,2,0,0,1,0,swe-14-7 swe-04-37
+pilot,B,hold,1,0,0,1,0,swe-18-28
+pilot,B,hold,1,0,0,1,0,swe-07-110
+pilot,B,hold,1,0,0,1,0,swe-00-80
+pilot,B,hold,1,0,0,1,0,swe-03-72
+pilot,B,hold,1,0,0,1,0,swe-02-35
+pilot,B,hold,1,0,0,1,0,swe-13-57
+pilot,B,hold,3,43,43,1,0,swe-25-7 swe-08-42 swe-15-7
+pilot,B,hold,1,0,0,1,0,swe-30-87
+pilot,B,hold,2,0,0,1,0,swe-16-8 swe-21-17
+pilot,B,hold,1,0,0,1,0,swe-22-46
+pilot,B,hold,1,12,12,1,0,swe-01-84
+pilot,B,hold,2,0,0,1,0,swe-17-8 swe-05-87
+pilot,B,hold,2,0,0,1,0,swe-10-36 swe-12-8
+pilot,B,hold,1,10,10,1,0,swe-20-8
+pilot,B,hold,1,0,0,1,0,swe-26-99
+pilot,B,hold,2,0,0,1,0,swe-28-46 swe-29-8
+pilot,B,hold,2,6,6,1,0,swe-09-8 swe-11-42
+pilot,B,hold,2,68,68,1,0,swe-23-42 swe-31-47
+pilot,B,hold,1,0,0,1,0,swe-24-90
+pilot,B,hold,1,4,4,1,0,swe-14-8
+pilot,B,hold,2,0,0,1,0,swe-19-30 swe-04-38

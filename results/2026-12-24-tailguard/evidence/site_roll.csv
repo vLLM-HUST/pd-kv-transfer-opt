@@ -1,0 +1,5 @@
+series,arm,success,output,actual_end,success_only_tps,feasible,modeled_end,modeled_tps,caveat
+diag,A,226,25873,336.293886,76.9356836,False,,,successful_jobs_only
+diag,B,126,13456,209.011238,,True,209.011238,,successful_jobs_only
+pilot,A,245,29490,358.489781,82.261759,True,358.489781,82.261759,full_single_arm
+pilot,B,219,25477,357.734244,71.2176718,True,357.734244,71.2176718,successful_jobs_only
