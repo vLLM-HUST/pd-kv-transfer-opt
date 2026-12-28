@@ -42,6 +42,29 @@ def endpoint(pd, alternative):
                 above_best_block_bound=duration<ideal,above_exact_bound=duration<exact)
 
 
+def deadlines(facts,m):
+    """Score the same completed streams at the paper and script thresholds.
+
+    An indicator for elapsed time is not a simulated timeout cancellation.
+    """
+    thresholds=sorted({10,30,m["slo"],1800})
+    for s in thresholds:
+        late=[x for x in facts if x["elapsed"]>s*1000]
+        ontime=len(facts)-len(late)
+        sessions=m["sessions"]-len({x["session"] for x in late})
+        follow=len(facts)-m["sessions"]
+        late_t2=sum(x["turn"]>1 for x in late)
+        yield dict(arm=m["arm"],mode=m["mode"],workload=m["workload"],
+                   qps=m["qps"],threshold_sec=s,requests=len(facts),
+                   ontime=ontime,ontime_pct=100*ontime/len(facts),
+                   passes95=ontime>=.95*len(facts),
+                   late_ttft=sum(x["ttft"]>s*1000 for x in late),
+                   t1_late=len(late)-late_t2,t2_late=late_t2,
+                   t2_ontime_pct=100*(follow-late_t2)/follow,
+                   longest_ms=max(x["elapsed"] for x in facts),
+                   complete_sessions=sessions,sessions=m["sessions"])
+
+
 def outcome(pd,static):
     """Assess censoring sensitivity from completed requests without rerouting.
 

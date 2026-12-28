@@ -17,7 +17,7 @@ from check_margins import check as check_margins
 from check_sampling import check as sampled
 from capacity import assess
 from traffic import account, budget
-from bounds import endpoint, outcome
+from bounds import endpoint, outcome, deadlines
 from gateway_schedule import pairs as gateway_pairs
 from ride_ppd.common import BYTES, CFG
 from ride_ppd.review import measure, plan_times, FIRST, REST, RATES
@@ -256,9 +256,10 @@ def run(a):
     for p,_,m in pilot:
         within(p,m,receipts)
     write_csv(a.dest/"pilot.csv",[arm_summary(*x)for x in pilot])
-    caches,misses,wire=[],[],[]
+    caches,misses,wire,slo=[],[],[],[]
     def capacity(*arm):
         wire.append(account(*arm))
+        slo.extend(deadlines(arm[1],arm[2]))
         totals,detail=assess(*arm,config,raw/"out"/arm[2]["arm"])
         caches.extend(totals)
         misses.extend(detail)
@@ -298,6 +299,7 @@ def run(a):
                 nominal_changes=sum(x["paper"]!=x["nominal"] for x in decisions if x["nominal"] is not None),
                 session_known=sum(x["session_only"] is not None for x in decisions),
                 session_changes=sum(x["paper"]!=x["session_only"] for x in decisions if x["session_only"] is not None))
+    write_csv(a.dest/"deadlines.csv",slo)
     write_csv(a.dest/"traffic.csv",wire)
     write_csv(a.dest/"budget.csv",budget(obj(raw/"plans/grid.json"),wire))
     write_csv(a.dest/"cache_capacity.csv",caches)
