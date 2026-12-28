@@ -225,7 +225,7 @@ def run(a):
     write_csv(a.dest/"pilot.csv",[arm_summary(*x)for x in pilot])
     caches,misses=[],[]
     def capacity(*arm):
-        totals,detail=assess(*arm,config)
+        totals,detail=assess(*arm,config,raw/"out"/arm[2]["arm"])
         caches.extend(totals)
         misses.extend(detail)
     arms,pairs,points,table=grid(a,receipts,capacity)
@@ -262,7 +262,7 @@ def run(a):
     write_csv(a.dest/"cache_capacity.csv",caches)
     write_csv(a.dest/"cache_losses.csv",misses)
     info["cache"]={s:{k:sum(r[k] for r in caches if r["instance"].startswith(s))
-                      for k in ("possible","lost","forced","residual","over","misses","forced_reqs")}
+                      for k in ("possible","lost","basic","forced","residual","over","misses","forced_reqs","after_running")}
                    for s in ("P","D")}
     assert not any(r["over"] for r in caches), "review cache release assumptions"
     s=json.dumps(info,indent=2,allow_nan=False)+"\n"

@@ -14,6 +14,40 @@ def avg(f, name):
     return mean([x[name] for x in f if name in x] or [0])
 
 
+def streams(rows,wall):
+    """Clock-time concurrency visible at the client, not NPU utilisation.
+
+    Integrate intervals from each request's first to last token by instance.
+    Integral(A * B) / integral(B) weights concurrency A by the exposure time
+    of all follow-up streams B. Single-token replies have zero exposure.
+    """
+    busy=area=exposure=exposure_count=peak=0
+    for lane in (0,1):
+        events=[]
+        for r in rows:
+            if r["lane"]!=lane or r["first"]==r["last"]:
+                continue
+            late=int(r["turn"]>1)
+            events.extend([(r["first"],1,late),(r["last"],-1,-late)])
+        active=follow=prev=0
+        for t,delta,later in sorted(events):
+            span=t-prev
+            busy+=span*(active>0)
+            area+=active*span
+            exposure+=follow*span
+            exposure_count+=active*follow*span
+            active+=delta
+            follow+=later
+            assert 0<=follow<=active
+            peak=max(peak,active)
+            prev=t
+        assert active==follow==0
+    assert area==sum(r["last"]-r["first"] for r in rows)
+    return dict(streams_per_D=area/(2e9*wall),streaming_time_pct=100*busy/(2e9*wall),
+                streams_per_busy_D=area/busy if busy else 0,peak_streams_one_D=peak,
+                streams_during_t2=exposure_count/exposure if exposure else None)
+
+
 def arm_summary(p, rows, m):
     first=[x for x in rows if x["turn"]==1]
     rest=[x for x in rows if x["turn"]>1]
@@ -74,6 +108,8 @@ def arm_summary(p, rows, m):
              qps_bin_changes=count(rest,lambda x:x.get("rate")!=x.get("nominal_rate")),
              qps_action_changes=count(rest,lambda x:x.get("paper")!=x.get("nominal")),
              session_rate_action_changes=count(rest,lambda x:x.get("paper")!=x.get("session_only")))
+    obj.update(streams(rows,p["duration_sec"]))
+    obj["t2_concurrent_at_first_step"]=avg(rest,"D_concurrent")
     assert obj["t1_late"]+obj["t2_late"]==p["late"]
     assert obj["ap_added"]+obj["ap_tail"]+obj["ap_loss"]==obj["ap_work"]
     expected=obj["t2_gateway_mean_ms"]+obj["t2_d_api_ms"]+(

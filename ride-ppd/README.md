@@ -93,4 +93,6 @@ python -B services.py stop manager P0 P1 D0 D1
 
 `experiment.json` 集中放置模型、端口、逻辑卡、缓存块、调度上限和共享带宽。改速率时必须同时重启两个 P 并重建表。适配其他架构还须核对 KV 物理布局、字节数和注意力后端，拓扑变化也需改动实例映射及官方表名。当前验收范围仅限本配置。
 
-[CPU 审计](ride_ppd/review.py)与[分析入口](reproduce.py)负责重算核验。公开的主实验原始数据含 `case.json`、`requests.jsonl.gz`、`events.jsonl.gz`、`summary.json`、`done`。CPU 另存按请求记录顺序排列的 `times.u64.gz`，为小端 64 位单调时钟纳秒数，每条请求取该行的 `out` 个时间戳。干扰测试的时间戳直接在请求行中。公开数据不含原始对话、生成文本、模型权重与凭据。
+使用 `python -B ride-ppd/charts.py` 可从默认结果表重新作图，依赖 matplotlib 和中文字体。
+
+[CPU 审计](ride_ppd/review.py)与[分析入口](reproduce.py)负责重算核验。公开的主实验原始数据含 `case.json`、`requests.jsonl.gz`、`events.jsonl.gz`、`summary.json`、`done`。CPU 另存按请求记录顺序排列的 `times.u64.gz`，为小端 64 位单调时钟纳秒数，每条请求取该行的 `out` 个时间戳。当 D 上的页面丢失无法只用已完成请求解释时，公开数据也保留该组的逐 token 时间文件，以便复核仍在运行的请求占用了多少块。干扰测试的时间戳直接在请求行中。公开数据不含原始对话、生成文本、模型权重与凭据。

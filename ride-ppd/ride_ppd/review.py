@@ -133,7 +133,11 @@ def measure(d, table=None, timestamps=False):
         if k=="finish":
             events[e["rid"]][e["inst"][0]+"_finished"]=e["ns"]
             continue
-        if k in ("step","begin"):
+        if k=="step":
+            if e["inst"].startswith("D"):
+                events[e["rid"]].setdefault("D_concurrent",e["dec"])
+            continue
+        if k=="begin":
             continue
         assert k in ("route","send","recv","stage","load","pdone","dto","dfirst","dend")
         if k=="route":
@@ -149,6 +153,7 @@ def measure(d, table=None, timestamps=False):
         i=x["session"]
         e=events.pop(x["id"])
         x.update(route(x,e,m,table,starts))
+        x["D_concurrent"]=e["D_concurrent"]
         x["D_post"]=e["dto"]["ns"]
         x["D_finished"]=e["D_finished"]
         if not x["local"]:
