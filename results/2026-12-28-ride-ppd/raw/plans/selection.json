@@ -49,6 +49,7 @@
   "sha256": "a180227951bb1abc5de46c7d399eea0622964c2c0d1b9a3f4b7a403d91e73d81",
   "heldout": [
     "sg1r",
-    "test2r"
+    "test2r",
+    "stable1r"
   ]
 }

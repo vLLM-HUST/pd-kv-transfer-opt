@@ -1,0 +1,26 @@
+{
+  "workload": "share",
+  "seed": 42,
+  "qps": 1.0,
+  "mode": "dynamic",
+  "offset": 0,
+  "count": 100,
+  "arm": "stable1r002",
+  "slo": 180,
+  "origin": 2691532713246375,
+  "sessions": 100,
+  "status": {
+    "arm": "stable1r002",
+    "mode": "dynamic",
+    "inflight": 0,
+    "requests": 452,
+    "sessions": 100,
+    "errors": 0,
+    "entries": 45,
+    "decisions": {
+      "('first', False)": 100,
+      "('lookup', True)": 352
+    }
+  },
+  "planned_requests": 452
+}

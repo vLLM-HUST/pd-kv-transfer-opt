@@ -88,10 +88,10 @@ def share(a):
     from ride_ppd.evidence import read as events
     from matplotlib.ticker import PercentFormatter
     import bisect
-    primary="rerun1r" if (a.raw/"out/rerun1r001/times.u64.gz").exists() else "sg1r"
+    primary="stable1r" if (a.raw/"out/stable1r001/times.u64.gz").exists() else "sg1r"
     paths=[(primary+"000","PD · 整段传输","#265884","-"),
            (primary+"001","Static PPD","#008870","-"),
-           ("sg1r002","Dynamic PPD","#C45A20",(0,(4,3))),
+           (primary+"002","Dynamic PPD","#C45A20",(0,(4,3))),
            ("cutshare000","PD · 只传缺失部分","#77529C",(0,(2,2)))]
     chosen=[(accepted(a.raw,p),label,col,ls) for p,label,col,ls in paths
             if (accepted(a.raw,p)/"times.u64.gz").is_file()]
@@ -160,7 +160,7 @@ def cells(a):
         for y,kind in enumerate(REST):
             for x,q in enumerate(RATES):
                 r=values[ctx,kind,q]
-                n=int(r["lookups"])
+                n=int(r["primary_lookups"])
                 k=r["action"] if n else "idle" if int(r["measured"]) else "missing"
                 ax.add_patch(Rectangle((x,y),1,1,lw=1.5,edgecolor="white",facecolor=colors[k]))
                 if n:
@@ -175,7 +175,7 @@ def cells(a):
         ["未测","已测，未访问","命中后选 D","命中后选 P"])]
     fig.legend(handles=h,loc="upper left",bbox_to_anchor=(.005,.913),frameon=False,
                ncol=4,columnspacing=2,handlelength=1.5)
-    fig.text(.012,.017,"纵轴为标定时的新增输入 / 输出 token 数。格中数字为正式实验的实际查询次数。首轮固定在 P。",size=10,color="#415E71")
+    fig.text(.012,.017,"纵轴为标定时的新增输入 / 输出 token 数。格中数字合计正式 ShareGPT 和合成留出实验，复测不重复计入。",size=10,color="#415E71")
     save(fig,a.dest/"lookup.png")
 
 

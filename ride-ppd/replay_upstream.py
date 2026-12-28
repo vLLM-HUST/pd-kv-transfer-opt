@@ -13,7 +13,7 @@ from pathlib import Path
 import tempfile
 
 from ppd.optimizer import ppd_decision_engine as up
-from compare import accepted, campaign
+from compare import accepted, recorded_trials
 from ride_ppd.evidence import read
 from ride_ppd.policy import digest_table
 from reproduce import BASE, check_ride, obj, write_csv
@@ -36,7 +36,7 @@ def replay(raw,dest):
     selected=obj(raw/"plans/selection.json")["heldout"]
     receipts=check_ride(raw)
     target={}
-    for case in campaign():
+    for case in recorded_trials(raw):
         if case["prefix"] in selected:
             name=case["prefix"]+"%03d"%case["modes"].index("dynamic")
             folder=accepted(raw,name)

@@ -1,0 +1,4 @@
+arm,local,added,tail,lost,actual,median_added,median_work,median_work_ratio,tail_gt_added,no_full_page,profile_added,profile_tail,profile_lost,profile_work,profile_median_work,profile_larger,profile_equal
+sg1r002,352,16770,22508,0,39278,20.0,97.0,3.58359133126935,263,19,23888.0,45056.0,0.0,68944.0,160.0,335,1
+test2r000,15,15360,1920,0,17280,1024,1152,1.125,0,0,15360.0,1920.0,0.0,17280.0,1152.0,0,15
+stable1r002,352,16770,22508,0,39278,20.0,97.0,3.58359133126935,263,19,23888.0,45056.0,0.0,68944.0,160.0,335,1

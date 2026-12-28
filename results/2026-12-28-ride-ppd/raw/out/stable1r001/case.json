@@ -1,0 +1,26 @@
+{
+  "workload": "share",
+  "seed": 42,
+  "qps": 1.0,
+  "mode": "static",
+  "offset": 0,
+  "count": 100,
+  "arm": "stable1r001",
+  "slo": 180,
+  "origin": 2691374487958556,
+  "sessions": 100,
+  "status": {
+    "arm": "stable1r001",
+    "mode": "static",
+    "inflight": 0,
+    "requests": 452,
+    "sessions": 100,
+    "errors": 0,
+    "entries": 45,
+    "decisions": {
+      "('first', False)": 100,
+      "('static', True)": 352
+    }
+  },
+  "planned_requests": 452
+}

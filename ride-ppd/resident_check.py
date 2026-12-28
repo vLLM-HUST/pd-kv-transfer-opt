@@ -18,7 +18,7 @@ from validate import probe
 
 DIAGNOSTICS = (
     ("cutpaste000","test2r001","test2r000"),
-    ("cutshare000","rerun1r000","sg1r002"),
+    ("cutshare000","stable1r000","stable1r002"),
 )
 
 

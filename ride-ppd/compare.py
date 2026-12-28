@@ -34,6 +34,20 @@ def campaign():
     return groups
 
 
+def recorded_trials(root):
+    """Include the confirmation only if its separate deployment exists.
+
+    Keep the original plan unchanged. Repeat its ShareGPT-1 inputs from
+    scratch with a new cache namespace after the HTTP connection incident.
+    The suffix specifies mode, not chronological order.
+    """
+    cases=campaign()
+    if (root/"phases/keep/ready.json").exists():
+        base=next(x for x in cases if x["prefix"]=="sg1r")
+        cases.append(dict(base,prefix="stable1r",stage="confirmation"))
+    return cases
+
+
 def accepted(root,name):
     """Resolve a retry only if each prior attempt explicitly rejected a cell."""
     d=root/"out"/name

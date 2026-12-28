@@ -105,10 +105,15 @@ python -Bu run.py share sg1r --offset 0 --count 100 --rates 1 --seed 42 --modes 
 python -Bu subset.py real1table --check sg1r
 ```
 
-同一版客户端与控制器的正式对照，使用上面刚完成的 Dynamic，另用相同的到达序列和新缓存命名空间重复 PD、Static。脚本在 SSE 的 `[DONE]` 帧记录结束时间，消费完 HTTP 的结尾后才复用连接。
+以上 `sg1r` 是第一组回放。我们随后核查了两处 HTTP 连接的收尾问题，详见[版本说明](SNAPSHOTS.md)。下面的 `stable1r` 是三策略正式对照，复用同一张已冻结的表，轮换执行顺序为 Static、Dynamic、PD。每条推理的计时截止于 SSE 结束帧，之后读取 HTTP 尾部再复用客户端连接，Controller 到 vLLM 的连接池只保留空闲不超过 2 秒的连接。
 
 ```bash
-python -Bu run.py share rerun1r --offset 0 --count 100 --rates 1 --seed 42 --modes pd static dynamic --upper 2
+python -B manage.py stop real1
+cp -R real1table keeptable
+python -B manage.py start keep keeptable --checked-subset
+python -Bu run.py share stable1r --offset 0 --count 100 --rates 1 --seed 42 --modes pd static dynamic --lower 1 --upper 3
+python -Bu run.py share stable1r --offset 0 --count 100 --rates 1 --seed 42 --modes pd static dynamic --lower 0 --upper 1
+python -Bu subset.py keeptable --check stable1r
 ```
 
 本批还在完成前 12 组、仍处于 verify 管理阶段时单独执行了 `python -Bu sampling_check.py sample000` 和 `python -Bu margins.py gap000`。前者区分同批次重复、改变批次与改变种子，后者只在共同前缀上比较首次分歧时的候选概率。它们需要 `grid004` 对照，也可以在完整标定后单独执行。
@@ -117,9 +122,52 @@ python -Bu run.py share rerun1r --offset 0 --count 100 --rates 1 --seed 42 --mod
 
 每个表项都采用同一个 10 秒泊松窗口的 PD 和 Static 两组测量。改为按需测量前已有 17 个表项，它们和补测结果均可增量复用。表格只在两轮实验之间更新。Static 的实测 QPS 只能估计所需表项，Dynamic 按自己的实际到达重新计算。任一缺项会在转发前触发错误，整组作废。以首个 ShareGPT 动态组为例，若 `rejected/sg1r002.json` 存在，先停掉 real1，启动无表的临时控制器，运行 `python -Bu demand.py --failed sg1r002 --plan repair1 --execute --freeze fix1table`，再切至 fix1 加载 fix1table。给动态组原命令加 `--attempt 1`，用新缓存前缀重跑完整到达计划。每次重试都要保留缺项回执。CPU 复核还会检查每次正式决策所属的那一版表。
 
+## 其他合成留出实验
+
+下列命令按本次实际的种子、执行顺序和速率补足短输入、长输出及均衡输入情形。先得到各自的 Static 记录，再按需测量、冻结并切换表。只给当前缺少的表项增加配对。所有命令按顺序执行。
+
+```bash
+python -Bu run.py pair test0r --workload small_tiny --qps 4 --seed 29001 --modes pd static dynamic --lower 0 --upper 2
+python -Bu run.py pair test1r --workload small_long_gen --qps 8 --seed 29002 --modes static dynamic pd --lower 0 --upper 1
+python -Bu run.py pair test3r --workload large_mid_bal --qps 2 --seed 29004 --modes pd static dynamic --lower 0 --upper 2
+python -Bu demand.py test0r test1r test3r --plan needSynth --execute --freeze syntable
+python -B manage.py stop keep
+python -B manage.py start syn syntable --checked-subset
+python -Bu run.py pair test0r --workload small_tiny --qps 4 --seed 29001 --modes pd static dynamic --lower 2 --upper 3
+python -Bu run.py pair test1r --workload small_long_gen --qps 8 --seed 29002 --modes static dynamic pd --lower 1 --upper 3
+python -Bu run.py pair test3r --workload large_mid_bal --qps 2 --seed 29004 --modes pd static dynamic --lower 2 --upper 3
+for g in test0r test1r test3r; do python -Bu subset.py syntable --check "$g"; done
+python -Bu run.py grid confirm --lower 52 --upper 54
+python -B manage.py stop syn
+```
+
+`confirm` 在连接池修正后重复第一张 45 项表中分数最接近零的配对，仅用于稳定性检查，不参与冻结表。若未测条目导致中止，按上节的方式只补缺项并重跑失败组。重复验证时应以相应组启动时的表为准。
+
+## 如何执行只传缺失部分的独立对照
+
+该诊断只允许 PD 或数值验证。它要求每次访问同一 D 时，前一轮能复用的 128 token 完整块都还在 HBM。P 根据本会话已经生成过的历史长度预测边界。D 收到数据后必须核对真实命中边界，若有偏差便报错。适用范围限于已验证能驻留的工作集。检查程序还要求两次 PD 的每条请求在 P 和 D 上具有相同计算量与命中数。它不参与标定，不能复用主表替这种传输协议做动态评测。
+
+先使用当前目录代码启动同配置的四个实例，确认 `/health` 全部就绪，保留原始的 `platform.json`。停止上一个 Controller，保留 RIDE 本地管理器，执行下列命令。每个新实验目录仅运行一次这些命名的组。
+
+```bash
+python -B receipt.py --verify-restart
+python -B manage.py start resident --resident-suffix
+python -Bu probe.py cutkv full
+python -Bu probe.py cutlong long
+python -B resident_check.py
+python -Bu run.py pair cutpaste --workload large_huge_paste --qps 1 --seed 29003 --modes pd
+python -B resident_check.py --arm cutpaste000
+python -Bu run.py share cutshare --offset 0 --count 100 --rates 1 --seed 42 --modes pd
+python -B resident_check.py --arm cutshare000
+python -Bu gateway_check.py
+python -B manage.py stop resident
+```
+
+最后的 `gateway_check.py` 只走单 D 本地路径，不触发 KV 传输。每一对使用相同输入和解码负载，在直连 D 和经 RIDE Controller 转发之间交替，检查控制面接入的额外代价。热身、管理和检查调用都在计时区间以外。
+
 ## 加一轮实验和归档
 
-先从[查表覆盖](../results/2026-12-28-ride-ppd/tables/coverage.csv)核对预期表项。例如，部署好所需表项后，运行 `python -Bu run.py pair evalA --workload small_long_gen --qps 4 --seed 7103 --modes pd static dynamic`。新前缀 `evalA` 产生三个独立目录。用 `curl -fsS http://127.0.0.1:28501/status` 查看本组进度。配置、日志、计划、标定表、结果依次在 `phases/`、`logs/`、`plans/`、`table/`、`out/`。保留模型版本、源码版本、输入清单、启动回执和每组文件，再关闭本轮服务。
+先从[查表覆盖](../results/2026-12-28-ride-ppd/tables/coverage.csv)核对预期表项。例如，部署好所需表项后，运行 `python -Bu run.py pair evalA --workload small_long_gen --qps 4 --seed 7103 --modes pd static dynamic`。新前缀 `evalA` 产生三个独立目录。用 `curl -fsS http://127.0.0.1:28501/status` 查看本组进度。配置、日志、计划、标定表、结果依次在 `phases/`、`logs/`、`plans/`、`table/`、`out/`。保留模型版本、源码版本、输入清单、启动回执和每组文件，再关闭本轮服务。下例假设当前活跃的控制器标签为 `real1`，若已单独停止控制器，只需执行最后一条关闭服务的命令。
 
 ```bash
 python -B manage.py stop real1

@@ -1,0 +1,57 @@
+{
+  "arm": "rerun1r001",
+  "accepted": false,
+  "planned": 452,
+  "completed": 450,
+  "events": [
+    {
+      "event": "route",
+      "inst": null,
+      "ns": 2691184743137966,
+      "rid": "rerun1r001-83-7",
+      "received": 2691184742554889,
+      "decision": 2691184743020924,
+      "decided": 2691184743046455,
+      "turn": 7,
+      "ctx": 1713,
+      "added": 107,
+      "target": 271,
+      "count": 428,
+      "qps": 3.543279030553249,
+      "lane": 1,
+      "local": true,
+      "rule": "static"
+    },
+    {
+      "event": "dto",
+      "inst": null,
+      "ns": 2691184743307128,
+      "rid": "rerun1r001-83-7"
+    },
+    {
+      "event": "error",
+      "inst": null,
+      "ns": 2691184744728355,
+      "rid": "rerun1r001-83-7",
+      "reason": "ServerDisconnectedError"
+    }
+  ],
+  "prior_completions_s": [
+    0.002643091,
+    2.078935169,
+    3.628029624,
+    3.981671447,
+    5.000944509,
+    5.698667804,
+    8.164613748,
+    8.165237826,
+    8.91563672,
+    8.916441689
+  ],
+  "hashes": {
+    "events.jsonl.gz": "b566e9dec6b01b244d1199f4bfd7c59557d0cc22c58d4fd0f1044c494e38ff8c",
+    "requests.jsonl.gz": "7165dd52ae0c423d713e0c09d921c400bc3075e7eabf96e202b2a0f3ef3a38a1",
+    "case.json": "0dbdaa8110bbb8b25a524da8639d7f50055def7e5ff9ac20b052f097f168cafd",
+    "times.u64.gz": "e4158e55db421ddb3f02d950579f736a85099de326e529230f1d6cb1b51375a9"
+  }
+}

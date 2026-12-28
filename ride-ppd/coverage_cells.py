@@ -20,6 +20,8 @@ def audit(raw,points,decisions,partial):
     reasons={k:set() for k in profiles}
     forecast=Counter()
     used=Counter()
+    main=Counter()
+    confirmed=any(x["id"].startswith("stable1r") for x in decisions)
     for f in sorted((raw/"plans").glob("*.json")):
         obj=load(f)
         if not isinstance(obj,dict) or "additional" not in obj:
@@ -42,7 +44,9 @@ def audit(raw,points,decisions,partial):
         size="large" if x["cls"]=="huge" else x["cls"]
         k=size,x["kind"],x["rate"]
         assert compiled[k]["x"]==x["local"]
-        if x["id"].startswith("sg1r"):
+        if not (confirmed and x["id"].startswith("sg1r")):
+            main[k]+=1
+        if x["id"].startswith("stable1r" if confirmed else "sg1r"):
             used[k]+=1
     result=[]
     for k,i in sorted(profiles.items()):
@@ -53,6 +57,6 @@ def audit(raw,points,decisions,partial):
                            PD=p.get("pd"),Static=p.get("static"),
                            planned_payload=sum(payload(row)for row in plan[i:i+2]),
                            reason="+".join(sorted(reasons[k])),anticipated=forecast[k],
-                           lookups=consulted[k],share_1qps=used[k]))
+                           lookups=consulted[k],primary_lookups=main[k],share_1qps=used[k]))
     assert len(result)==180
     return result

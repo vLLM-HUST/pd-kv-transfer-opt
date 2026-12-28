@@ -34,7 +34,10 @@ class App:
         self.routes = {}
 
     async def setup(self, app):
-        self.http = ClientSession(connector=TCPConnector(limit=0), timeout=ClientTimeout(total=1800))
+        # vLLM's HTTP server closes idle connections after 5 seconds.
+        # Retire pooled sockets early. Never automatically retry inference.
+        self.http = ClientSession(connector=TCPConnector(limit=0, keepalive_timeout=2.0),
+                                  timeout=ClientTimeout(total=1800))
 
     async def close(self, app):
         await self.http.close()

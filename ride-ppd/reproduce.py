@@ -12,7 +12,7 @@ import math
 from pathlib import Path
 import random
 
-from compare import accepted, campaign
+from compare import accepted, campaign, recorded_trials
 from check_margins import check as check_margins
 from check_sampling import check as sampled
 from capacity import assess
@@ -206,8 +206,8 @@ def select_cases(items):
 
 
 def heldout(a,receipts,table,capacity):
-    cases=obj(a.raw/"plans/heldout.json")
-    assert cases==campaign()
+    assert obj(a.raw/"plans/heldout.json")==campaign()
+    cases=recorded_trials(a.raw)
     records, compares, decisions=[],[],[]
     bounds=[]
     chosen=set() if a.partial else set(obj(a.raw/"plans/selection.json")["heldout"])
@@ -244,29 +244,89 @@ def heldout(a,receipts,table,capacity):
 
 
 def verify_client(a,receipts,table,capacity):
-    """Match both PD and Static on the same client and RIDE snapshot as Dynamic."""
-    base=a.raw/"out"
-    dirs=[base/f"rerun1r{i:03d}" for i in (0,1)]
-    if not all((d/"done").exists() for d in dirs):
-        assert a.partial or not any(d.exists() for d in dirs)
+    """Verify a failed connection, its isolated control and a fresh full triplet."""
+    root=a.raw
+    if not (root/"phases/keep/ready.json").exists():
         return 0
-    dyn=measure(accepted(a.raw,"sg1r002"),table,a.timestamps)
-    arms,checks=[],[]
+    base=root/"out"
+    r=obj(root/"rejected/rerun1r001.idle.json")
+    assert not r["accepted"] and r["completed"]<r["planned"]
+    assert not (base/r["arm"]).exists()
+    route,dto,error=r["events"]
+    assert route["rid"]==dto["rid"]==error["rid"]
+    assert [x["event"] for x in (route,dto,error)]==["route","dto","error"]
+    assert route["local"] and error["reason"]=="ServerDisconnectedError"
+    assert route["ns"]<dto["ns"]<error["ns"]
+    idle=obj(root/"http-idle.json")
+    assert len(idle)==72 and all(x["status"]==405 for x in idle)
+    trials=[]
+    for limit in (None,2.0):
+        g=[x for x in idle if x["keepalive"]==limit]
+        failures=[x for x in g if x["outcome"]!="ok"]
+        assert len(g)==36
+        assert all(x["outcome"]=="ServerDisconnectedError" and x["reused"] for x in failures)
+        if limit:
+            assert not failures and all(x["reused"]==(x["idle_s"]<limit) for x in g)
+        trials.append(dict(idle_timeout=limit or 15,probes=len(g),reused=sum(x["reused"] for x in g),
+                           disconnected=len(failures)))
+    write_csv(a.dest/"idle_check.csv",trials)
+    checks=[]
+    reference=measure(base/"sg1r000",timestamps=a.timestamps)
+    if not (base/"rerun1r000/done").exists() and a.partial:
+        return 0
+    single=measure(base/"rerun1r000",timestamps=a.timestamps)
+    within(single[0],single[2],receipts)
+    capacity(*single)
+    assert single[2]["mode"]=="pd"
+    checks.append(dict(condition="drain_only",**contrasts(reference,single)))
+    dirs=[accepted(root,f"stable1r{i:03d}") for i in range(3)]
+    if a.partial and not all((d/"done").exists() for d in dirs):
+        return 1
+    keep=obj(root/"phases/keep/ready.json")
+    assert keep["table"]==obj(root/"phases/real1/ready.json")["table"]
+    arms=[]
     for i,d in enumerate(dirs):
-        before=measure(base/f"sg1r{i:03d}",timestamps=a.timestamps)
-        after=measure(d,timestamps=a.timestamps)
-        p,f,m=after
-        assert m["mode"]==("pd","static")[i]
-        within(p,m,receipts,f)
-        assert p["identity"]==dyn[0]["identity"]
-        capacity(*after)
+        before=measure(accepted(root,f"sg1r{i:03d}"),table,a.timestamps)
+        after=measure(d,table,a.timestamps)
+        assert after[2]["mode"]==before[2]["mode"]
+        assert after[0]["identity"]==keep["identity"]["configuration_sha256"]
+        checks.append(dict(condition="confirmation",**contrasts(before,after)))
         arms.append(after)
-        for k,x,y in (("client_repeat",before,after),("one_client",after,dyn)):
-            checks.append(dict(condition=k,**contrasts(x,y)))
-    checks.append(dict(condition="one_client",**contrasts(arms[0],arms[1])))
+    checks.append(dict(condition="shorter_idle",**contrasts(single,arms[0])))
     write_csv(a.dest/"client_checks.csv",checks)
-    write_csv(a.dest/"same_client.csv",[arm_summary(*x) for x in [*arms,dyn]])
-    return 2
+    write_csv(a.dest/"same_client.csv",[arm_summary(*x) for x in arms])
+    write_csv(a.dest/"repeat_pd.csv",[arm_summary(*single)])
+    return len(arms)+1
+
+
+def check_endpoint_repeat(a,points,receipts):
+    """Re-check the smallest score in the 45-cell ShareGPT snapshot.
+
+    These two trials are a stability check, never a second table entry.
+    """
+    out=a.raw/"out"
+    ds=[out/f"confirm{i:03d}" for i in (52,53)]
+    if not all((d/"done").exists() for d in ds):
+        assert a.partial or not any(d.exists() for d in ds)
+        return
+    cells=obj(a.raw/"real1table/subset.json")["measured"]
+    item=min(cells,key=lambda x:abs(x["score"]))
+    assert item["pair"]==52
+    old=[measure(out/item[mode],timestamps=a.timestamps) for mode in ("pd","static")]
+    new=[measure(d,timestamps=a.timestamps) for d in ds]
+    planned=obj(a.raw/"plans/grid.json")
+    for j,((p,f,m),before) in enumerate(zip(new,old,strict=True)):
+        assert all(m[k]==v for k,v in planned[52+j].items())
+        within(p,m,receipts)
+        assert p["size"]==before[0]["size"]
+        assert all(x["D_loss"]==0 and x["P_loss"]==0 for x in f if not x["local"])
+    changes=[contrasts(x,y) for x,y in zip(old,new,strict=True)]
+    fresh=point(*[arm_summary(*d) for d in new])
+    initial=next(x for x in points if x["pd"]==item["pd"])
+    assert initial["score"]==item["score"]
+    write_csv(a.dest/"repeat_cell.csv",[initial,fresh])
+    write_csv(a.dest/"repeat_cell_match.csv",changes)
+    assert fresh["x"]==initial["x"],"connection setting changed the action, review calibration"
 
 
 def run(a):
@@ -330,9 +390,11 @@ def run(a):
         assert freeze["sha256"]==digest and len(table)==len(freeze["measured"])
     records,compares,decisions=heldout(a,receipts,table,capacity)
     info["repeat_client_runs"]=verify_client(a,receipts,table,capacity)
+    check_endpoint_repeat(a,points,receipts)
     write_csv(a.dest/"heldout_runs.csv",records)
     write_csv(a.dest/"heldout_match.csv",compares)
     write_csv(a.dest/"decisions.csv",decisions)
+    write_csv(a.dest/"append_comparison.csv",list(details.append_comparison(decisions,arms)))
     coverage=audit_cells(raw,points,decisions,a.partial)
     write_csv(a.dest/"coverage.csv",coverage)
     used={("large" if x["cls"]=="huge" else x["cls"],x["kind"],x["rate"]) for x in decisions}
@@ -363,6 +425,9 @@ def run(a):
     write_csv(a.dest/"work_by_turn.csv",turns)
     write_csv(a.dest/"by_request.csv",traces)
     write_csv(a.dest/"followup_latency.csv",list(details.by_arm(traces)))
+    selected=sorted({row["arm"] for row in traces})
+    write_csv(a.dest/"header_wait.csv",[line for label in selected
+                                       for line in details.queue_overlap(raw/"out"/label)])
     write_csv(a.dest/"deadlines.csv",slo)
     write_csv(a.dest/"traffic.csv",wire)
     write_csv(a.dest/"budget.csv",budget(obj(raw/"plans/grid.json"),wire))

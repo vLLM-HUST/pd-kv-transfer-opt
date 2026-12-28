@@ -1,0 +1,650 @@
+[
+  {
+    "repeat": 0,
+    "wait": 0.2,
+    "idle_s": 0.2006176868453622,
+    "keepalive": null,
+    "reused": true,
+    "status": 405,
+    "outcome": "ok"
+  },
+  {
+    "repeat": 0,
+    "wait": 0.2,
+    "idle_s": 0.20017940131947398,
+    "keepalive": 2.0,
+    "reused": true,
+    "status": 405,
+    "outcome": "ok"
+  },
+  {
+    "repeat": 0,
+    "wait": 3.0,
+    "idle_s": 3.0015381751582026,
+    "keepalive": null,
+    "reused": true,
+    "status": 405,
+    "outcome": "ok"
+  },
+  {
+    "repeat": 0,
+    "wait": 3.0,
+    "idle_s": 3.001235951203853,
+    "keepalive": 2.0,
+    "reused": false,
+    "status": 405,
+    "outcome": "ok"
+  },
+  {
+    "repeat": 0,
+    "wait": 4.98,
+    "idle_s": 4.982925456948578,
+    "keepalive": null,
+    "reused": true,
+    "status": 405,
+    "outcome": "ok"
+  },
+  {
+    "repeat": 0,
+    "wait": 4.98,
+    "idle_s": 4.982632893603295,
+    "keepalive": 2.0,
+    "reused": false,
+    "status": 405,
+    "outcome": "ok"
+  },
+  {
+    "repeat": 0,
+    "wait": 4.992,
+    "idle_s": 4.992319447919726,
+    "keepalive": null,
+    "reused": true,
+    "status": 405,
+    "outcome": "ok"
+  },
+  {
+    "repeat": 0,
+    "wait": 4.992,
+    "idle_s": 4.992754832841456,
+    "keepalive": 2.0,
+    "reused": false,
+    "status": 405,
+    "outcome": "ok"
+  },
+  {
+    "repeat": 0,
+    "wait": 4.994,
+    "idle_s": 4.994856777135283,
+    "keepalive": null,
+    "reused": true,
+    "status": 405,
+    "outcome": "ok"
+  },
+  {
+    "repeat": 0,
+    "wait": 4.994,
+    "idle_s": 4.994401161558926,
+    "keepalive": 2.0,
+    "reused": false,
+    "status": 405,
+    "outcome": "ok"
+  },
+  {
+    "repeat": 0,
+    "wait": 4.996,
+    "idle_s": 4.996607027947903,
+    "keepalive": null,
+    "reused": true,
+    "status": 405,
+    "outcome": "ok"
+  },
+  {
+    "repeat": 0,
+    "wait": 4.996,
+    "idle_s": 4.996169233229011,
+    "keepalive": 2.0,
+    "reused": false,
+    "status": 405,
+    "outcome": "ok"
+  },
+  {
+    "repeat": 0,
+    "wait": 4.997,
+    "idle_s": 4.998049485031515,
+    "keepalive": null,
+    "reused": true,
+    "status": 405,
+    "outcome": "ok"
+  },
+  {
+    "repeat": 0,
+    "wait": 4.997,
+    "idle_s": 4.997515998780727,
+    "keepalive": 2.0,
+    "reused": false,
+    "status": 405,
+    "outcome": "ok"
+  },
+  {
+    "repeat": 0,
+    "wait": 4.998,
+    "idle_s": 4.9984903312288225,
+    "keepalive": null,
+    "reused": true,
+    "status": 405,
+    "outcome": "ok"
+  },
+  {
+    "repeat": 0,
+    "wait": 4.998,
+    "idle_s": 4.998128795996308,
+    "keepalive": 2.0,
+    "reused": false,
+    "status": 405,
+    "outcome": "ok"
+  },
+  {
+    "repeat": 0,
+    "wait": 4.999,
+    "idle_s": 4.99923760863021,
+    "keepalive": null,
+    "reused": true,
+    "status": 405,
+    "outcome": "ServerDisconnectedError"
+  },
+  {
+    "repeat": 0,
+    "wait": 4.999,
+    "idle_s": 4.999926347285509,
+    "keepalive": 2.0,
+    "reused": false,
+    "status": 405,
+    "outcome": "ok"
+  },
+  {
+    "repeat": 0,
+    "wait": 5.0,
+    "idle_s": 5.000495702959597,
+    "keepalive": null,
+    "reused": false,
+    "status": 405,
+    "outcome": "ok"
+  },
+  {
+    "repeat": 0,
+    "wait": 5.0,
+    "idle_s": 5.000686866231263,
+    "keepalive": 2.0,
+    "reused": false,
+    "status": 405,
+    "outcome": "ok"
+  },
+  {
+    "repeat": 0,
+    "wait": 5.001,
+    "idle_s": 5.001117631327361,
+    "keepalive": null,
+    "reused": false,
+    "status": 405,
+    "outcome": "ok"
+  },
+  {
+    "repeat": 0,
+    "wait": 5.001,
+    "idle_s": 5.001292882952839,
+    "keepalive": 2.0,
+    "reused": false,
+    "status": 405,
+    "outcome": "ok"
+  },
+  {
+    "repeat": 0,
+    "wait": 5.01,
+    "idle_s": 5.010181418154389,
+    "keepalive": null,
+    "reused": false,
+    "status": 405,
+    "outcome": "ok"
+  },
+  {
+    "repeat": 0,
+    "wait": 5.01,
+    "idle_s": 5.010390260256827,
+    "keepalive": 2.0,
+    "reused": false,
+    "status": 405,
+    "outcome": "ok"
+  },
+  {
+    "repeat": 1,
+    "wait": 0.2,
+    "idle_s": 0.2008065884001553,
+    "keepalive": null,
+    "reused": true,
+    "status": 405,
+    "outcome": "ok"
+  },
+  {
+    "repeat": 1,
+    "wait": 0.2,
+    "idle_s": 0.20105137070640922,
+    "keepalive": 2.0,
+    "reused": true,
+    "status": 405,
+    "outcome": "ok"
+  },
+  {
+    "repeat": 1,
+    "wait": 3.0,
+    "idle_s": 3.0020892322063446,
+    "keepalive": null,
+    "reused": true,
+    "status": 405,
+    "outcome": "ok"
+  },
+  {
+    "repeat": 1,
+    "wait": 3.0,
+    "idle_s": 3.0019640596583486,
+    "keepalive": 2.0,
+    "reused": false,
+    "status": 405,
+    "outcome": "ok"
+  },
+  {
+    "repeat": 1,
+    "wait": 4.98,
+    "idle_s": 4.982875327114016,
+    "keepalive": null,
+    "reused": true,
+    "status": 405,
+    "outcome": "ok"
+  },
+  {
+    "repeat": 1,
+    "wait": 4.98,
+    "idle_s": 4.982662754133344,
+    "keepalive": 2.0,
+    "reused": false,
+    "status": 405,
+    "outcome": "ok"
+  },
+  {
+    "repeat": 1,
+    "wait": 4.992,
+    "idle_s": 4.992395609151572,
+    "keepalive": null,
+    "reused": true,
+    "status": 405,
+    "outcome": "ok"
+  },
+  {
+    "repeat": 1,
+    "wait": 4.992,
+    "idle_s": 4.992054764647037,
+    "keepalive": 2.0,
+    "reused": false,
+    "status": 405,
+    "outcome": "ok"
+  },
+  {
+    "repeat": 1,
+    "wait": 4.994,
+    "idle_s": 4.99428412085399,
+    "keepalive": null,
+    "reused": true,
+    "status": 405,
+    "outcome": "ok"
+  },
+  {
+    "repeat": 1,
+    "wait": 4.994,
+    "idle_s": 4.994084198027849,
+    "keepalive": 2.0,
+    "reused": false,
+    "status": 405,
+    "outcome": "ok"
+  },
+  {
+    "repeat": 1,
+    "wait": 4.996,
+    "idle_s": 4.9961193720810115,
+    "keepalive": null,
+    "reused": true,
+    "status": 405,
+    "outcome": "ok"
+  },
+  {
+    "repeat": 1,
+    "wait": 4.996,
+    "idle_s": 4.996468216180801,
+    "keepalive": 2.0,
+    "reused": false,
+    "status": 405,
+    "outcome": "ok"
+  },
+  {
+    "repeat": 1,
+    "wait": 4.997,
+    "idle_s": 4.997328445781022,
+    "keepalive": null,
+    "reused": true,
+    "status": 405,
+    "outcome": "ok"
+  },
+  {
+    "repeat": 1,
+    "wait": 4.997,
+    "idle_s": 4.997224095277488,
+    "keepalive": 2.0,
+    "reused": false,
+    "status": 405,
+    "outcome": "ok"
+  },
+  {
+    "repeat": 1,
+    "wait": 4.998,
+    "idle_s": 4.998142515774816,
+    "keepalive": null,
+    "reused": true,
+    "status": 405,
+    "outcome": "ok"
+  },
+  {
+    "repeat": 1,
+    "wait": 4.998,
+    "idle_s": 4.998465029988438,
+    "keepalive": 2.0,
+    "reused": false,
+    "status": 405,
+    "outcome": "ok"
+  },
+  {
+    "repeat": 1,
+    "wait": 4.999,
+    "idle_s": 4.9993310500867665,
+    "keepalive": null,
+    "reused": true,
+    "status": 405,
+    "outcome": "ServerDisconnectedError"
+  },
+  {
+    "repeat": 1,
+    "wait": 4.999,
+    "idle_s": 4.999254899099469,
+    "keepalive": 2.0,
+    "reused": false,
+    "status": 405,
+    "outcome": "ok"
+  },
+  {
+    "repeat": 1,
+    "wait": 5.0,
+    "idle_s": 5.000230511184782,
+    "keepalive": null,
+    "reused": true,
+    "status": 405,
+    "outcome": "ServerDisconnectedError"
+  },
+  {
+    "repeat": 1,
+    "wait": 5.0,
+    "idle_s": 5.000243500806391,
+    "keepalive": 2.0,
+    "reused": false,
+    "status": 405,
+    "outcome": "ok"
+  },
+  {
+    "repeat": 1,
+    "wait": 5.001,
+    "idle_s": 5.001215233001858,
+    "keepalive": null,
+    "reused": false,
+    "status": 405,
+    "outcome": "ok"
+  },
+  {
+    "repeat": 1,
+    "wait": 5.001,
+    "idle_s": 5.001229082234204,
+    "keepalive": 2.0,
+    "reused": false,
+    "status": 405,
+    "outcome": "ok"
+  },
+  {
+    "repeat": 1,
+    "wait": 5.01,
+    "idle_s": 5.010366279166192,
+    "keepalive": null,
+    "reused": false,
+    "status": 405,
+    "outcome": "ok"
+  },
+  {
+    "repeat": 1,
+    "wait": 5.01,
+    "idle_s": 5.010205177590251,
+    "keepalive": 2.0,
+    "reused": false,
+    "status": 405,
+    "outcome": "ok"
+  },
+  {
+    "repeat": 2,
+    "wait": 0.2,
+    "idle_s": 0.20089690992608666,
+    "keepalive": null,
+    "reused": true,
+    "status": 405,
+    "outcome": "ok"
+  },
+  {
+    "repeat": 2,
+    "wait": 0.2,
+    "idle_s": 0.20116871315985918,
+    "keepalive": 2.0,
+    "reused": true,
+    "status": 405,
+    "outcome": "ok"
+  },
+  {
+    "repeat": 2,
+    "wait": 3.0,
+    "idle_s": 3.0011856998316944,
+    "keepalive": null,
+    "reused": true,
+    "status": 405,
+    "outcome": "ok"
+  },
+  {
+    "repeat": 2,
+    "wait": 3.0,
+    "idle_s": 3.001011057756841,
+    "keepalive": 2.0,
+    "reused": false,
+    "status": 405,
+    "outcome": "ok"
+  },
+  {
+    "repeat": 2,
+    "wait": 4.98,
+    "idle_s": 4.982835367321968,
+    "keepalive": null,
+    "reused": true,
+    "status": 405,
+    "outcome": "ok"
+  },
+  {
+    "repeat": 2,
+    "wait": 4.98,
+    "idle_s": 4.9826366738416255,
+    "keepalive": 2.0,
+    "reused": false,
+    "status": 405,
+    "outcome": "ok"
+  },
+  {
+    "repeat": 2,
+    "wait": 4.992,
+    "idle_s": 4.992752263322473,
+    "keepalive": null,
+    "reused": true,
+    "status": 405,
+    "outcome": "ok"
+  },
+  {
+    "repeat": 2,
+    "wait": 4.992,
+    "idle_s": 4.9925497099757195,
+    "keepalive": 2.0,
+    "reused": false,
+    "status": 405,
+    "outcome": "ok"
+  },
+  {
+    "repeat": 2,
+    "wait": 4.994,
+    "idle_s": 4.994837888050824,
+    "keepalive": null,
+    "reused": true,
+    "status": 405,
+    "outcome": "ok"
+  },
+  {
+    "repeat": 2,
+    "wait": 4.994,
+    "idle_s": 4.9945182031951845,
+    "keepalive": 2.0,
+    "reused": false,
+    "status": 405,
+    "outcome": "ok"
+  },
+  {
+    "repeat": 2,
+    "wait": 4.996,
+    "idle_s": 4.996823189780116,
+    "keepalive": null,
+    "reused": true,
+    "status": 405,
+    "outcome": "ok"
+  },
+  {
+    "repeat": 2,
+    "wait": 4.996,
+    "idle_s": 4.996479687280953,
+    "keepalive": 2.0,
+    "reused": false,
+    "status": 405,
+    "outcome": "ok"
+  },
+  {
+    "repeat": 2,
+    "wait": 4.997,
+    "idle_s": 4.9973189062438905,
+    "keepalive": null,
+    "reused": true,
+    "status": 405,
+    "outcome": "ok"
+  },
+  {
+    "repeat": 2,
+    "wait": 4.997,
+    "idle_s": 4.997199675068259,
+    "keepalive": 2.0,
+    "reused": false,
+    "status": 405,
+    "outcome": "ok"
+  },
+  {
+    "repeat": 2,
+    "wait": 4.998,
+    "idle_s": 4.998203667346388,
+    "keepalive": null,
+    "reused": true,
+    "status": 405,
+    "outcome": "ok"
+  },
+  {
+    "repeat": 2,
+    "wait": 4.998,
+    "idle_s": 4.998110156040639,
+    "keepalive": 2.0,
+    "reused": false,
+    "status": 405,
+    "outcome": "ok"
+  },
+  {
+    "repeat": 2,
+    "wait": 4.999,
+    "idle_s": 4.999150518327951,
+    "keepalive": null,
+    "reused": true,
+    "status": 405,
+    "outcome": "ok"
+  },
+  {
+    "repeat": 2,
+    "wait": 4.999,
+    "idle_s": 4.999070127028972,
+    "keepalive": 2.0,
+    "reused": false,
+    "status": 405,
+    "outcome": "ok"
+  },
+  {
+    "repeat": 2,
+    "wait": 5.0,
+    "idle_s": 5.000258870888501,
+    "keepalive": null,
+    "reused": true,
+    "status": 405,
+    "outcome": "ServerDisconnectedError"
+  },
+  {
+    "repeat": 2,
+    "wait": 5.0,
+    "idle_s": 5.000211090780795,
+    "keepalive": 2.0,
+    "reused": false,
+    "status": 405,
+    "outcome": "ok"
+  },
+  {
+    "repeat": 2,
+    "wait": 5.001,
+    "idle_s": 5.001361723989248,
+    "keepalive": null,
+    "reused": false,
+    "status": 405,
+    "outcome": "ok"
+  },
+  {
+    "repeat": 2,
+    "wait": 5.001,
+    "idle_s": 5.001237992197275,
+    "keepalive": 2.0,
+    "reused": false,
+    "status": 405,
+    "outcome": "ok"
+  },
+  {
+    "repeat": 2,
+    "wait": 5.01,
+    "idle_s": 5.010842985007912,
+    "keepalive": null,
+    "reused": false,
+    "status": 405,
+    "outcome": "ok"
+  },
+  {
+    "repeat": 2,
+    "wait": 5.01,
+    "idle_s": 5.010586162097752,
+    "keepalive": 2.0,
+    "reused": false,
+    "status": 405,
+    "outcome": "ok"
+  }
+]
