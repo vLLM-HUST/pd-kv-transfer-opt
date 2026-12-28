@@ -13,6 +13,9 @@ from pathlib import Path
 import random
 
 from compare import campaign
+from check_margins import check as check_margins
+from check_sampling import check as sampled
+from capacity import assess
 from bounds import endpoint, outcome
 from gateway_schedule import pairs as gateway_pairs
 from ride_ppd.common import BYTES, CFG
@@ -107,7 +110,7 @@ def within(p,m,receipts,table_digest=None):
     assert m["slo"]==CFG["share_timeout" if m["workload"]=="share" else "synthetic_timeout"]
 
 
-def grid(a, receipts):
+def grid(a, receipts, capacity):
     out=a.raw/"out"
     cases=obj(a.raw/"plans/grid.json")
     check_plan(cases)
@@ -122,6 +125,7 @@ def grid(a, receipts):
             p,f,m=measure(d,timestamps=a.timestamps)
             assert all(m[k]==v for k,v in cases[i+j].items())
             within(p,m,receipts)
+            capacity(p,f,m)
             assert p["success_rate"]>0
             mode=m["mode"]
             assert mode not in r
@@ -158,7 +162,7 @@ def select_cases(items):
     return [group_points(k,v) for k,v in groups.items() if v]
 
 
-def heldout(a,receipts,table,digest):
+def heldout(a,receipts,table,digest,capacity):
     cases=obj(a.raw/"plans/heldout.json")
     assert cases==campaign()
     records, compares, decisions=[],[],[]
@@ -174,6 +178,7 @@ def heldout(a,receipts,table,digest):
         for d,mode in zip(dirs,case["modes"],strict=True):
             p,f,m=measure(d,table,a.timestamps)
             within(p,m,receipts,digest)
+            capacity(p,f,m)
             assert all(m[k]==v for k,v in case["params"].items()) and m["mode"]==mode
             results[mode]=(p,f,m)
             records.append(dict(stage=case["stage"],**arm_summary(p,f,m)))
@@ -203,6 +208,12 @@ def run(a):
     assert set(config["instances"])==set(CFG["slots"])
     receipts=check_ride(raw)
     info=check_diagnostics(raw,a.dest)
+    if (raw/"out/gap000/done").exists():
+        write_csv(a.dest/"margins.csv",check_margins(raw/"out"))
+    if (raw/"out/sample000/done").exists():
+        sample=sampled(raw/"out")
+        write_csv(a.dest/"sampling.csv",sample)
+        info["sample_contrasts"]=len(sample)
     if (raw/"out/gw059/done").exists():
         gateway=gateway_pairs(raw/"out")
         write_csv(a.dest/"gateway.csv",gateway)
@@ -212,7 +223,12 @@ def run(a):
     for p,_,m in pilot:
         within(p,m,receipts)
     write_csv(a.dest/"pilot.csv",[arm_summary(*x)for x in pilot])
-    arms,pairs,points,table=grid(a,receipts)
+    caches,misses=[],[]
+    def capacity(*arm):
+        totals,detail=assess(*arm,config)
+        caches.extend(totals)
+        misses.extend(detail)
+    arms,pairs,points,table=grid(a,receipts,capacity)
     stats=select_cases(points)
     write_csv(a.dest/"grid_runs.csv",arms)
     write_csv(a.dest/"grid_match.csv",pairs)
@@ -233,7 +249,7 @@ def run(a):
             assert proof["x1"]==info["grid_all_local"]
             assert proof["matched_requests"]==info["grid_matched_pairs"]
             assert proof["different_generations"]==info["grid_different_answers"]
-        records,compares,decisions=heldout(a,receipts,table,digest)
+        records,compares,decisions=heldout(a,receipts,table,digest,capacity)
         write_csv(a.dest/"heldout_runs.csv",records)
         write_csv(a.dest/"heldout_match.csv",compares)
         write_csv(a.dest/"decisions.csv",decisions)
@@ -243,6 +259,12 @@ def run(a):
                     bypass_changes=sum(x["paper"]!=x["source"] for x in decisions),
                     nominal_changes=sum(x["paper"]!=x["nominal"] for x in decisions),
                     session_changes=sum(x["paper"]!=x["session_only"] for x in decisions))
+    write_csv(a.dest/"cache_capacity.csv",caches)
+    write_csv(a.dest/"cache_losses.csv",misses)
+    info["cache"]={s:{k:sum(r[k] for r in caches if r["instance"].startswith(s))
+                      for k in ("possible","lost","forced","residual","over","misses","forced_reqs")}
+                   for s in ("P","D")}
+    assert not any(r["over"] for r in caches), "review cache release assumptions"
     s=json.dumps(info,indent=2,allow_nan=False)+"\n"
     (a.dest/"checks.json").write_bytes(s.encode())
     print(s)

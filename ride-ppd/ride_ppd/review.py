@@ -130,7 +130,10 @@ def measure(d, table=None, timestamps=False):
     assert epoch["origin"]==m["origin"] and epoch["mode"]==m["mode"]
     for e in ev:
         k=e["event"]
-        if k in ("step","finish","begin"):
+        if k=="finish":
+            events[e["rid"]][e["inst"][0]+"_finished"]=e["ns"]
+            continue
+        if k in ("step","begin"):
             continue
         assert k in ("route","send","recv","stage","load","pdone","dto","dfirst","dend")
         if k=="route":
@@ -146,6 +149,11 @@ def measure(d, table=None, timestamps=False):
         i=x["session"]
         e=events.pop(x["id"])
         x.update(route(x,e,m,table,starts))
+        x["D_post"]=e["dto"]["ns"]
+        x["D_finished"]=e["D_finished"]
+        if not x["local"]:
+            x["P_post"]=e["route"]["ns"]
+            x["P_finished"]=e["P_finished"]
         x["D_loss"]=x["potential"]-x["D_apc"]
         x["D_tail"]=x["hist"]-x["potential"]
         if x["turn"]==1:

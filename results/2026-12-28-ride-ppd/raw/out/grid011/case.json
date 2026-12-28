@@ -1,0 +1,26 @@
+{
+  "cell": 5,
+  "workload": "small_big_paste",
+  "qps": 8,
+  "seed": 739696909,
+  "empty": [],
+  "mode": "pd",
+  "sessions": 83,
+  "arm": "grid011",
+  "slo": 120,
+  "origin": 2676326244279208,
+  "status": {
+    "arm": "grid011",
+    "mode": "pd",
+    "inflight": 0,
+    "requests": 166,
+    "sessions": 83,
+    "errors": 0,
+    "entries": 0,
+    "decisions": {
+      "('first', False)": 83,
+      "('pd', False)": 83
+    }
+  },
+  "planned_requests": 166
+}

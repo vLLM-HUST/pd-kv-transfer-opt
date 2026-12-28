@@ -78,6 +78,8 @@ python -B manage.py status measured
 python -Bu compare.py primary synthetic rates replicate
 ```
 
+本批还在完成前 12 组、仍处于 verify 管理阶段时单独执行了 `python -Bu sampling_check.py sample000` 和 `python -Bu margins.py gap000`。前者区分同批次重复、改变批次与改变种子，后者只在共同前缀上比较首次分歧时的候选概率。它们需要 `grid004` 对照，也可以在完整标定后单独执行。
+
 实测研究使用 `dynamic` 复现论文。若要单独研究公开版本的 512 快捷规则，可在同一张表上使用 `source`。这个开关只改变短输入决策，输入仍使用本实验的精确 token 计数。先查 `phases/measured/ready.json` 中的表摘要和 180 条实测条目，再发流量。独立诊断 RIDE 的额外开销时，在 `verify` 阶段运行 `python -Bu gateway_check.py`，交替走直连 D0 和经 Controller 转发的请求。
 
 ## 加一轮实验和归档

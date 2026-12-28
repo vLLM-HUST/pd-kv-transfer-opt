@@ -1,0 +1,26 @@
+{
+  "cell": 4,
+  "workload": "small_mid_paste",
+  "qps": 10,
+  "seed": 182549367,
+  "empty": [],
+  "mode": "static",
+  "sessions": 109,
+  "arm": "grid009",
+  "slo": 120,
+  "origin": 2676270833620587,
+  "status": {
+    "arm": "grid009",
+    "mode": "static",
+    "inflight": 0,
+    "requests": 218,
+    "sessions": 109,
+    "errors": 0,
+    "entries": 0,
+    "decisions": {
+      "('first', False)": 109,
+      "('static', True)": 109
+    }
+  },
+  "planned_requests": 218
+}
