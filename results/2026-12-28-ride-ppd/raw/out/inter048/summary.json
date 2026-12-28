@@ -1,0 +1,33 @@
+{
+  "n": 200,
+  "repeat": 2,
+  "case": "base",
+  "count": 1,
+  "arm": "inter048",
+  "launch": 2674797396470742,
+  "arrival": "overlap",
+  "status": {
+    "arm": "inter048",
+    "mode": "probe",
+    "inflight": 0,
+    "requests": 201,
+    "sessions": 201,
+    "errors": 0,
+    "entries": 0,
+    "decisions": {
+      "('diagnostic', True)": 201
+    }
+  },
+  "decode": {
+    "count": 200,
+    "avg_ttft_ms": 860.686660065,
+    "avg_tpot_ms": 103.25556788674604,
+    "avg_e2e_ms": 7365.78743693,
+    "p99_ttft_ms": 1141.13492312,
+    "p99_tpot_ms": 107.10882146492064,
+    "p99_e2e_ms": 7485.40038481,
+    "p99_worst_gap_ms": 220.3221665
+  },
+  "steps": [],
+  "worst_ms": 162.74853207499999
+}

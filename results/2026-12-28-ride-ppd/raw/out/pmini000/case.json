@@ -1,0 +1,24 @@
+{
+  "workload": "small_tiny",
+  "qps": 1.0,
+  "seed": 2401,
+  "mode": "pd",
+  "arm": "pmini000",
+  "slo": 120,
+  "origin": 2674485149607699,
+  "sessions": 7,
+  "status": {
+    "arm": "pmini000",
+    "mode": "pd",
+    "inflight": 0,
+    "requests": 14,
+    "sessions": 7,
+    "errors": 0,
+    "entries": 0,
+    "decisions": {
+      "('first', False)": 7,
+      "('pd', False)": 7
+    }
+  },
+  "planned_requests": 14
+}

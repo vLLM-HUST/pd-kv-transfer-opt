@@ -1,0 +1,21 @@
+{
+  "n": 200,
+  "repeat": 3,
+  "case": "full",
+  "count": 1,
+  "arm": "joint011",
+  "launch": 2674990454879854,
+  "arrival": "joint",
+  "status": {
+    "arm": "joint011",
+    "mode": "probe",
+    "inflight": 0,
+    "requests": 202,
+    "sessions": 202,
+    "errors": 0,
+    "entries": 0,
+    "decisions": {
+      "('diagnostic', True)": 202
+    }
+  }
+}
