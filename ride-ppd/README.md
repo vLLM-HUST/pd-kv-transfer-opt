@@ -1,0 +1,94 @@
+# 通过 RIDE Local 运行 PPD
+
+这个目录是单节点、两对 P/D、每个实例 TP1 的复现实验。模型为 Qwen2.5-14B-Instruct BF16。读者可从[实验口径](PROTOCOL.md)、[交接与干扰验证](../results/2026-12-28-ride-ppd/validation.md)和[完整结果](../results/2026-12-28-ride-ppd/)开始。
+
+## 在 CPU 上复核已有数据
+
+在仓库根目录运行。Python 3.11 或 3.12 的标准库足以重算已归档的测量。带有上游引擎的两项单元测试需要下文的 PPD 源码目录在 `PYTHONPATH` 中。
+
+```bash
+python -B ride-ppd/test_protocol.py -v
+python -B ride-ppd/reproduce.py --dest /tmp/ride-ppd-tables
+```
+
+`--raw` 可换成同结构的归档根目录。使用专用 CPU 归档时加 `--timestamps`，逐条验证每个生成 token 的到达时刻。完整重算强制要求 180 个配对格子、真实标定表的摘要、RIDE 身份回执、必跑留出组与三策略匹配。采集期间可使用 `--partial` 检查已经配对的标定点，不能把该选项用于正式验收。禁止以 `-O` 运行检查。
+
+## 运行路径
+
+1. [RIDE 的 PythonControllerAdapter](https://github.com/vLLM-HUST/ride/blob/babba3b4a2cc9c30eda9a55367a52940cd1dc023/docs/guides/FIRST_CONTROLLER.md) 通过 `ride.controllers` 插件入口发现 [ppd](ride_ppd/plugin.py)。本地 manager 启停独立进程，SDK 校验配置摘要、角色和身份。服务通过 `/health`、`/identity` 和 `/status` 提供可观测信息。每个管理阶段有独立名称与配置回执。
+2. 客户端直接访问 [Controller](ride_ppd/controller.py)。它根据[策略](ride_ppd/policy.py)选择一对 P/D 和本轮路径，转发流式响应。RIDE manager 不在逐请求路径中。每次实验通过 `/begin` 切换策略、清空会话及 QPS 计数。上轮有在途请求或错误时禁止切换。固定的四个 vLLM 服务由 [services.py](services.py) 在管理阶段之外启动，整轮标定和验证之间保持服务。每组开始前检查四路健康状态。
+3. [HostTCP connector](ride_ppd/connector.py) 使用 vLLM v1 接口记录 scheduler 实际命中的块和 worker 执行的输入区间。P 在页面释放前按层打包，D 仅写缺失位置。两侧 HBM 缓存彼此独立。[传输层](ride_ppd/wire.py)建立 IPv4 TCP 连接。两个生产者通过文件锁共同预约 256 KiB 分片的最早发送时刻，连续发送最多补偿 1 ms 的调度抖动。文件内只有一个时刻。KV 字节仅经 TCP 交付，数据摘要与设备回读在数值测试中开启。
+4. 每条真实会话按前驱完成事件衔接。固定的是输出 token 数，生成内容来自模型。客户端记录到达计划、实际提交、首 token、流结束、逐 token 时钟和输入输出摘要。不同策略下实际生成的文本可以不同。对照要求输入增量、到达、历史长度、种子、预算和会话归属相同。
+
+## 在新实验目录部署
+
+使用空的私有运行目录，避免覆盖已有实验。把本目录源码复制到运行目录，外部依赖放在运行目录之外。先核对四张可用设备、显存、模型路径、CPU 内存和工作盘空间。传输队列可能同时保留多个待发请求的完整 KV。四个实例需要各自可用的推理卡。请在离线环境提前准备好下列固定版本。
+
+```bash
+git clone https://github.com/vLLM-HUST/ride.git /path/to/ride
+git -C /path/to/ride checkout babba3b4a2cc9c30eda9a55367a52940cd1dc023
+git clone https://github.com/freelulul/vllm-ppd.git /path/to/vllm-ppd
+git -C /path/to/vllm-ppd checkout 28aaa63c6d7a0a0e00d97f8c958291bb6b6a4367
+cd /path/to/private-run
+ln -s /path/to/vllm-ppd upstream
+export RUNTIME=/path/to/ascend-runtime
+export RIDE_DIR=/path/to/ride
+bash install.sh
+source ./env.sh
+python -B services.py start manager P0 P1 D0 D1
+```
+
+[env.sh](env.sh) 描述本次已有的 Ascend 环境布局，要求工作 venv、CANN、ATB 和编译工具链。换环境时先按实际安装位置调整路径。[版本与实例回执](../results/2026-12-28-ride-ppd/raw/platform.json)给出软件包版本、模型索引摘要、缓存容量和实际参数。RIDE 与插件在本实验的 `deps` 内安装，官方 PPD 引擎直接从源码导入。应用端口仅监听本机回环。RPC key 由服务脚本在运行目录生成，不能提交到仓库。
+
+等四个模型服务的 `/health` 就绪后执行以下命令。示例使用 [experiment.json](experiment.json) 的默认端口。
+
+```bash
+for p in 28100 28101 28200 28201; do curl -fsS "http://127.0.0.1:$p/health"; done
+python -B receipt.py
+python -B manage.py start verify
+python -B manage.py status verify
+python -Bu probe.py packed full
+python -Bu probe.py longkv long
+python -B validate.py out packed longkv
+python -Bu run.py pair pmini --seed 2401 --qps 1
+```
+
+实测先用探针排查数值、分块交接和原生缓存边界。查看输出时，`equal_prefix` 表示贪心输出连续相同的长度。确认数据后再做如下隔离实验和标定。不要在同一对服务上同时跑两组。
+
+```bash
+python -Bu interference.py inter --batch 20 100 200 --repeats 5 --cases base full append equal_total
+python -Bu interference.py joint --batch 200 --repeats 5 --arrival joint
+python -Bu run.py grid grid --upper 2
+python -Bu run.py grid grid
+python -Bu build_table.py out table
+```
+
+`plans/grid.json` 固定顺序，第二次运行跳过前面标记为完成且条件相同的组。`pause` 文件使客户端在下一组前退出。若某一组中断，保留失败诊断并处理原因，恢复时使用空的对应输出目录以及干净的缓存命名空间。改变任何会影响性能的条件都应使用全新的运行目录并重新标定。
+
+## 冻结表与留出验证
+
+从[固定的 ShareGPT 分片](https://huggingface.co/datasets/anon8231489123/ShareGPT_Vicuna_unfiltered/blob/192ab2185289094fc556ec8ce5ce1e8e587154ca/ShareGPT_V3_unfiltered_cleaned_split.json)和模型 tokenizer 准备本地输入，核对文本与 tokenizer 的 SHA-256。公开仓库只保存[抽样清单](../results/2026-12-28-ride-ppd/raw/share.manifest.json)。数据准备可在 CPU 上独立执行，使用 tokenizers 0.22.2。
+
+```bash
+python -B prepare_share.py /path/to/ShareGPT_V3_unfiltered_cleaned_split.json /models/Qwen2.5-14B-Instruct/tokenizer.json share.gz
+python -B compare.py --plan-only
+python -B manage.py stop verify
+python -B manage.py start measured table
+python -B manage.py status measured
+python -Bu compare.py primary synthetic rates replicate
+```
+
+实测研究使用 `dynamic` 复现论文。若要单独研究公开版本的 512 快捷规则，可在同一张表上使用 `source`。这个开关只改变短输入决策，输入仍使用本实验的精确 token 计数。先查 `phases/measured/ready.json` 中的表摘要和 180 条实测条目，再发流量。独立诊断 RIDE 的额外开销时，在 `verify` 阶段运行 `python -Bu gateway_check.py`，交替走直连 D0 和经 Controller 转发的请求。
+
+## 加一轮实验和归档
+
+例如，已部署好上述实测表后，运行 `python -Bu run.py pair evalA --workload small_long_gen --qps 4 --seed 7103 --modes pd static dynamic`。新前缀 `evalA` 产生三个独立目录。用 `curl -fsS http://127.0.0.1:28501/status` 查看本组进度。配置、日志、计划、标定表、结果依次在 `phases/`、`logs/`、`plans/`、`table/`、`out/`。保留模型版本、源码版本、输入清单、启动回执和每组文件，再关闭本轮服务。
+
+```bash
+python -B manage.py stop measured
+python -B services.py stop manager P0 P1 D0 D1
+```
+
+`experiment.json` 集中放置模型、端口、逻辑卡、缓存块、调度上限和共享带宽。改速率时必须同时重启两个 P 并重建表。适配其他架构还须核对 KV 物理布局、字节数和注意力后端，拓扑变化也需改动实例映射及官方表名。当前验收范围仅限本配置。
+
+[CPU 审计](ride_ppd/review.py)与[分析入口](reproduce.py)负责重算核验。公开的主实验原始数据含 `case.json`、`requests.jsonl.gz`、`events.jsonl.gz`、`summary.json`、`done`。CPU 另存按请求记录顺序排列的 `times.u64.gz`，为小端 64 位单调时钟纳秒数，每条请求取该行的 `out` 个时间戳。干扰测试的时间戳直接在请求行中。公开数据不含原始对话、生成文本、模型权重与凭据。

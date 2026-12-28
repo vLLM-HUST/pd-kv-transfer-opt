@@ -186,6 +186,16 @@ def measure(d, table=None, timestamps=False):
     for spans in sends:
         assert sum(b-a for a,b in spans)==union(spans)
     p["both_sec"]=sum(union(spans) for spans in sends)/1e9-p["active_sec"]
+    in_transit=peak=0
+    for e in ev:
+        if e["event"]=="stage":
+            in_transit+=e["size"]
+            peak=max(peak,in_transit)
+        if e["event"]=="send":
+            in_transit-=e["size"]
+            assert in_transit>=0
+    assert in_transit==0
+    p["queued_peak_bytes"]=peak
     p["identity"]=epoch["config"]
     return p,facts,m
 
