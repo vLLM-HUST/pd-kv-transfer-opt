@@ -39,6 +39,8 @@
     "below512": 496,
     "route_changes_with_512": 0
   },
+  "resident_probes": 26,
+  "resident_runs": 2,
   "cache": {
     "P": {
       "possible": 17546,

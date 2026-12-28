@@ -30,6 +30,12 @@ for name, digest in json.loads(receipt.read_bytes())["upstream"].items():
 PY
 ```
 
+## 只传缺失位置的版本
+
+运行完所有标定与三策略对照，再停掉四个模型实例。在 [71a21ab](https://github.com/vLLM-HUST/pd-kv-transfer-opt/tree/71a21ab56d216a074b09ecc8a1096092b5f4add8/ride-ppd) 版本下重启四个服务，保留同一个 RIDE manager。新的[部署摘要](../results/2026-12-28-ride-ppd/raw/resident-deployment.sha256)按上节方式复核。两次启动的[软件、模型与显存容量回执](../results/2026-12-28-ride-ppd/raw/resident-platform.json)逐项一致。
+
+`manage.py start resident --resident-suffix` 创建独立 [Controller](../results/2026-12-28-ride-ppd/raw/phases/resident/ready.json)。该配置只允许 probe 和 PD，禁止用它采集 PPD 的对照端点或加载查找表。运行标记、打包起止位置、传输字节和 D 上实际命中须逐条吻合。P 从首个预计缺失位置起打包，跳过 D 会重算的末位置，保留所有层和完整精度。具体适用条件见[工作负载与传输检查](../results/2026-12-28-ride-ppd/traffic.md)。
+
 ## 客户端如何处理流结束
 
 [被拒绝的那一轮](../results/2026-12-28-ride-ppd/raw/rejected/grid218.stream.json)记录了客户端和控制器的结束时刻。客户端已读到该请求的 1,024 个生成 token 和 SSE 结束帧，控制器在 HTTP 流收尾时发现连接已关闭。整组作废。修正后的客户端等待剩余空白和 HTTP EOF，再复用连接。计时仍截止于 SSE 结束帧。测试用本地 HTTP 服务特意推迟 50 ms 发送 EOF，核对两个时间边界和连续请求复用同一连接。

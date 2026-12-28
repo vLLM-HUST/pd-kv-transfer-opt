@@ -55,6 +55,35 @@ class Recorded(unittest.TestCase):
         self.assertLessEqual(b["pd_tps"],b["pd_full_tps_cap"])
         self.assertGreater(b["pd_best_block_tps_cap"],b["pd_full_tps_cap"])
 
+    def test_session_critical_path(self):
+        from completion import completion
+        from ride_ppd.summarize import arm_summary
+        runs=[arm_summary(*measure(RAW/"out/stable1r000"))]
+        [x]=completion(RAW,runs)
+        self.assertEqual(x["last_session"],86)
+        secs=sum(x[k] for k in ("last_planned_s","last_dispatch_gaps_s",
+                                "last_sum_ttft_s","last_sum_after_first_s"))
+        self.assertAlmostEqual(x["seconds"],secs,places=8)
+        self.assertAlmostEqual(x["seconds"],x["arrival_span_s"]+x["drain_s"],places=8)
+        self.assertGreater(x["seconds"],x["KV_link_floor_s"])
+
+    def test_measured_resident_transfer(self):
+        from resident_check import check, numerical
+        rows=numerical(RAW)
+        self.assertEqual(sum(x.get("wire_bytes",0) for x in rows),1834549248)
+        for arm,other in [("cutpaste000","test2r001"),("cutshare000","stable1r000")]:
+            compact=check(RAW,arm)
+            full=measure(RAW/"out"/other)
+            matched([full,compact])
+            self.assertEqual(full[0]["size"]-compact[0]["size"],
+                             BYTES*sum(x["D_apc"]+1 for x in full[1]))
+            # Replacing the tested interval with an old full-prefix start
+            # would duplicate traffic even if all requests still completed.
+            r,e,m=read(RAW/"out"/arm)
+            next(x for x in e if x["event"]=="stage" and x["wire_start"])["wire_start"]=0
+            with self.assertRaises(AssertionError):
+                audit(r,e,m)
+
     def test_interval_modes(self):
         from ride_ppd.common import wire_interval,wire_size
         for hist in (0,1,127,128,129,255,256,257,2048,4097):

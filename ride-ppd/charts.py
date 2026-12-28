@@ -179,6 +179,45 @@ def cells(a):
     save(fig,a.dest/"lookup.png")
 
 
+def last_session(a):
+    """Exactly partition the elapsed interval for the last session in each arm."""
+    rows={r["arm"]:r for r in read(a.data,"session_end")}
+    cases=(("ShareGPT",("stable1r000","cutshare000","stable1r002")),
+           ("大段追加",("test2r001","cutpaste000","test2r000")))
+    if not all(k in rows for _,keys in cases for k in keys):
+        return
+    from matplotlib.patches import Patch
+    colors=("#C6D7E3","#AD5725","#03796C")
+    labels=("首轮到达前及投放间隔","各轮等待首个 token","首个 token 至该轮结束")
+    fig,axes=plt.subplots(1,2,figsize=(12.7,4.55))
+    fig.subplots_adjust(left=.128,right=.986,bottom=.25,top=.693,wspace=.42)
+    fig.text(.009,.95,"最后完成的会话花了多少时间等待首个 token",size=16,weight="bold")
+    fig.legend(handles=[Patch(fc=c,label=t)for c,t in zip(colors,labels)],
+               loc="upper left",bbox_to_anchor=(.002,.918),ncol=3,frameon=False)
+    for ax,(label,keys) in zip(axes,cases):
+        series=[rows[k] for k in keys]
+        maximum=max(float(r["seconds"]) for r in series)
+        ax.set_xlim(0,1.21*maximum)
+        ax.set_ylim(2.5,-.55)
+        ax.set_title(label+"（秒）",loc="left",fontsize=12,pad=10)
+        ax.set_yticks([0,1,2],["PD 传全部 KV","PD 只传缺失 KV","Dynamic PPD"],fontsize=10)
+        ax.grid(axis="x",color="#E5EBEF",linewidth=.85)
+        for y,r in enumerate(series):
+            t=[float(r["last_planned_s"])+float(r["last_dispatch_gaps_s"]),
+               float(r["last_sum_ttft_s"]),float(r["last_sum_after_first_s"])]
+            left=0
+            for i,(v,c) in enumerate(zip(t,colors)):
+                ax.barh(y,v,height=.56,left=left,color=c,edgecolor="none")
+                if v>.122*maximum:
+                    ax.text(left+.5*v,y,f"{v:.1f}",size=9,ha="center",va="center",
+                            color=INK if i==0 else "white")
+                left+=v
+            assert abs(left-float(r["seconds"]))<1e-6
+            ax.text(left+.016*maximum,y,f"{left:.2f}",va="center",ha="left",fontsize=10,weight="bold")
+    fig.text(.011,.045,"从首个计划到达时刻开始计时。每行沿该组最后完成的一个会话拆分，两幅图横轴刻度不同。",size=10,color="#415E71")
+    save(fig,a.dest/"last-session.png")
+
+
 def main():
     p=argparse.ArgumentParser()
     p.add_argument("--data",type=Path,default=BASE/"tables")
@@ -191,6 +230,7 @@ def main():
     interference(a)
     share(a)
     cells(a)
+    last_session(a)
 
 
 if __name__=="__main__":
