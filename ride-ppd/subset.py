@@ -1,8 +1,7 @@
-"""Early validation from completed grid cells only. No simulated endpoints.
+"""Build a guarded real deployment table from selected, complete pairs.
 
-Every pair must have the same ten-second arrivals and the exact registered
-conditions. The resulting partial directory cannot start a regular full
-campaign. A guarded RIDE phase explicitly refuses any missing lookup.
+Both endpoints must have the same ten-second arrivals and the registered
+conditions. Policy refuses any lookup outside the frozen measured table.
 """
 import argparse
 import json
@@ -19,7 +18,7 @@ from ride_ppd.review import measure,matched
 from ride_ppd.summarize import arm_summary,point
 
 
-def create(root,dest,indices):
+def create(root,dest,indices,*,timestamps=True,verbose=True):
     plan=json.loads((root/"plans/grid.json").read_bytes())
     entries={}
     cert=[]
@@ -29,7 +28,7 @@ def create(root,dest,indices):
         arms={}
         for j in (i,i+1):
             name=f"grid{j:03d}"
-            result=measure(base/name,timestamps=True)
+            result=measure(base/name,timestamps=timestamps)
             p,f,m=result
             assert all(m[k]==v for k,v in plan[j].items())
             assert p["success_rate"]>0 and .94<=p["active_Gbps"]<=1.002
@@ -57,7 +56,9 @@ def create(root,dest,indices):
         assert abs(score-engine.performance_data[key]["score"])<1e-12
     data=dict(keys=list(entries),measured=cert,table_sha256=digest_table(dest))
     (dest/"subset.json").write_text(json.dumps(data,indent=2)+"\n")
-    print(data,flush=True)
+    if verbose:
+        print("Measured pairs",len(cert),"sha256",data["table_sha256"],flush=True)
+    return data
 
 
 def review(root,dest,group):

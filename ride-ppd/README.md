@@ -11,7 +11,7 @@ python -B ride-ppd/test_protocol.py -v
 python -B ride-ppd/reproduce.py --dest /tmp/ride-ppd-tables
 ```
 
-`--raw` 可换成同结构的归档根目录。使用专用 CPU 归档时加 `--timestamps`，逐条验证每个生成 token 的到达时刻。完整重算强制要求 180 个配对格子、真实标定表的摘要、RIDE 身份回执、必跑留出组与三策略匹配。采集期间可使用 `--partial` 检查已经配对的标定点，不能把该选项用于正式验收。禁止以 `-O` 运行检查。
+`--raw` 可换成同结构的归档根目录。使用专用 CPU 归档时加 `--timestamps`，逐条验证每个生成 token 的到达时刻。完整重算按 `raw/plans/selection.json` 核对实际完成的端点配对、每次动态决策所用的表、RIDE 身份回执与三策略匹配。采集期间可使用 `--partial` 检查已经配对的标定点，不能把该选项用于正式验收。禁止以 `-O` 运行检查。
 
 ## 运行路径
 
@@ -19,6 +19,18 @@ python -B ride-ppd/reproduce.py --dest /tmp/ride-ppd-tables
 2. 客户端直接访问 [Controller](ride_ppd/controller.py)。它根据[策略](ride_ppd/policy.py)选择一对 P/D 和本轮路径，转发流式响应。RIDE manager 不在逐请求路径中。每次实验通过 `/begin` 切换策略、清空会话及 QPS 计数。上轮有在途请求或错误时禁止切换。固定的四个 vLLM 服务由 [services.py](services.py) 在管理阶段之外启动，整轮标定和验证之间保持服务。每组开始前检查四路健康状态。
 3. [HostTCP connector](ride_ppd/connector.py) 使用 vLLM v1 接口记录 scheduler 实际命中的块和 worker 执行的输入区间。P 在页面释放前按层打包，D 仅写缺失位置。两侧 HBM 缓存彼此独立。[传输层](ride_ppd/wire.py)建立 IPv4 TCP 连接。两个生产者通过文件锁共同预约 256 KiB 分片的最早发送时刻，连续发送最多补偿 1 ms 的调度抖动。文件内只有一个时刻。KV 字节仅经 TCP 交付，数据摘要与设备回读在数值测试中开启。
 4. 每条真实会话按前驱完成事件衔接。固定的是输出 token 数，生成内容来自模型。客户端记录到达计划、实际提交、首 token、流结束、逐 token 时钟和输入输出摘要。不同策略下实际生成的文本可以不同。对照要求输入增量、到达、历史长度、种子、预算和会话归属相同。
+
+## 复用已测表项
+
+使用下文固定提交的作者源码，将其仓库根目录加入 `PYTHONPATH`，在本仓库根目录运行。只有需要重建表时才加 `--restore`，目标目录需要尚未创建。
+
+```bash
+PYTHONPATH=/path/to/vllm-ppd python -B ride-ppd/replay_upstream.py --restore /tmp/restored-ppd
+```
+
+这个检查给作者引擎传入当时的请求特征，在未测位置分别默认选 P 和选 D。两次都要与真实路由逐条相符。各条目映射见 `tables/used_cells.csv`。输出目录含两个端点的完整 JSON 和 `subset.json`，可以直接交给 `manage.py start TAG /tmp/restored-ppd --checked-subset`。回放原来的组要用相应阶段的快照，不能用后来补齐的表反推当时是否缺项。
+
+增量补测时沿用同一个归档下的 `out/grid*`、`plans/grid.json` 与环境。持久化的 CPU 副本包含原始时间戳。重新部署须先核对模型、实例、调度参数、引擎版本、传输实现、带宽和硬件均相同。新环境单独标定，避免把其他平台的表项拼入当前结果。
 
 ## 在新实验目录部署
 

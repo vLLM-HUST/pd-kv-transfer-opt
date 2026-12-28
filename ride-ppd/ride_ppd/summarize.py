@@ -121,6 +121,33 @@ def arm_summary(p, rows, m):
     return obj
 
 
+def work_by_turn(rows,m):
+    """Separate history, real user additions and computed positions."""
+    for k in sorted({r["turn"] for r in rows}):
+        cohort=[x for x in rows if x["turn"]==k]
+        for is_local in (False,True):
+            g=[x for x in cohort if x["local"]==is_local]
+            if not g:
+                continue
+            count=len(g)
+            def total(field):
+                return sum(x.get(field,0) for x in g)
+            growth,tail,miss=total("add"),total("D_tail"),total("D_loss")
+            assert total("D_work")+total("D_ext")==growth+tail+miss
+            assert is_local or total("P_work")+total("P_apc")==total("n")
+            tp=[(r["end"]-r["first"])/1e6/(r["out"]-1) for r in g if r["out"]>1]
+            yield dict(arm=m["arm"],mode=m["mode"],turn=k,pre="D" if is_local else "P",
+                       requests=count,history=total("hist"),new=total("add"),
+                       output=total("out"),P_hit=total("P_apc"),P_work=total("P_work"),
+                       D_hit=total("D_apc"),D_tail=tail,D_lost=miss,
+                       D_received=total("D_ext"),D_work=total("D_work"),
+                       sent_bytes=total("size"),ttft_ms=avg(g,"ttft"),
+                       handoff_ms=avg(g,"handoff"),queue_ms=avg(g,"queue_ms"),
+                       payload_ms=avg(g,"rx_ms"),tpot_ms=mean(tp) if tp else None,
+                       e2e_ms=avg(g,"elapsed"),average_context=avg(g,"hist"),
+                       exact_full_hits=sum(x["D_loss"]==0 and x["potential"]>0 for x in g))
+
+
 def signed(a,b):
     return (b/a-1)*100
 
