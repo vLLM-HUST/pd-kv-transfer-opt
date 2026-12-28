@@ -103,7 +103,7 @@ def main():
     if args.sources or args.failed:
         wanted,todo,counts=propose(ROOT,args.sources,args.failed)
         plan=dict(sources=args.sources,failed=args.failed,needed=wanted,additional=todo,
-                  cells=[dict(key=k,requests=n,pair=lookup[k]) for k,n in sorted(counts.items())],
+                  cells=[dict(key=list(k),requests=n,pair=lookup[k]) for k,n in sorted(counts.items())],
                   bytes=sum(payload(cases[j]) for i in todo for j in (i,i+1)))
         print("Demand",len(wanted),"pairs, add",todo,"GB",plan["bytes"]/1e9,flush=True)
         if args.plan:

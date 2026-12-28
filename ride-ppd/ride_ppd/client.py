@@ -49,6 +49,7 @@ async def submit(cli, arm, rid, sid, turn, history, delta, y, seed, *,
     top = None
     first_text = None
     done = expired = False
+    done_at = None
     begin = now()
     deadline = begin+int(timeout*1e9)
     req["ppd"] = dict(id=rid, arm=arm, sid=sid, turn=turn, history=len(history), n=len(ids), y=y,
@@ -65,6 +66,11 @@ async def submit(cli, arm, rid, sid, turn, history, delta, y, seed, *,
                 frame = line[5:].strip()
                 if frame == b"[DONE]":
                     done = True
+                    done_at = now()
+                    # Preserve the SSE timing boundary, but let the controller
+                    # terminate the HTTP chunked body before reusing the socket.
+                    trailer = await r.read()
+                    assert not trailer.strip()
                     break
                 part = json.loads(frame)
                 assert "error" not in part
@@ -84,7 +90,7 @@ async def submit(cli, arm, rid, sid, turn, history, delta, y, seed, *,
                     times.extend([stamp]*len(toks))
                     if observe is not None and toks:
                         observe(len(times))
-    end = now()
+    end = done_at if done_at is not None else now()
     if not expired:
         assert done and usage and usage["completion_tokens"] == len(actual) == y, (rid, done, usage, len(actual))
         assert usage["prompt_tokens"] == len(ids)

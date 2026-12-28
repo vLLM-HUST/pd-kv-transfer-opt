@@ -36,6 +36,13 @@ def gather(offsets, arm):
 async def run(cli, arm, case, seq, slo):
     d = ROOT/"out"/arm
     d.mkdir(parents=True)
+    retry=ROOT/"rejected"/(arm+".stream.json")
+    epoch=""
+    if retry.exists():
+        original=json.loads(retry.read_bytes())
+        assert original["arm"]==arm and not original["accepted"]
+        epoch=hashlib.sha256(retry.read_bytes()).hexdigest()
+        case=dict(case,cache_restart=epoch)
     rows, stamps = [], {}
     offsets = logs()
     origin = await start(cli, arm, case["mode"])
@@ -48,7 +55,9 @@ async def run(cli, arm, case, seq, slo):
             rid = f"{arm}-{i}-{k}"
             seed = (case["seed"]+1009*i+k) % (2**31)
             r, tokens, times, _ = await submit(cli, arm, rid, sid, k, history, delta, y, seed,
-                                              timeout=1800, planned=planned if k==1 else None)
+                                              timeout=1800, planned=planned if k==1 else None,
+                                              salt=hashlib.sha256((epoch+arm+sid).encode()).hexdigest()
+                                              if epoch else None)
             r["session"] = i
             rows.append(r)
             stamps[rid] = array("Q",times)
