@@ -1,0 +1,39 @@
+{
+  "n": 20,
+  "repeat": 1,
+  "case": "append",
+  "count": 1,
+  "arm": "gw006",
+  "launch": 2693750605820123,
+  "arrival": "overlap",
+  "status": {
+    "arm": "gw006",
+    "mode": "probe",
+    "transport": "resident_suffix",
+    "inflight": 0,
+    "requests": 22,
+    "sessions": 22,
+    "errors": 0,
+    "entries": 0,
+    "decisions": {
+      "('diagnostic', True)": 22
+    }
+  },
+  "decode": {
+    "count": 20,
+    "avg_ttft_ms": 188.04495515,
+    "avg_tpot_ms": 38.976706092063495,
+    "avg_e2e_ms": 2643.57743895,
+    "p99_ttft_ms": 192.11485232,
+    "p99_tpot_ms": 39.25266317460318,
+    "p99_e2e_ms": 2647.0166196100004,
+    "p99_worst_gap_ms": 230.50399511
+  },
+  "steps": [
+    [
+      1024,
+      20
+    ]
+  ],
+  "worst_ms": 230.3565188
+}

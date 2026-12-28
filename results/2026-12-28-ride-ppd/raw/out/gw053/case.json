@@ -1,0 +1,22 @@
+{
+  "n": 200,
+  "repeat": 3,
+  "case": "base",
+  "count": 1,
+  "arm": "gw053",
+  "launch": 2694027112568780,
+  "arrival": "overlap",
+  "status": {
+    "arm": "gw053",
+    "mode": "probe",
+    "transport": "resident_suffix",
+    "inflight": 0,
+    "requests": 201,
+    "sessions": 201,
+    "errors": 0,
+    "entries": 0,
+    "decisions": {
+      "('diagnostic', True)": 201
+    }
+  }
+}

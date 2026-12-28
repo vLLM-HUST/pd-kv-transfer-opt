@@ -5,6 +5,7 @@
   "verified_wire_bytes": 4807262208,
   "micro_runs": 75,
   "sample_contrasts": 8,
+  "gateway_pairs": 30,
   "grid_endpoints": 100,
   "grid_cells": 50,
   "grid_all_local": 50,

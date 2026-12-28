@@ -11,6 +11,8 @@ python -B ride-ppd/test_protocol.py -v
 python -B ride-ppd/reproduce.py --dest /tmp/ride-ppd-tables
 ```
 
+公开数据的文件摘要保存在 [SHA256SUMS](../results/2026-12-28-ride-ppd/SHA256SUMS)。在 Linux 或 WSL 上可用 `(cd results/2026-12-28-ride-ppd && sha256sum --quiet -c SHA256SUMS)` 一次校验。公开表中，[primary_runs.csv](../results/2026-12-28-ride-ppd/tables/primary_runs.csv) 包括一组 ShareGPT 和四组合成的三策略正式对照，早期重复测量另保存在 [heldout_runs.csv](../results/2026-12-28-ride-ppd/tables/heldout_runs.csv)。[传输范围对照](../results/2026-12-28-ride-ppd/tables/transport_effect.csv) 和 [RIDE 配对测试](../results/2026-12-28-ride-ppd/tables/gateway_summary.csv) 独立于策略标定。
+
 `--raw` 可换成同结构的归档根目录。使用专用 CPU 归档时加 `--timestamps`，逐条验证每个生成 token 的到达时刻。完整重算按 `raw/plans/selection.json` 核对实际完成的端点配对、每次动态决策所用的表、RIDE 身份回执与三策略匹配。采集期间可使用 `--partial` 检查已经配对的标定点，不能把该选项用于正式验收。禁止以 `-O` 运行检查。
 
 如需从数据源独立核对请求，在当前仓库根目录执行下列命令。先按下文准备作者代码、tokenizers、固定版模型 tokenizer 和 ShareGPT 的 `share.gz` 及同目录抽样清单。此项只重建用户输入、生成预算和分配到的实例，保留模型实际生成的各自历史。检查脚本需要与实机相同的 Python Hash Seed。
@@ -118,7 +120,7 @@ python -Bu subset.py keeptable --check stable1r
 
 本批还在完成前 12 组、仍处于 verify 管理阶段时单独执行了 `python -Bu sampling_check.py sample000` 和 `python -Bu margins.py gap000`。前者区分同批次重复、改变批次与改变种子，后者只在共同前缀上比较首次分歧时的候选概率。它们需要 `grid004` 对照，也可以在完整标定后单独执行。
 
-实测研究使用 `dynamic` 复现论文。按需表只允许三种正式策略。`replay_upstream.py` 会在同一决策记录上恢复源码默认的 512 规则，核对每次实际选择是否改变。它只回放固定的决策输入。若选择改变，后续到达也可能变化，需要另做实测才能比较性能。完整 180 表项部署还可显式使用 `source` 模式。启动前核对 `phases/<阶段名>/ready.json` 中的表摘要、实测条目和 RIDE 身份。上述命令使用按需标定，不用等待未访问的格子。独立诊断 RIDE 的额外开销时，在 `verify` 阶段运行 `python -Bu gateway_check.py`，交替走直连 D0 和经 Controller 转发的请求。
+实测研究使用 `dynamic` 复现论文。按需表只允许三种正式策略。`replay_upstream.py` 会在同一决策记录上恢复源码默认的 512 规则，核对每次实际选择是否改变。它只回放固定的决策输入。若选择改变，后续到达也可能变化，需要另做实测才能比较性能。完整 180 表项部署还可显式使用 `source` 模式。启动前核对 `phases/<阶段名>/ready.json` 中的表摘要、实测条目和 RIDE 身份。上述命令使用按需标定，不用等待未访问的格子。独立诊断 RIDE 的额外开销时，在下文的 `resident` 阶段运行 `python -Bu gateway_check.py`，交替走直连 D0 和经 Controller 转发的请求。
 
 每个表项都采用同一个 10 秒泊松窗口的 PD 和 Static 两组测量。改为按需测量前已有 17 个表项，它们和补测结果均可增量复用。表格只在两轮实验之间更新。Static 的实测 QPS 只能估计所需表项，Dynamic 按自己的实际到达重新计算。任一缺项会在转发前触发错误，整组作废。以首个 ShareGPT 动态组为例，若 `rejected/sg1r002.json` 存在，先停掉 real1，启动无表的临时控制器，运行 `python -Bu demand.py --failed sg1r002 --plan repair1 --execute --freeze fix1table`，再切至 fix1 加载 fix1table。给动态组原命令加 `--attempt 1`，用新缓存前缀重跑完整到达计划。每次重试都要保留缺项回执。CPU 复核还会检查每次正式决策所属的那一版表。
 
@@ -167,14 +169,14 @@ python -B manage.py stop resident
 
 ## 加一轮实验和归档
 
-先从[查表覆盖](../results/2026-12-28-ride-ppd/tables/coverage.csv)核对预期表项。例如，部署好所需表项后，运行 `python -Bu run.py pair evalA --workload small_long_gen --qps 4 --seed 7103 --modes pd static dynamic`。新前缀 `evalA` 产生三个独立目录。用 `curl -fsS http://127.0.0.1:28501/status` 查看本组进度。配置、日志、计划、标定表、结果依次在 `phases/`、`logs/`、`plans/`、`table/`、`out/`。保留模型版本、源码版本、输入清单、启动回执和每组文件，再关闭本轮服务。下例假设当前活跃的控制器标签为 `real1`，若已单独停止控制器，只需执行最后一条关闭服务的命令。
+先从[查表覆盖](../results/2026-12-28-ride-ppd/tables/coverage.csv)核对预期表项。例如，部署好所需表项后，运行 `python -Bu run.py pair evalA --workload small_long_gen --qps 4 --seed 7103 --modes pd static dynamic`。新前缀 `evalA` 产生三个独立目录。用 `curl -fsS http://127.0.0.1:28501/status` 查看本组进度。配置、日志、计划、标定表、结果依次在 `phases/`、`logs/`、`plans/`、由 `--freeze` 指定的目录、`out/`。保留模型版本、源码版本、输入清单、启动回执和每组文件，再关闭本轮服务。下例假设当前活跃的控制器标签为 `real1`，若已单独停止控制器，只需执行最后一条关闭服务的命令。
 
 ```bash
 python -B manage.py stop real1
 python -B services.py stop manager P0 P1 D0 D1
 ```
 
-`experiment.json` 集中放置模型、端口、逻辑卡、缓存块、调度上限和共享带宽。改速率时必须同时重启两个 P 并重建表。适配其他架构还须核对 KV 物理布局、字节数和注意力后端，拓扑变化也需改动实例映射及官方表名。当前验收范围仅限本配置。
+`experiment.json` 集中放置模型、端口、逻辑卡、缓存块、调度上限和共享带宽。修改聚合限速时要重启四个后端和 Controller，使各进程加载相同配置，再为新带宽重新标定。仅改变负载到达率时可沿用同平台测量并补齐缺项。适配其他架构还须核对 KV 物理布局、字节数和注意力后端，拓扑变化也需改动实例映射及官方表名。当前验收范围仅限本配置。
 
 使用 `python -B ride-ppd/charts.py` 可从默认结果表重新作图，依赖 matplotlib 和中文字体。
 

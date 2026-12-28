@@ -88,9 +88,15 @@ def gateway_groups(trials):
                 return [x["ride_"+k]-x["direct_"+k] for x in group]
             yield dict(n=n,kind=case,pairs=len(group),tokens=sum(vals("background_output")),
                        direct_s=sum(vals("direct_s")),ride_s=sum(vals("ride_s")),
+                       direct_tps=sum(vals("background_output"))/sum(vals("direct_s")),
+                       ride_tps=sum(vals("background_output"))/sum(vals("ride_s")),
+                       direct_ttft_ms=median(vals("direct_ttft")),ride_ttft_ms=median(vals("ride_ttft")),
+                       direct_tpot_ms=median(vals("direct_tpot")),ride_tpot_ms=median(vals("ride_tpot")),
                        median_tps_pct=median(vals("tps_change_pct")),
                        min_tps_pct=min(vals("tps_change_pct")),max_tps_pct=max(vals("tps_change_pct")),
                        median_tpot_pct=median(vals("tpot_change_pct")),
                        median_tpot_delta_ms=median(diff("tpot")),
                        median_ttft_delta_ms=median(diff("ttft")),
+                       client_to_handler_ms=median(vals("client_to_handler_ms")),
+                       policy_ms=median(vals("policy_ms")),outside_D_ms=median(vals("outside_D_ms")),
                        min_ttft_delta_ms=min(diff("ttft")),max_ttft_delta_ms=max(diff("ttft")))

@@ -21,7 +21,7 @@ import details
 from completion import completion, gateway_groups, paired_cost
 from coverage_cells import audit as audit_cells
 from bounds import endpoint, outcome, deadlines
-from gateway_schedule import pairs as gateway_pairs
+from gateway_schedule import pairs as gateway_pairs, interference as gateway_interference
 from ride_ppd.common import BYTES, CFG
 from ride_ppd.review import measure, plan_times, FIRST, REST, RATES
 from ride_ppd.summarize import arm_summary, point, contrasts, group_points, work_by_turn
@@ -352,6 +352,7 @@ def run(a):
         gateway=gateway_pairs(raw/"out")
         write_csv(a.dest/"gateway.csv",gateway)
         write_csv(a.dest/"gateway_summary.csv",list(gateway_groups(gateway)))
+        write_csv(a.dest/"gateway_interference.csv",list(gateway_interference(gateway)))
         info["gateway_pairs"]=len(gateway)
     pilot=[measure(raw/f"out/pmini{i:03d}", timestamps=a.timestamps)for i in range(2)]
     contrasts(*pilot)
