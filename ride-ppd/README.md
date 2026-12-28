@@ -4,7 +4,7 @@
 
 ## 在 CPU 上复核已有数据
 
-在仓库根目录运行。Python 3.11 或 3.12 的标准库足以重算已归档的测量。带有上游引擎的两项单元测试需要下文的 PPD 源码目录在 `PYTHONPATH` 中。
+在仓库根目录运行。Python 3.11 或 3.12 的标准库足以重算已归档的测量。带有上游引擎的单元测试需要下文的 PPD 源码目录在 `PYTHONPATH` 中。
 
 ```bash
 python -B ride-ppd/test_protocol.py -v
@@ -59,8 +59,7 @@ python -Bu run.py pair pmini --seed 2401 --qps 1
 python -Bu interference.py inter --batch 20 100 200 --repeats 5 --cases base full append equal_total
 python -Bu interference.py joint --batch 200 --repeats 5 --arrival joint
 python -Bu run.py grid grid --upper 2
-python -Bu run.py grid grid
-python -Bu build_table.py out table
+python -Bu run.py grid grid --lower 216 --upper 218
 ```
 
 `plans/grid.json` 固定顺序，第二次运行跳过前面标记为完成且条件相同的组。`pause` 文件使客户端在下一组前退出。若某一组中断，保留失败诊断并处理原因，恢复时使用空的对应输出目录以及干净的缓存命名空间。改变任何会影响性能的条件都应使用全新的运行目录并重新标定。
@@ -72,22 +71,33 @@ python -Bu build_table.py out table
 ```bash
 python -B prepare_share.py /path/to/ShareGPT_V3_unfiltered_cleaned_split.json /models/Qwen2.5-14B-Instruct/tokenizer.json share.gz
 python -B compare.py --plan-only
+python -Bu subset.py earlytable --pairs 0 216
 python -B manage.py stop verify
-python -B manage.py start measured table
-python -B manage.py status measured
-python -Bu compare.py primary synthetic rates replicate
+python -B manage.py start early earlytable --checked-subset
+python -Bu run.py pair test2r --workload large_huge_paste --qps 1 --seed 29003 --modes dynamic pd static
+python -Bu subset.py earlytable --check test2r
+
+# ShareGPT 固定 100 个会话。用 Static 的到达记录确定可能需要的表项。
+python -Bu run.py share sg1r --offset 0 --count 100 --rates 1 --seed 42 --modes pd static dynamic --upper 2
+python -Bu demand.py sg1r --plan need1 --execute --freeze real1table
+python -B manage.py stop early
+python -B manage.py start real1 real1table --checked-subset
+python -Bu run.py share sg1r --offset 0 --count 100 --rates 1 --seed 42 --modes pd static dynamic --lower 2
+python -Bu subset.py real1table --check sg1r
 ```
 
 本批还在完成前 12 组、仍处于 verify 管理阶段时单独执行了 `python -Bu sampling_check.py sample000` 和 `python -Bu margins.py gap000`。前者区分同批次重复、改变批次与改变种子，后者只在共同前缀上比较首次分歧时的候选概率。它们需要 `grid004` 对照，也可以在完整标定后单独执行。
 
-实测研究使用 `dynamic` 复现论文。若要单独研究公开版本的 512 快捷规则，可在同一张表上使用 `source`。这个开关只改变短输入决策，输入仍使用本实验的精确 token 计数。先查 `phases/measured/ready.json` 中的表摘要和 180 条实测条目，再发流量。独立诊断 RIDE 的额外开销时，在 `verify` 阶段运行 `python -Bu gateway_check.py`，交替走直连 D0 和经 Controller 转发的请求。
+实测研究使用 `dynamic` 复现论文。若要单独研究公开版本的 512 快捷规则，可在同一张表上使用 `source`。这个开关只改变短输入决策，输入仍使用本实验的精确 token 计数。启动前核对 `phases/<阶段名>/ready.json` 中的表摘要、实测条目和 RIDE 身份。上述命令使用按需标定，不用等待未访问的格子。独立诊断 RIDE 的额外开销时，在 `verify` 阶段运行 `python -Bu gateway_check.py`，交替走直连 D0 和经 Controller 转发的请求。
+
+每个表项都采用同一个 10 秒泊松窗口的 PD 和 Static 两组测量。早期已有 17 项和补测结果均可增量复用。表格只在两轮实验之间更新。Static 的实测 QPS 只能估计所需表项，Dynamic 按自己的实际到达重新计算。任一缺项会在转发前触发错误，整组作废。以首个 ShareGPT 动态组为例，若 `rejected/sg1r002.json` 存在，先停掉 real1，启动无表的临时控制器，运行 `python -Bu demand.py --failed sg1r002 --plan repair1 --execute --freeze fix1table`，再切至 fix1 加载 fix1table。给动态组原命令加 `--attempt 1`，用新缓存前缀重跑完整到达计划。每次重试都要保留缺项回执。CPU 复核还会检查每次正式决策所属的那一版表。
 
 ## 加一轮实验和归档
 
 例如，已部署好上述实测表后，运行 `python -Bu run.py pair evalA --workload small_long_gen --qps 4 --seed 7103 --modes pd static dynamic`。新前缀 `evalA` 产生三个独立目录。用 `curl -fsS http://127.0.0.1:28501/status` 查看本组进度。配置、日志、计划、标定表、结果依次在 `phases/`、`logs/`、`plans/`、`table/`、`out/`。保留模型版本、源码版本、输入清单、启动回执和每组文件，再关闭本轮服务。
 
 ```bash
-python -B manage.py stop measured
+python -B manage.py stop real1
 python -B services.py stop manager P0 P1 D0 D1
 ```
 

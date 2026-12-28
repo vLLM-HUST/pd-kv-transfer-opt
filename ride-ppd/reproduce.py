@@ -12,10 +12,11 @@ import math
 from pathlib import Path
 import random
 
-from compare import campaign
+from compare import accepted, campaign
 from check_margins import check as check_margins
 from check_sampling import check as sampled
 from capacity import assess
+from traffic import account, budget
 from bounds import endpoint, outcome
 from gateway_schedule import pairs as gateway_pairs
 from ride_ppd.common import BYTES, CFG
@@ -75,22 +76,43 @@ def check_diagnostics(raw,dst):
 
 
 def check_ride(raw):
+    """Verify each guarded table against its archived endpoint summaries."""
     receipts={}
     for f in sorted((raw/"phases").glob("*/ready.json")):
         r=obj(f)
         c=r["identity"]
         assert r["ready"] and r["executor"]=="local" and r["job"]
         assert c["role"]=="ppd" and c["id"]=="ppd-"+f.parent.name
-        assert r["status"]["entries"]==(180 if r["table"] else 0)
-        receipts[c["configuration_sha256"]]=r["table"]
+        n=r["status"]["entries"]
+        items={}
+        if r["table"]:
+            cert=obj(raw/(f.parent.name+"table")/"subset.json")
+            assert cert["table_sha256"]==r["table"]
+            indices=[]
+            for item in cert["measured"]:
+                i=item["pair"]
+                assert i%2==0 and 0<=i<360
+                indices.extend([i,i+1])
+                assert {item["pd"],item["static"]}=={f"grid{i:03d}",f"grid{i+1:03d}"}
+                a,b=[obj(raw/"out"/item[k]/"summary.json") for k in ("pd","static")]
+                assert a["config"]=="2P_2D" and b["config"]=="2P_2pD"
+                assert a["workload"]==b["workload"] and a["qps"]==b["qps"]
+                key=(*a["workload"].split("_",1),a["qps"])
+                assert key==tuple(item["key"]) and key not in items
+                items[key]=item["score"]
+            assert list(items)==[tuple(x) for x in cert["keys"]]
+            assert n and table_hash(raw/"out",indices)==r["table"]
+        assert n==len(items)
+        assert c["configuration_sha256"] not in receipts
+        receipts[c["configuration_sha256"]]=items
     assert receipts
     return receipts
 
 
-def table_hash(out, count):
+def table_hash(out, indices):
     h=hashlib.sha256()
     items={}
-    for i in range(count):
+    for i in indices:
         p=obj(out/f"grid{i:03d}"/"summary.json")
         label=p["config"]
         name=f'{label}/{label}_{p["workload"]}_{p["qps"]}.json'
@@ -102,9 +124,15 @@ def table_hash(out, count):
     return h.hexdigest()
 
 
-def within(p,m,receipts,table_digest=None):
-    assert receipts[p["identity"]]==table_digest
-    assert m["status"]["entries"]==(180 if table_digest else 0)
+def within(p,m,receipts,facts=None):
+    measured=receipts[p["identity"]]
+    assert m["status"]["entries"]==len(measured)
+    if m["mode"]=="dynamic":
+        assert facts and measured
+        for x in facts:
+            if x["turn"]>1:
+                canonical="large" if x["cls"]=="huge" else x["cls"]
+                assert measured[canonical,x["kind"],x["rate"]]==x["score"]
     assert .94*CFG["gbps"]<=p["active_Gbps"]<=1.002*CFG["gbps"]
     assert p["p99_release_ms"]<=150
     assert m["slo"]==CFG["share_timeout" if m["workload"]=="share" else "synthetic_timeout"]
@@ -118,8 +146,9 @@ def grid(a, receipts, capacity):
     bounds, sensitivity=[],[]
     for i in range(0,len(cases),2):
         dirs=[out/f"grid{j:03d}" for j in (i,i+1)]
-        if a.partial and not all((d/"done").exists() for d in dirs):
-            break
+        if not all((d/"done").exists() for d in dirs):
+            assert a.partial or not any(d.exists() for d in dirs)
+            continue
         r={}
         for j,d in enumerate(dirs):
             p,f,m=measure(d,timestamps=a.timestamps)
@@ -143,7 +172,7 @@ def grid(a, receipts, capacity):
         table[key]=x["score"]
         points.append(x)
     if not a.partial:
-        assert len(arms)==360 and len(table)==180
+        assert 0<len(arms)==2*len(table)<=360
     write_csv(a.dest/"grid_bounds.csv",bounds)
     write_csv(a.dest/"grid_deadlines.csv",sensitivity)
     return arms,pairs,points,table
@@ -162,22 +191,26 @@ def select_cases(items):
     return [group_points(k,v) for k,v in groups.items() if v]
 
 
-def heldout(a,receipts,table,digest,capacity):
+def heldout(a,receipts,table,capacity):
     cases=obj(a.raw/"plans/heldout.json")
     assert cases==campaign()
     records, compares, decisions=[],[],[]
     bounds=[]
+    chosen=set() if a.partial else set(obj(a.raw/"plans/selection.json")["heldout"])
+    if not a.partial:
+        assert chosen and chosen<={g["prefix"] for g in cases}
     for case in cases:
-        dirs=[a.raw/"out"/(case["prefix"]+f"{i:03d}") for i in range(3)]
+        dirs=[accepted(a.raw,case["prefix"]+f"{i:03d}") for i in range(3)]
         if not all((d/"done").exists() for d in dirs):
             if a.partial:
                 continue
-            assert case["stage"] not in ("primary","synthetic") and not any(d.exists() for d in dirs)
+            assert case["prefix"] not in chosen and not any(d.exists() for d in dirs)
             continue
+        assert a.partial or case["prefix"] in chosen
         results={}
         for d,mode in zip(dirs,case["modes"],strict=True):
             p,f,m=measure(d,table,a.timestamps)
-            within(p,m,receipts,digest)
+            within(p,m,receipts,f)
             capacity(p,f,m)
             assert all(m[k]==v for k,v in case["params"].items()) and m["mode"]==mode
             results[mode]=(p,f,m)
@@ -223,8 +256,9 @@ def run(a):
     for p,_,m in pilot:
         within(p,m,receipts)
     write_csv(a.dest/"pilot.csv",[arm_summary(*x)for x in pilot])
-    caches,misses=[],[]
+    caches,misses,wire=[],[],[]
     def capacity(*arm):
+        wire.append(account(*arm))
         totals,detail=assess(*arm,config,raw/"out"/arm[2]["arm"])
         caches.extend(totals)
         misses.extend(detail)
@@ -240,25 +274,32 @@ def run(a):
                 grid_matched_pairs=sum(x["requests"] for x in pairs),
                 grid_different_answers=sum(x["changed_answers"] for x in pairs),
                 grid_different_histories=sum(x["changed_contexts"] for x in pairs))
-    if len(table)==180:
-        digest=table_hash(raw/"out",len(arms))
-        info["table_sha256"]=digest
-        if not a.partial:
-            proof=obj(raw/"table/identity.json")
-            assert proof["measured"]==proof["entries"]==180 and proof["table_sha256"]==digest
-            assert proof["x1"]==info["grid_all_local"]
-            assert proof["matched_requests"]==info["grid_matched_pairs"]
-            assert proof["different_generations"]==info["grid_different_answers"]
-        records,compares,decisions=heldout(a,receipts,table,digest,capacity)
-        write_csv(a.dest/"heldout_runs.csv",records)
-        write_csv(a.dest/"heldout_match.csv",compares)
-        write_csv(a.dest/"decisions.csv",decisions)
-        info.update(heldout_runs=len(records),heldout_requests=sum(x["requested"] for x in records),
-                    lookups=len(decisions),selected_D=sum(x["local"] for x in decisions),
-                    below512=sum(x["add"]<512 for x in decisions),
-                    bypass_changes=sum(x["paper"]!=x["source"] for x in decisions),
-                    nominal_changes=sum(x["paper"]!=x["nominal"] for x in decisions),
-                    session_changes=sum(x["paper"]!=x["session_only"] for x in decisions))
+    digest=table_hash(raw/"out",sorted(int(r["arm"][4:]) for r in arms))
+    info["table_sha256"]=digest
+    for mapping in receipts.values():
+        for key,value in mapping.items():
+            assert table[key]==value
+    if not a.partial:
+        freeze=obj(raw/"plans/selection.json")
+        assert freeze["measured"]==[i for i in range(0,360,2)
+                                   if (raw/"out"/f"grid{i:03d}"/"done").exists()]
+        assert freeze["sha256"]==digest and len(table)==len(freeze["measured"])
+    records,compares,decisions=heldout(a,receipts,table,capacity)
+    write_csv(a.dest/"heldout_runs.csv",records)
+    write_csv(a.dest/"heldout_match.csv",compares)
+    write_csv(a.dest/"decisions.csv",decisions)
+    used={("large" if x["cls"]=="huge" else x["cls"],x["kind"],x["rate"]) for x in decisions}
+    assert used<=set(table)
+    info.update(heldout_runs=len(records),heldout_requests=sum(x["requested"] for x in records),
+                used_cells=len(used),lookups=len(decisions),selected_D=sum(x["local"] for x in decisions),
+                below512=sum(x["add"]<512 for x in decisions),
+                bypass_changes=sum(x["paper"]!=x["source"] for x in decisions),
+                nominal_known=sum(x["nominal"] is not None for x in decisions),
+                nominal_changes=sum(x["paper"]!=x["nominal"] for x in decisions if x["nominal"] is not None),
+                session_known=sum(x["session_only"] is not None for x in decisions),
+                session_changes=sum(x["paper"]!=x["session_only"] for x in decisions if x["session_only"] is not None))
+    write_csv(a.dest/"traffic.csv",wire)
+    write_csv(a.dest/"budget.csv",budget(obj(raw/"plans/grid.json"),wire))
     write_csv(a.dest/"cache_capacity.csv",caches)
     write_csv(a.dest/"cache_losses.csv",misses)
     info["cache"]={s:{k:sum(r[k] for r in caches if r["instance"].startswith(s))

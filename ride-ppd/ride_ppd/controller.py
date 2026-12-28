@@ -11,7 +11,7 @@ from aiohttp import web, ClientSession, ClientTimeout, TCPConnector
 from ride.sdk import PROTOCOL_VERSION, load_configuration
 
 from .common import BYTES, CFG, IP, endpoint, event, now
-from .policy import Policy
+from .policy import Policy, MissingCell
 from .wire import handoff
 
 
@@ -69,7 +69,10 @@ class App:
             return await self.forward(r, x, obj, received)
         except Exception as exc:
             self.errors += 1
-            event("error", rid, reason=type(exc).__name__)
+            if isinstance(exc, MissingCell):
+                event("error", rid, reason="MissingCell", key=exc.key)
+            else:
+                event("error", rid, reason=type(exc).__name__)
             raise
         finally:
             self.active.remove(rid)

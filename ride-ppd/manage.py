@@ -38,6 +38,11 @@ def main():
     if args:
         path = str(Path(args[0]).resolve())
         cfg.update(table=path, table_sha256=digest_table(path))
+        if args[1:]:
+            assert args[1:]==["--checked-subset"]
+            receipt=json.loads((Path(path)/"subset.json").read_bytes())
+            assert receipt["table_sha256"]==cfg["table_sha256"]
+            cfg.update(subset=receipt["keys"],modes=["pd","static","dynamic"])
     f = directory/"config.json"
     f.write_text(json.dumps(cfg, indent=2)+"\n")
     digest = sha256(f.read_bytes()).hexdigest()

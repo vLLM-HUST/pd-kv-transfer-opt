@@ -34,6 +34,19 @@ def campaign():
     return groups
 
 
+def accepted(root,name):
+    """Resolve a retry only if each prior attempt explicitly rejected a cell."""
+    d=root/"out"/name
+    i=0
+    while (root/"rejected"/(d.name+".json")).is_file():
+        r=json.loads((root/"rejected"/(d.name+".json")).read_bytes())
+        assert r["arm"]==d.name and r["accepted"] is False and r["missing"]
+        assert not (d/"done").exists()
+        i+=1
+        d=root/"out"/(name+"a"+str(i))
+    return d
+
+
 def main():
     ap=argparse.ArgumentParser()
     ap.add_argument("stages",nargs="*")

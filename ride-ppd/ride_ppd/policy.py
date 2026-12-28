@@ -14,6 +14,12 @@ def digest_table(path):
     return h.hexdigest()
 
 
+class MissingCell(RuntimeError):
+    def __init__(self,key):
+        super().__init__(f"Unmeasured cell {key}")
+        self.key=key
+
+
 class Policy:
     def __init__(self, cfg):
         self.cfg = cfg
@@ -22,7 +28,14 @@ class Policy:
             assert digest_table(cfg["table"]) == cfg["table_sha256"]
             self.engine = up.PPDDecisionEngine(cfg["table"], base_config="2P_2D",
                                               w_ttft=1., w_tpot=1.)
-            if len(self.engine.performance_data) != 180:
+            if "subset" in cfg:
+                measured={tuple(k) for k in cfg["subset"]}
+                if not measured or set(self.engine.performance_data)!=measured:
+                    raise RuntimeError("Mismatch in the named subset of paired endpoints")
+                # The released engine fills absent cells with defaults. Drop them
+                # and refuse to serve any follow-up outside this measured subset.
+                self.engine.lookup_table={k:self.engine.lookup_table[k] for k in measured}
+            elif len(self.engine.performance_data) != 180:
                 raise RuntimeError("Require both measured endpoints at every cell")
         self.start("none", "pd", 0)
 
@@ -56,6 +69,12 @@ class Policy:
             local = self.mode == "static" and turn > 0
             rule = self.mode if turn else "first"
         elif self.mode in ("dynamic", "source"):
+            if turn and "subset" in self.cfg:
+                size = up.classify_context_length(ctx)
+                key = ("large" if size=="huge" else size, up.classify_workload(n-ctx,y),
+                       up.find_nearest_qps(q))
+                if key not in self.engine.performance_data:
+                    raise MissingCell(key)
             local = self.engine.should_use_ppd(turn+1, n-ctx, y, q, ctx)
             rule = "first"
             if turn:

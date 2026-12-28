@@ -66,6 +66,17 @@ async def run(cli, arm, case, seq, slo):
                 planned_requests=sum(len(turns) for _,_,turns in seq))
     ev = gather(offsets, arm)
     pack(d, rows, ev, meta)
+    # Failed attempts can supply missing keys only, never timings or scores.
+    errors=[e for e in ev if e["event"]=="error"]
+    bad=sum(isinstance(r,Exception) for r in results)
+    if (bad and case["mode"]=="dynamic" and bad==len(errors)==s["errors"]
+            and not s["inflight"] and all(e["reason"]=="MissingCell" for e in errors)):
+        directory=ROOT/"rejected"
+        directory.mkdir(exist_ok=True)
+        failed=dict(arm=arm,accepted=False,completed=len(rows),planned=meta["planned_requests"],
+                    missing=[dict(request=e["rid"],key=e["key"]) for e in errors])
+        (directory/(arm+".json")).write_text(json.dumps(failed,indent=2)+"\n")
+        raise RuntimeError(f"Rejected {arm}: profile missing cells, then retry in a new namespace")
     # Numeric arrival timestamps only. No prompts or generated text.
     with gzip.open(d/"times.u64.gz", "wb", compresslevel=1) as f:
         for r in rows:
@@ -109,6 +120,13 @@ async def main(a):
                 print("Paused before",i)
                 break
             arm = f"{a.prefix}{i:03d}"
+            if a.attempt:
+                assert case["mode"]=="dynamic" and a.attempt>0
+                for old in range(a.attempt):
+                    prior=arm+("a"+str(old) if old else "")
+                    assert (ROOT/"rejected"/(prior+".json")).is_file()
+                    assert not (ROOT/"out"/prior/"done").exists()
+                arm+="a"+str(a.attempt)
             d = ROOT/"out"/arm
             if (d/"done").exists():
                 _,_,prior = read(d)
@@ -143,6 +161,7 @@ if __name__ == "__main__":
     ap.add_argument("--count",type=int,default=100)
     ap.add_argument("--offset",type=int,default=0)
     ap.add_argument("--seed",type=int,default=20261228)
+    ap.add_argument("--attempt",type=int,default=0)
     ap.add_argument("--lower",type=int,default=0)
     ap.add_argument("--upper",type=int,default=10000)
     asyncio.run(main(ap.parse_args()))

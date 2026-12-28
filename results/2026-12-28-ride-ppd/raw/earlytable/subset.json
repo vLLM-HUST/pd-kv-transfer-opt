@@ -1,0 +1,39 @@
+{
+  "keys": [
+    [
+      "large",
+      "huge_paste",
+      1
+    ],
+    [
+      "large",
+      "huge_paste",
+      0.5
+    ]
+  ],
+  "measured": [
+    {
+      "pair": 0,
+      "pd": "grid000",
+      "static": "grid001",
+      "key": [
+        "large",
+        "huge_paste",
+        1
+      ],
+      "score": 0.9141325867440169
+    },
+    {
+      "pair": 216,
+      "pd": "grid216",
+      "static": "grid217",
+      "key": [
+        "large",
+        "huge_paste",
+        0.5
+      ],
+      "score": 0.9421996666364643
+    }
+  ],
+  "table_sha256": "2047d54e8ce61d7ae3144998c95ae1ef104af5ef34c0e409ff6c38512b8b7e8b"
+}

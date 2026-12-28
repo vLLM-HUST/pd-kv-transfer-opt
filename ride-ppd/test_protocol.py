@@ -80,6 +80,34 @@ class Upstream(unittest.TestCase):
                     self.assertEqual(discretize(x,n,y,q),
                         (up.classify_context_length(x),up.classify_workload(n,y),up.find_nearest_qps(q)))
 
+    def test_only_measured_cells(self):
+        from ride_ppd.policy import Policy, digest_table
+        with tempfile.TemporaryDirectory() as tmp:
+            path=Path(tmp)
+            # The upstream code has defaults for the other 179 entries.
+            # Even a 16-token append must stop before making such a decision.
+            for c in ("2P_2D","2P_2pD"):
+                (path/c).mkdir()
+                f=path/c/(c+"_large_huge_paste_1.json")
+                data=json.loads((RAW/"out"/("grid000" if c=="2P_2D" else "grid001")/"summary.json").read_bytes())
+                f.write_text(json.dumps(data))
+            cfg=dict(table=str(path),table_sha256=digest_table(path),
+                     subset=[["large","huge_paste",1]])
+            with self.assertRaises(RuntimeError):
+                Policy(dict(cfg,subset=[["small","small_bal",1]]))
+            p=Policy(cfg)
+            self.assertEqual(len(p.engine.lookup_table),1)
+            for n,y,accepted in [(1024,32,True),(16,32,False)]:
+                p.start("unit","dynamic",0)
+                p.choose(dict(sid="A",n=1024,y=1024,turn=1,history=0),1)
+                r=dict(sid="A",n=2048+n,y=y,turn=2,history=2048)
+                if accepted:
+                    self.assertTrue(p.choose(r,2)["local"])
+                else:
+                    with self.assertRaisesRegex(RuntimeError,"Unmeasured"):
+                        p.choose(r,2)
+                    self.assertEqual(sum(p.actions.values()),1)
+
     def test_bypass_and_missing(self):
         from ride_ppd.policy import Policy, digest_table
         with tempfile.TemporaryDirectory() as tmp:

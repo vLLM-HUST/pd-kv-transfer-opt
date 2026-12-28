@@ -1,0 +1,26 @@
+{
+  "cell": 108,
+  "workload": "large_huge_paste",
+  "qps": 0.5,
+  "seed": 629903162,
+  "empty": [],
+  "mode": "pd",
+  "sessions": 6,
+  "arm": "grid216",
+  "slo": 120,
+  "origin": 2683811210547629,
+  "status": {
+    "arm": "grid216",
+    "mode": "pd",
+    "inflight": 0,
+    "requests": 12,
+    "sessions": 6,
+    "errors": 0,
+    "entries": 0,
+    "decisions": {
+      "('first', False)": 6,
+      "('pd', False)": 6
+    }
+  },
+  "planned_requests": 12
+}

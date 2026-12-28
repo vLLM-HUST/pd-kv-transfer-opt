@@ -107,9 +107,13 @@ def route(f,e,m,table,starts):
     past_first=starts[a["count"]]
     observed_first=past_first/max(1,(a["decision"]-m["origin"])/1e9)
     first_rate=discretize(h,n,y,observed_first)[-1]
+    # Only counterfactual QPS bins may be unmeasured. The actual look-up
+    # above must index the measured table and match the recorded score.
+    def alternative(k):
+        return table[s,kind,k]>0 if (s,kind,k) in table else None
     return dict(cls=size,kind=kind,rate=rate,score=score,source=source,paper=paper,
-                nominal_rate=nominal,nominal=table[s,kind,nominal]>0,
-                session_rate=first_rate,session_only=table[s,kind,first_rate]>0)
+                nominal_rate=nominal,nominal=alternative(nominal),
+                session_rate=first_rate,session_only=alternative(first_rate))
 
 
 def measure(d, table=None, timestamps=False):

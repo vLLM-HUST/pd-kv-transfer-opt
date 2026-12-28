@@ -106,8 +106,11 @@ def arm_summary(p, rows, m):
              t2_below512=count(rest,lambda x:x["add"]<512),borrow=count(rest,lambda x:x["rule"]=="borrow"),
              bypass_changes=count(rest,lambda x:x.get("paper")!=x.get("source")),
              qps_bin_changes=count(rest,lambda x:x.get("rate")!=x.get("nominal_rate")),
-             qps_action_changes=count(rest,lambda x:x.get("paper")!=x.get("nominal")),
-             session_rate_action_changes=count(rest,lambda x:x.get("paper")!=x.get("session_only")))
+             nominal_known=count(rest,lambda x:x.get("nominal") is not None),
+             qps_action_changes=count(rest,lambda x:x.get("nominal") is not None and x["paper"]!=x["nominal"]),
+             session_known=count(rest,lambda x:x.get("session_only") is not None),
+             session_rate_action_changes=count(rest,lambda x:x.get("session_only") is not None
+                                             and x["paper"]!=x["session_only"]))
     obj.update(streams(rows,p["duration_sec"]))
     obj["t2_concurrent_at_first_step"]=avg(rest,"D_concurrent")
     assert obj["t1_late"]+obj["t2_late"]==p["late"]
