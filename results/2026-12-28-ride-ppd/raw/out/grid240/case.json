@@ -1,0 +1,26 @@
+{
+  "cell": 120,
+  "workload": "small_small_bal",
+  "qps": 4,
+  "seed": 1293671367,
+  "empty": [],
+  "mode": "pd",
+  "sessions": 30,
+  "arm": "grid240",
+  "slo": 120,
+  "origin": 2688609714556797,
+  "status": {
+    "arm": "grid240",
+    "mode": "pd",
+    "inflight": 0,
+    "requests": 60,
+    "sessions": 30,
+    "errors": 0,
+    "entries": 0,
+    "decisions": {
+      "('first', False)": 30,
+      "('pd', False)": 30
+    }
+  },
+  "planned_requests": 60
+}

@@ -91,7 +91,7 @@ def arm_summary(p, rows, m):
              p_miss_reqs=count(remote,lambda x:x["P_loss"]>0),
              ap_added=sum(x["add"] for x in ap),ap_tail=sum(x["D_tail"] for x in ap),
              ap_loss=sum(x["D_loss"] for x in ap), ap_work=sum(x["D_work"] for x in ap),
-             remote_unused_bytes=sum((x["D_apc"]+1)*BYTES for x in remote),
+             remote_unused_bytes=sum(x["size"]-x["D_ext"]*BYTES for x in remote),
              release_p99_ms=p["p99_release_ms"],
              release_max_ms=max(x["begin"]-x["planned"] for x in first)/1e6,
              follow_p99_ms=quantile([r["follow_gap"] for r in rest],.99),

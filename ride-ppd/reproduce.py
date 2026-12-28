@@ -17,6 +17,8 @@ from check_margins import check as check_margins
 from check_sampling import check as sampled
 from capacity import assess
 from traffic import account, budget
+import details
+from coverage_cells import audit as audit_cells
 from bounds import endpoint, outcome, deadlines
 from gateway_schedule import pairs as gateway_pairs
 from ride_ppd.common import BYTES, CFG
@@ -125,6 +127,7 @@ def table_hash(out, indices):
 
 
 def within(p,m,receipts,facts=None):
+    assert m["status"].get("transport","full")=="full"
     measured=receipts[p["identity"]]
     assert m["status"]["entries"]==len(measured)
     if m["mode"]=="dynamic":
@@ -143,7 +146,7 @@ def grid(a, receipts, capacity):
     cases=obj(a.raw/"plans/grid.json")
     check_plan(cases)
     arms, pairs, points, table = [],[],[],{}
-    bounds, sensitivity=[],[]
+    bounds, sensitivity, paper_limits=[],[],[]
     for i in range(0,len(cases),2):
         dirs=[out/f"grid{j:03d}" for j in (i,i+1)]
         if not all((d/"done").exists() for d in dirs):
@@ -153,6 +156,15 @@ def grid(a, receipts, capacity):
         for j,d in enumerate(dirs):
             p,f,m=measure(d,timestamps=a.timestamps)
             assert all(m[k]==v for k,v in cases[i+j].items())
+            rejected=a.raw/"rejected"/(m["arm"]+".stream.json")
+            if rejected.exists() or "cache_restart" in m:
+                original=obj(rejected)
+                assert not original["accepted"] and original["arm"]==m["arm"]
+                assert original["client_end"]<original["failure_at"]
+                assert original["controller_end"]<original["failure_at"]
+                assert m["cache_restart"]==hashlib.sha256(rejected.read_bytes()).hexdigest()
+                assert original["hashes"]["events.jsonl.gz"]!=hashlib.sha256(
+                    (d/"events.jsonl.gz").read_bytes()).hexdigest()
             within(p,m,receipts)
             capacity(p,f,m)
             assert p["success_rate"]>0
@@ -163,6 +175,7 @@ def grid(a, receipts, capacity):
         pairs.append(contrasts(pd,st))
         bounds.append(endpoint(pd,st))
         sensitivity.append(outcome(pd,st))
+        paper_limits.extend(outcome(pd,st,s) for s in (10,30))
         A,B=arm_summary(*pd),arm_summary(*st)
         arms.extend([A,B])
         x=point(A,B)
@@ -175,6 +188,7 @@ def grid(a, receipts, capacity):
         assert 0<len(arms)==2*len(table)<=360
     write_csv(a.dest/"grid_bounds.csv",bounds)
     write_csv(a.dest/"grid_deadlines.csv",sensitivity)
+    write_csv(a.dest/"grid_paper_limits.csv",paper_limits)
     return arms,pairs,points,table
 
 
@@ -229,6 +243,32 @@ def heldout(a,receipts,table,capacity):
     return records,compares,decisions
 
 
+def verify_client(a,receipts,table,capacity):
+    """Match both PD and Static on the same client and RIDE snapshot as Dynamic."""
+    base=a.raw/"out"
+    dirs=[base/f"rerun1r{i:03d}" for i in (0,1)]
+    if not all((d/"done").exists() for d in dirs):
+        assert a.partial or not any(d.exists() for d in dirs)
+        return 0
+    dyn=measure(accepted(a.raw,"sg1r002"),table,a.timestamps)
+    arms,checks=[],[]
+    for i,d in enumerate(dirs):
+        before=measure(base/f"sg1r{i:03d}",timestamps=a.timestamps)
+        after=measure(d,timestamps=a.timestamps)
+        p,f,m=after
+        assert m["mode"]==("pd","static")[i]
+        within(p,m,receipts,f)
+        assert p["identity"]==dyn[0]["identity"]
+        capacity(*after)
+        arms.append(after)
+        for k,x,y in (("client_repeat",before,after),("one_client",after,dyn)):
+            checks.append(dict(condition=k,**contrasts(x,y)))
+    checks.append(dict(condition="one_client",**contrasts(arms[0],arms[1])))
+    write_csv(a.dest/"client_checks.csv",checks)
+    write_csv(a.dest/"same_client.csv",[arm_summary(*x) for x in [*arms,dyn]])
+    return 2
+
+
 def run(a):
     if not __debug__:
         raise RuntimeError("Use Python without -O for validation")
@@ -256,12 +296,13 @@ def run(a):
     for p,_,m in pilot:
         within(p,m,receipts)
     write_csv(a.dest/"pilot.csv",[arm_summary(*x)for x in pilot])
-    caches,misses,wire,slo,turns=[],[],[],[],[]
+    caches,misses,wire,slo,turns,traces=[],[],[],[],[],[]
     def capacity(*arm):
         wire.append(account(*arm))
         slo.extend(deadlines(arm[1],arm[2]))
         if "cell" not in arm[2]:
             turns.extend(work_by_turn(arm[1],arm[2]))
+            traces.extend(details.requests(arm[1],arm[2]))
         totals,detail=assess(*arm,config,raw/"out"/arm[2]["arm"])
         caches.extend(totals)
         misses.extend(detail)
@@ -288,9 +329,12 @@ def run(a):
                                    if (raw/"out"/f"grid{i:03d}"/"done").exists()]
         assert freeze["sha256"]==digest and len(table)==len(freeze["measured"])
     records,compares,decisions=heldout(a,receipts,table,capacity)
+    info["repeat_client_runs"]=verify_client(a,receipts,table,capacity)
     write_csv(a.dest/"heldout_runs.csv",records)
     write_csv(a.dest/"heldout_match.csv",compares)
     write_csv(a.dest/"decisions.csv",decisions)
+    coverage=audit_cells(raw,points,decisions,a.partial)
+    write_csv(a.dest/"coverage.csv",coverage)
     used={("large" if x["cls"]=="huge" else x["cls"],x["kind"],x["rate"]) for x in decisions}
     assert used<=set(table)
     info.update(heldout_runs=len(records),heldout_requests=sum(x["requested"] for x in records),
@@ -301,7 +345,24 @@ def run(a):
                 nominal_changes=sum(x["paper"]!=x["nominal"] for x in decisions if x["nominal"] is not None),
                 session_known=sum(x["session_only"] is not None for x in decisions),
                 session_changes=sum(x["paper"]!=x["session_only"] for x in decisions if x["session_only"] is not None))
+    if (raw/"out/cutkv/probe.json").exists():
+        from resident_check import numerical, compare
+        probes=numerical(raw)
+        fields=list(dict.fromkeys(k for row in probes for k in row))
+        write_csv(a.dest/"resident_probes.csv",[{k:x.get(k) for k in fields} for x in probes])
+        diagnostic=compare(raw,table,a.timestamps)
+        if not a.partial:
+            assert diagnostic["resident_runs"]
+        for name,items in diagnostic.items():
+            write_csv(a.dest/(name+".csv"),items)
+        for x in diagnostic["resident_runs"]:
+            _,facts,case=measure(raw/"out"/x["arm"],timestamps=a.timestamps)
+            traces.extend(details.requests(facts,case))
+        info["resident_probes"]=len(probes)
+        info["resident_runs"]=len(diagnostic["resident_runs"])
     write_csv(a.dest/"work_by_turn.csv",turns)
+    write_csv(a.dest/"by_request.csv",traces)
+    write_csv(a.dest/"followup_latency.csv",list(details.by_arm(traces)))
     write_csv(a.dest/"deadlines.csv",slo)
     write_csv(a.dest/"traffic.csv",wire)
     write_csv(a.dest/"budget.csv",budget(obj(raw/"plans/grid.json"),wire))

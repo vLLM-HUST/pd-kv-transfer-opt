@@ -12,6 +12,31 @@ IP = "127.0.0.1"
 now = time.monotonic_ns
 
 
+def wire_interval(tag):
+    """Token range included by the sender, half-open.
+
+    Normal paper protocol uses the complete prompt. For the resident-prefix
+    control only, assume all previously computed complete pages survive on
+    the same D. Never infer residency for a different session or use a log
+    from a previous run. The receiver must check the actual APC hit.
+    """
+    n=tag["n"]
+    if "resident_history" not in tag:
+        return 0,n
+    hist=tag["resident_history"]
+    if not 0<=hist<n:
+        raise ValueError("Invalid context length")
+    start=max(0,hist-1)//CFG["block_size"]*CFG["block_size"]
+    if start>=n-1:
+        raise ValueError("The resident-prefix control requires a nonempty suffix")
+    return start,n-1
+
+
+def wire_size(tag):
+    start,end=wire_interval(tag)
+    return (end-start)*BYTES
+
+
 def endpoint(port):
     return f"http://{IP}:{port}"
 

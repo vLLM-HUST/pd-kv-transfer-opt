@@ -23,6 +23,19 @@ class Recorded(unittest.TestCase):
     def test_grid_plan(self):
         check_plan(json.loads((RAW/"plans/grid.json").read_bytes()))
 
+    def test_repeated_traffic(self):
+        from traffic import account,budget
+        plan=json.loads((RAW/"plans/grid.json").read_bytes())
+        rows=[account(*measure(RAW/f"out/grid00{i}")) for i in (0,1)]
+        full,initial,rest,real=budget(plan,rows)
+        self.assertEqual(full["bytes"]-initial["bytes"],rest["bytes"])
+        self.assertEqual(rest["bytes"],6189682262016)
+        self.assertEqual(real["measured_D_hits"],1920*8*BYTES)
+        self.assertEqual(real["measured_written"],(2*1023+1151)*8*BYTES)
+        rows[0]["D_hit_bytes"]-=BYTES
+        with self.assertRaises(AssertionError):
+            budget(plan,rows)
+
     def test_numeric(self):
         x=sum((probe(RAW/"out"/d) for d in ("packed","longkv")),[])
         self.assertEqual(sum(r["equal"] for r in x),832)
@@ -41,6 +54,41 @@ class Recorded(unittest.TestCase):
         b=endpoint(pd,st)
         self.assertLessEqual(b["pd_tps"],b["pd_full_tps_cap"])
         self.assertGreater(b["pd_best_block_tps_cap"],b["pd_full_tps_cap"])
+
+    def test_interval_modes(self):
+        from ride_ppd.common import wire_interval,wire_size
+        for hist in (0,1,127,128,129,255,256,257,2048,4097):
+            for add in (2,16,1024):
+                n=hist+add
+                tag={"n":n}
+                self.assertEqual(wire_interval(tag),(0,n))
+                self.assertEqual(wire_size(tag),n*BYTES)
+                tag["resident_history"]=hist
+                start=(max(0,hist-1)//128)*128
+                self.assertEqual(wire_interval(tag),(start,n-1))
+                self.assertEqual(wire_size(tag),(n-1-start)*BYTES)
+        with self.assertRaises(ValueError):
+            wire_interval({"n":129,"resident_history":129})
+        with self.assertRaises(ValueError):
+            wire_interval({"n":1,"resident_history":0})
+
+    def test_diagnostic_cannot_pass_as_full(self):
+        rows,events,m=read(RAW/"out/grid000")
+        m["status"]["transport"]="resident_suffix"
+        next(e for e in events if e["event"]=="begin")["transport"]="resident_suffix"
+        with self.assertRaises((AssertionError,KeyError)):
+            audit(rows,events,m)
+        old={r["id"]:r for r in rows}
+        for e in events:
+            if e["event"] in ("send","recv","stage"):
+                r=old[e["rid"]]
+                lo=max(0,r["hist"]-1)//128*128
+                e.update(wire_start=lo,wire_end=r["n"]-1,size=(r["n"]-lo-1)*BYTES)
+        p,f=audit(rows,events,m)
+        self.assertEqual(p["size"],sum(x["D_ext"] for x in f)*BYTES)
+        next(e for e in events if e["event"]=="stage")["wire_start"]+=1
+        with self.assertRaises(AssertionError):
+            audit(rows,events,m)
 
     def test_misreported_copy(self):
         for kind,key in (("recv","size"),("load","copied"),("send","rate"),("finish","preemptions")):
@@ -68,6 +116,47 @@ class Recorded(unittest.TestCase):
                 break
         with self.assertRaises(AssertionError):
             audit(rows,events,m)
+
+
+@unittest.skipUnless(importlib.util.find_spec("aiohttp"), "Needs aiohttp client")
+class ClientStream(unittest.IsolatedAsyncioTestCase):
+    async def test_done_before_http_eof(self):
+        import asyncio
+        from unittest.mock import patch
+        from aiohttp import web
+        from ride_ppd import client
+        transport=[]
+        flush=[]
+        async def completion(request):
+            await request.read()
+            transport.append(request.transport)
+            body=web.StreamResponse()
+            await body.prepare(request)
+            frame=dict(choices=[dict(text="x",token_ids=[1])],
+                       usage=dict(prompt_tokens=1,completion_tokens=1))
+            await body.write(b"data: "+json.dumps(frame).encode()+b"\n\ndata: [DONE]\n\n")
+            await asyncio.sleep(.05)
+            flush.append(client.now())
+            await body.write_eof()
+            return body
+        app=web.Application()
+        app.router.add_post("/v1/completions",completion)
+        runner=web.AppRunner(app)
+        await runner.setup()
+        try:
+            site=web.TCPSite(runner,"127.0.0.1",0)
+            await site.start()
+            with patch.object(client,"URL","http://127.0.0.1:"+str(runner.addresses[0][1])):
+                async with client.session() as cli:
+                    for i in range(2):
+                        r,*_=await client.submit(cli,"fixture",str(i),"s",1,[],[1],1,1)
+                        self.assertTrue(r["ok"])
+                        self.assertEqual(len(flush),i+1)
+                        self.assertLess(r["end"],flush[i])
+                        self.assertGreaterEqual(client.now(),flush[i])
+            self.assertIs(transport[0],transport[1])
+        finally:
+            await runner.cleanup()
 
 
 @unittest.skipUnless(importlib.util.find_spec("ppd"), "Requires the pinned upstream package")

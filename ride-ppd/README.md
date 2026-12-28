@@ -1,6 +1,6 @@
 # 通过 RIDE Local 运行 PPD
 
-这个目录是单节点、两对 P/D、每个实例 TP1 的复现实验。模型为 Qwen2.5-14B-Instruct BF16。读者可从[实验口径](PROTOCOL.md)、[交接与干扰验证](../results/2026-12-28-ride-ppd/validation.md)和[完整结果](../results/2026-12-28-ride-ppd/)开始。
+这个目录是单节点、两对 P/D、每个实例 TP1 的复现实验。模型为 Qwen2.5-14B-Instruct BF16。读者可从[实验口径](PROTOCOL.md)、[实机版本](SNAPSHOTS.md)、[交接与干扰验证](../results/2026-12-28-ride-ppd/validation.md)和[完整结果](../results/2026-12-28-ride-ppd/)开始。
 
 ## 在 CPU 上复核已有数据
 
@@ -12,6 +12,13 @@ python -B ride-ppd/reproduce.py --dest /tmp/ride-ppd-tables
 ```
 
 `--raw` 可换成同结构的归档根目录。使用专用 CPU 归档时加 `--timestamps`，逐条验证每个生成 token 的到达时刻。完整重算按 `raw/plans/selection.json` 核对实际完成的端点配对、每次动态决策所用的表、RIDE 身份回执与三策略匹配。采集期间可使用 `--partial` 检查已经配对的标定点，不能把该选项用于正式验收。禁止以 `-O` 运行检查。
+
+如需从数据源独立核对请求，在当前仓库根目录执行下列命令。先按下文准备作者代码、tokenizers、固定版模型 tokenizer 和 ShareGPT 的 `share.gz` 及同目录抽样清单。此项只重建用户输入、生成预算和分配到的实例，保留模型实际生成的各自历史。检查脚本需要与实机相同的 Python Hash Seed。
+
+```bash
+PYTHONHASHSEED=216 PYTHONPATH=/path/to/vllm-ppd python -B ride-ppd/verify_inputs.py \
+  --model /models/Qwen2.5-14B-Instruct --trace /path/to/share.gz --dest /tmp/ride-ppd-tables
+```
 
 ## 运行路径
 
@@ -98,15 +105,21 @@ python -Bu run.py share sg1r --offset 0 --count 100 --rates 1 --seed 42 --modes 
 python -Bu subset.py real1table --check sg1r
 ```
 
+同一版客户端与控制器的正式对照，使用上面刚完成的 Dynamic，另用相同的到达序列和新缓存命名空间重复 PD、Static。脚本在 SSE 的 `[DONE]` 帧记录结束时间，消费完 HTTP 的结尾后才复用连接。
+
+```bash
+python -Bu run.py share rerun1r --offset 0 --count 100 --rates 1 --seed 42 --modes pd static dynamic --upper 2
+```
+
 本批还在完成前 12 组、仍处于 verify 管理阶段时单独执行了 `python -Bu sampling_check.py sample000` 和 `python -Bu margins.py gap000`。前者区分同批次重复、改变批次与改变种子，后者只在共同前缀上比较首次分歧时的候选概率。它们需要 `grid004` 对照，也可以在完整标定后单独执行。
 
-实测研究使用 `dynamic` 复现论文。若要单独研究公开版本的 512 快捷规则，可在同一张表上使用 `source`。这个开关只改变短输入决策，输入仍使用本实验的精确 token 计数。启动前核对 `phases/<阶段名>/ready.json` 中的表摘要、实测条目和 RIDE 身份。上述命令使用按需标定，不用等待未访问的格子。独立诊断 RIDE 的额外开销时，在 `verify` 阶段运行 `python -Bu gateway_check.py`，交替走直连 D0 和经 Controller 转发的请求。
+实测研究使用 `dynamic` 复现论文。按需表只允许三种正式策略。`replay_upstream.py` 会在同一决策记录上恢复源码默认的 512 规则，核对每次实际选择是否改变。它只回放固定的决策输入。若选择改变，后续到达也可能变化，需要另做实测才能比较性能。完整 180 表项部署还可显式使用 `source` 模式。启动前核对 `phases/<阶段名>/ready.json` 中的表摘要、实测条目和 RIDE 身份。上述命令使用按需标定，不用等待未访问的格子。独立诊断 RIDE 的额外开销时，在 `verify` 阶段运行 `python -Bu gateway_check.py`，交替走直连 D0 和经 Controller 转发的请求。
 
-每个表项都采用同一个 10 秒泊松窗口的 PD 和 Static 两组测量。早期已有 17 项和补测结果均可增量复用。表格只在两轮实验之间更新。Static 的实测 QPS 只能估计所需表项，Dynamic 按自己的实际到达重新计算。任一缺项会在转发前触发错误，整组作废。以首个 ShareGPT 动态组为例，若 `rejected/sg1r002.json` 存在，先停掉 real1，启动无表的临时控制器，运行 `python -Bu demand.py --failed sg1r002 --plan repair1 --execute --freeze fix1table`，再切至 fix1 加载 fix1table。给动态组原命令加 `--attempt 1`，用新缓存前缀重跑完整到达计划。每次重试都要保留缺项回执。CPU 复核还会检查每次正式决策所属的那一版表。
+每个表项都采用同一个 10 秒泊松窗口的 PD 和 Static 两组测量。改为按需测量前已有 17 个表项，它们和补测结果均可增量复用。表格只在两轮实验之间更新。Static 的实测 QPS 只能估计所需表项，Dynamic 按自己的实际到达重新计算。任一缺项会在转发前触发错误，整组作废。以首个 ShareGPT 动态组为例，若 `rejected/sg1r002.json` 存在，先停掉 real1，启动无表的临时控制器，运行 `python -Bu demand.py --failed sg1r002 --plan repair1 --execute --freeze fix1table`，再切至 fix1 加载 fix1table。给动态组原命令加 `--attempt 1`，用新缓存前缀重跑完整到达计划。每次重试都要保留缺项回执。CPU 复核还会检查每次正式决策所属的那一版表。
 
 ## 加一轮实验和归档
 
-例如，已部署好上述实测表后，运行 `python -Bu run.py pair evalA --workload small_long_gen --qps 4 --seed 7103 --modes pd static dynamic`。新前缀 `evalA` 产生三个独立目录。用 `curl -fsS http://127.0.0.1:28501/status` 查看本组进度。配置、日志、计划、标定表、结果依次在 `phases/`、`logs/`、`plans/`、`table/`、`out/`。保留模型版本、源码版本、输入清单、启动回执和每组文件，再关闭本轮服务。
+先从[查表覆盖](../results/2026-12-28-ride-ppd/tables/coverage.csv)核对预期表项。例如，部署好所需表项后，运行 `python -Bu run.py pair evalA --workload small_long_gen --qps 4 --seed 7103 --modes pd static dynamic`。新前缀 `evalA` 产生三个独立目录。用 `curl -fsS http://127.0.0.1:28501/status` 查看本组进度。配置、日志、计划、标定表、结果依次在 `phases/`、`logs/`、`plans/`、`table/`、`out/`。保留模型版本、源码版本、输入清单、启动回执和每组文件，再关闭本轮服务。
 
 ```bash
 python -B manage.py stop real1
@@ -117,4 +130,4 @@ python -B services.py stop manager P0 P1 D0 D1
 
 使用 `python -B ride-ppd/charts.py` 可从默认结果表重新作图，依赖 matplotlib 和中文字体。
 
-[CPU 审计](ride_ppd/review.py)与[分析入口](reproduce.py)负责重算核验。公开的主实验原始数据含 `case.json`、`requests.jsonl.gz`、`events.jsonl.gz`、`summary.json`、`done`。CPU 另存按请求记录顺序排列的 `times.u64.gz`，为小端 64 位单调时钟纳秒数，每条请求取该行的 `out` 个时间戳。当 D 上的页面丢失无法只用已完成请求解释时，公开数据也保留该组的逐 token 时间文件，以便复核仍在运行的请求占用了多少块。干扰测试的时间戳直接在请求行中。公开数据不含原始对话、生成文本、模型权重与凭据。
+[CPU 审计](ride_ppd/review.py)与[分析入口](reproduce.py)负责重算核验。[逐请求表](../results/2026-12-28-ride-ppd/tables/by_request.csv)列出实际输入、计算、复用和传输位置数。[后续轮耗时](../results/2026-12-28-ride-ppd/tables/followup_latency.csv)中的 `front_ms`、`P_ms`、`handoff_ms` 与 `D_ms` 相加为 TTFT，`inside_` 开头的字段是上述阶段的子区间。`D_copied` 按 token 计数，`written_bytes` 为对应的有效 KV 字节，`unused_bytes` 为已传输、未写入 KV 页的部分。公开的主实验原始数据含 `case.json`、`requests.jsonl.gz`、`events.jsonl.gz`、`summary.json`、`done`。CPU 另存按请求记录顺序排列的 `times.u64.gz`，为小端 64 位单调时钟纳秒数，每条请求取该行的 `out` 个时间戳。当 D 上的页面丢失无法只用已完成请求解释时，公开数据也保留该组的逐 token 时间文件，以便复核仍在运行的请求占用了多少块。干扰测试的时间戳直接在请求行中。公开数据不含原始对话、生成文本、模型权重与凭据。

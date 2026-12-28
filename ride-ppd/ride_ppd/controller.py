@@ -10,7 +10,7 @@ from urllib.parse import urlparse
 from aiohttp import web, ClientSession, ClientTimeout, TCPConnector
 from ride.sdk import PROTOCOL_VERSION, load_configuration
 
-from .common import BYTES, CFG, IP, endpoint, event, now
+from .common import CFG, IP, endpoint, event, now, wire_size
 from .policy import Policy, MissingCell
 from .wire import handoff
 
@@ -22,6 +22,11 @@ def digest(tokens):
 class App:
     def __init__(self, c):
         self.c = c
+        self.transport=c.get("transport","full")
+        if self.transport=="resident_suffix":
+            assert "table" not in c and set(c["modes"])=={"probe","pd"}
+        else:
+            assert self.transport=="full"
         assert CFG == c["experiment"]
         self.policy = Policy(c)
         self.active = set()
@@ -41,7 +46,7 @@ class App:
                                           configuration_sha256=c["_sha256"]))
         if r.path == "/health":
             return web.json_response({"status": "ok"})
-        return web.json_response(dict(arm=p.arm, mode=p.mode, inflight=len(self.active),
+        return web.json_response(dict(arm=p.arm, mode=p.mode, transport=self.transport, inflight=len(self.active),
                                       requests=sum(p.actions.values()), sessions=len(p.sessions),
                                       errors=self.errors, entries=len(p.engine.performance_data) if p.engine else 0,
                                       decisions={str(k): v for k, v in p.actions.items()}))
@@ -54,7 +59,7 @@ class App:
         if self.active or self.errors:
             raise web.HTTPConflict()
         self.policy.start(arm, mode, data["origin"])
-        event("begin", arm, mode=mode, origin=data["origin"], config=self.c["_sha256"])
+        event("begin", arm, mode=mode, origin=data["origin"], config=self.c["_sha256"], transport=self.transport)
         return await self.get(r)
 
     async def serve(self, r):
@@ -89,6 +94,8 @@ class App:
         audit = bool(self.policy.mode == "probe" and x.get("audit"))
         tag = dict(id=rid, n=n, proof=digest(obj["prompt"]), wire=not act["local"],
                    micro=x.get("micro", "") if self.policy.mode == "probe" else "", audit=audit)
+        if self.transport=="resident_suffix" and not act["local"]:
+            tag.update(resident_history=act["ctx"])
         obj["kv_transfer_params"] = {"ppd": tag}
         api = CFG["api"]
         event("route", rid, received=received, decision=start, decided=decided, **act)
@@ -104,7 +111,7 @@ class App:
             if ack.get("expired"):
                 event("expired_rpc", rid)
                 return web.json_response({"timeout": True}, status=504)
-            assert ack["size"] == BYTES*n
+            assert ack["size"] == wire_size(tag)
         event("dto", rid)
         url = endpoint(api[dst])+"/v1/completions"
         async with self.http.post(url, json=obj) as res:

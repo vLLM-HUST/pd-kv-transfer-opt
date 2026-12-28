@@ -16,7 +16,7 @@ from vllm.distributed.kv_transfer.kv_connector.v1.base import (
     KVConnectorBase_V1, KVConnectorRole, KVConnectorMetadata,
 )
 
-from .common import BYTES, CFG, NAME, event, now
+from .common import BYTES, CFG, NAME, event, now, wire_interval
 from .wire import listen
 
 
@@ -143,8 +143,11 @@ class HostTCP(KVConnectorBase_V1):
 
     def move(self, x, slot, start, end, upload):
         # One contiguous PCIe DMA. Scatter only the missing positions on D.
-        # The full wire record is layer-major so offsets agree across ranks.
-        n = x["n"]
+        # Both formats are layer-major. Indices into physical KV pages
+        # remain absolute. Only the compact staging buffer is rebased.
+        lo,hi=wire_interval(x)
+        assert lo<=start<end<=hi
+        n = hi-lo
         size = n*BYTES
         stage = self.scratch[:size]
         if upload:
@@ -154,7 +157,7 @@ class HostTCP(KVConnectorBase_V1):
         for k, t in enumerate(self.tensors):
             for i, j, offset in spans:
                 dev = t[offset:offset+j-i]
-                part = layers[k, i:j]
+                part = layers[k, i-lo:j-lo]
                 if upload:
                     dev.copy_(part, non_blocking=True)
                 else:
@@ -173,20 +176,24 @@ class HostTCP(KVConnectorBase_V1):
             t = now()
             rid = x["id"]
             data, key = self.box.pop(rid)
-            assert key == x["proof"] and len(data) >= BYTES*x["n"]
+            lo,hi=wire_interval(x)
+            width=hi-lo
+            assert key == x["proof"] and len(data) >= BYTES*width
             start, end = x["apc"], x["n"]-1
             assert end-start == x["ext"]
+            if "resident_history" in x and (lo,hi)!=(start,end):
+                raise RuntimeError("D residency assumption violated before loading KV")
             digest = None
             if end > start:
                 self.move(x, data, start, end, True)
                 if x["audit"]:
                     # Compare a D2H readback of every byte we restored.
-                    check = torch.empty(x["n"]*BYTES, dtype=torch.uint8, pin_memory=True)
-                    self.scratch[:x["n"]*BYTES].zero_()
+                    check = torch.empty(width*BYTES, dtype=torch.uint8, pin_memory=True)
+                    self.scratch[:width*BYTES].zero_()
                     self.move(x, check, start, end, False)
                     h = sha256()
                     for k in range(96):
-                        span = slice((k*x["n"]+start)*2048, (k*x["n"]+end)*2048)
+                        span = slice((k*width+start-lo)*2048, (k*width+end-lo)*2048)
                         assert torch.equal(data[span], check[span])
                         h.update(memoryview(check[span].numpy()))
                     digest = h.hexdigest()
@@ -206,12 +213,13 @@ class HostTCP(KVConnectorBase_V1):
                 t = now()
                 assert x["wire"] and rid not in self.box
                 slot = self.slots.get_nowait()
-                self.move(x, slot, 0, x["n"], False)
+                lo,hi=wire_interval(x)
+                self.move(x, slot, lo, hi, False)
                 dma_end = now()
-                buf = slot[:BYTES*x["n"]].numpy().tobytes()
+                buf = slot[:BYTES*(hi-lo)].numpy().tobytes()
                 self.slots.put(slot)
                 self.box[rid] = (buf, x["proof"])
-                event("stage", rid, begin=t, dma_end=dma_end, size=len(buf))
+                event("stage", rid, begin=t, dma_end=dma_end, size=len(buf), wire_start=lo, wire_end=hi)
 
     def wait_for_layer_load(self, layer_name):
         pass

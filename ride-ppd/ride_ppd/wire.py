@@ -16,7 +16,7 @@ import threading
 import time
 import traceback
 
-from .common import BYTES, CFG, IP, NAME, ROOT, event, now
+from .common import BYTES, CFG, IP, NAME, ROOT, event, now, wire_size
 
 CHUNK = 256 * 1024
 RATE = int(CFG["gbps"] * 1_000_000_000)
@@ -105,7 +105,7 @@ def listen(box, slots):
             try:
                 req = receive(s)
                 rid = req["id"]
-                size = req["n"] * BYTES
+                size = wire_size(req)
                 if not 0 < size <= BYTES * CFG["seq_len"]:
                     raise ValueError("invalid payload")
                 if producer:

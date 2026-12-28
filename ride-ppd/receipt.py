@@ -18,7 +18,7 @@ def fingerprint(p):
     return hashlib.sha256(Path(p).read_bytes().replace(b"\r\n",b"\n")).hexdigest()
 
 
-def main():
+def main(verify_restart=False):
     pkgs = ["vllm","vllm-ascend","torch","torch-npu","ride-control-plane",
             "aiohttp","tokenizers","numpy","transformers"]
     mdir = Path(CFG["model"])
@@ -54,9 +54,16 @@ def main():
                      "config.json","tokenizer.json","model.safetensors.index.json")},
                  instances=physical,bytes_per_token=bytes_per, upstream=upstream,
                  experiment_sha256=fingerprint(ROOT/"experiment.json"))
-    (ROOT/"platform.json").write_text(json.dumps(receipt,indent=2)+"\n")
+    baseline=ROOT/"platform.json"
+    if verify_restart:
+        assert receipt==json.loads(baseline.read_bytes()), "Hardware/runtime changed on restart"
+        baseline=ROOT/"resident-platform.json"
+    baseline.write_text(json.dumps(receipt,indent=2)+"\n")
     print({key:r["kv_tokens"] for key,r in physical.items()},receipt["packages"])
 
 
 if __name__=="__main__":
-    main()
+    import argparse
+    parser=argparse.ArgumentParser()
+    parser.add_argument("--verify-restart",action="store_true")
+    main(parser.parse_args().verify_restart)

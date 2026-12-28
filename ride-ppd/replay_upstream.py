@@ -70,9 +70,9 @@ def replay(raw,dest):
             unset=set(engines[0].lookup_table)-set(measured)
             assert len(unset)==180-len(measured)
             assert all(not engines[0].lookup_table[k] and engines[1].lookup_table[k] for k in unset)
-            os.environ["PPD_BYPASS_THRESHOLD"]="0"
             for label,requests in target.pop(version):
                 used=Counter()
+                os.environ["PPD_BYPASS_THRESHOLD"]="0"
                 for t in requests:
                     args=(t["turn"],t["added"],t["target"],t["qps"],t["ctx"])
                     cold,hot=(e.should_use_ppd(*args) for e in engines)
@@ -83,10 +83,25 @@ def replay(raw,dest):
                     key=tuple(t["key"])
                     assert key in measured and t["score"]==measured[key]
                     used[key]+=1
+                # Run the upstream default short-input policy as a replay of
+                # these exact features. It does not change arrivals or timing.
+                os.environ.pop("PPD_BYPASS_THRESHOLD",None)
+                short=changed=0
+                for t in requests:
+                    args=(t["turn"],t["added"],t["target"],t["qps"],t["ctx"])
+                    source,alternate=(e.should_use_ppd(*args) for e in engines)
+                    assert source==alternate
+                    if t["turn"]==1:
+                        assert not source
+                        continue
+                    assert source==t["default512"]==(t["added"]<512 or t["score"]>0)
+                    short+=int(t["added"]<512)
+                    changed+=int(source!=t["local"])
                 report.append(dict(arm=label,phase=tag,entries=len(measured),flipped=len(unset),
                                    total=len(requests),followups=sum(used.values()),used=len(used),
                                    routed_D=sum(t["local"] for t in requests),missing=0,
                                    different_if_missing_P=0,different_if_missing_D=0,
+                                   source_bypasses=short,source_changes=changed,
                                    engine_sha256=engine_hash,table_sha256=record["table"]))
                 for key,n in sorted(used.items()):
                     [r]=[v for v in cert["measured"] if key==tuple(v["key"])]

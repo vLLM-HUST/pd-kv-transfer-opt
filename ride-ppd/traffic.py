@@ -1,5 +1,6 @@
 """Decompose logical TCP payload, distinct from OS counters and HBM writes."""
-from ride_ppd.common import BYTES
+from ride_ppd.common import BYTES, CFG
+from ride_ppd.review import FIRST, REST
 from demand import payload
 
 
@@ -51,11 +52,44 @@ def budget(cases,rows):
         b=[r for r in sub if r["mode"]=="static"]
         first=sum(payload(r) for r in b)
         # Paired cases only. PD and Static have identical first prompts.
-        assert len(a)==len(b)
+        assert len(a)==len(b) and {(x["cell"],x["sessions"]) for x in a}=={
+            (x["cell"],x["sessions"]) for x in b}
         total=sum(payload(r) for r in sub)
+        # Partition T2 by provenance, separately from the possible HBM hit.
+        # Once the cache fills, the actual reusable fraction can be smaller.
+        repeated=generated=added=reside=0
+        page=CFG["block_size"]
+        for r in a:
+            h,w=r["workload"].split("_",1)
+            n,y=FIRST[h]
+            factor=BYTES*r["sessions"]
+            repeated+=n*factor
+            generated+=y*factor
+            added+=REST[w][0]*factor
+            reside+=((n+y-1)//page*page)*factor
+        assert repeated==first and total==2*first+repeated+generated+added
+        last=BYTES*3*sum(r["sessions"] for r in b)
+        assert 0<=reside<=repeated+generated
+        assert not a or last+reside<total
+        measured=tag=="measured"
+        def seen(field):
+            if not measured:
+                return None
+            return sum(r[field] for r in rows if r["arm"].startswith("grid"))
+        if measured:
+            assert seen("previous_P_prompt_positions_bytes")==repeated
+            assert seen("remote_history_bytes")==repeated+generated
+            assert seen("remote_delta_bytes")==added
+            assert seen("D_hit_bytes")+seen("D_lost_block_bytes")==reside
+            assert seen("logits_bytes")==last
+            assert seen("written_bytes")==total-seen("D_hit_bytes")-last
         return dict(group=tag,endpoints=len(sub),sessions_per_endpoint_type=sum(r["sessions"] for r in b),
                     pd_first=first,static_first=first,pd_followup=total-2*first,
-                    bytes=total,minimum_link_hours=total*8/1e9/3600)
+                    bytes=total,minimum_link_hours=total*8/1e9/CFG["gbps"]/3600,
+                    pd_t2_prior_prompt=repeated,pd_t2_generated=generated,pd_t2_added=added,
+                    potential_D_hits=reside,measured_D_hits=seen("D_hit_bytes"),
+                    measured_evicted=seen("D_lost_block_bytes"),last_tokens=last,
+                    best_full_blocks_required=total-reside-last,measured_written=seen("written_bytes"))
     selected={r["arm"] for r in rows}
     measured=[r for j,r in enumerate(cases) if f"grid{j:03d}" in selected]
     actual=group("measured",measured)

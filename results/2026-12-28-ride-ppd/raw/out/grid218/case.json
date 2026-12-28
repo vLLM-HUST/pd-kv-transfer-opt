@@ -1,0 +1,27 @@
+{
+  "cell": 109,
+  "workload": "large_very_long_gen",
+  "qps": 2,
+  "seed": 565489609,
+  "empty": [],
+  "mode": "static",
+  "sessions": 17,
+  "cache_restart": "0ef2c199e112362bf8d908089b0630a4be18db35841102469ea27f2c1ac67002",
+  "arm": "grid218",
+  "slo": 120,
+  "origin": 2688390648085345,
+  "status": {
+    "arm": "grid218",
+    "mode": "static",
+    "inflight": 0,
+    "requests": 34,
+    "sessions": 17,
+    "errors": 0,
+    "entries": 0,
+    "decisions": {
+      "('first', False)": 17,
+      "('static', True)": 17
+    }
+  },
+  "planned_requests": 34
+}

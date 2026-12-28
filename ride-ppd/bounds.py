@@ -65,17 +65,19 @@ def deadlines(facts,m):
                    complete_sessions=sessions,sessions=m["sessions"])
 
 
-def outcome(pd,static):
+def outcome(pd,static,threshold=None):
     """Assess censoring sensitivity from completed requests without rerouting.
 
     On-time completed pairs do not reproduce the traffic after cancellations.
     """
     a,x,m=pd
     b,y,n=static
+    limit=m["slo"] if threshold is None else threshold
+    assert limit>0
     def t2(f):
         return [r for r in f if r["turn"]>1]
     def ontime(r):
-        return r["elapsed"]<=m["slo"]*1000
+        return r["elapsed"]<=limit*1000
     def filtered(f):
         late=set(r["session"] for r in f if not ontime(r))
         return [r for r in t2(f) if r["session"] not in late]
@@ -95,7 +97,7 @@ def outcome(pd,static):
     deadline=score(u,v)
     shared_score=score(*kept)
     text_score=score(text(x),text(y))
-    return dict(pd=m["arm"],static=n["arm"],workload=m["workload"],qps=m["qps"],
+    return dict(pd=m["arm"],static=n["arm"],workload=m["workload"],qps=m["qps"],limit_s=limit,
                 sessions=m["sessions"],pd_ontime_sessions=len(u),static_ontime_sessions=len(v),
                 shared_ontime_sessions=len(shared),score=raw,ontime_score=deadline,
                 matched_ontime_score=shared_score,score_first_visible_text=text_score,

@@ -31,6 +31,7 @@ def create(root,dest,indices,*,timestamps=True,verbose=True):
             result=measure(base/name,timestamps=timestamps)
             p,f,m=result
             assert all(m[k]==v for k,v in plan[j].items())
+            assert m["status"].get("transport","full")=="full"
             assert p["success_rate"]>0 and .94<=p["active_Gbps"]<=1.002
             assert p["p99_release_ms"]<=150
             arms[m["mode"]]=result

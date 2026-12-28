@@ -1,0 +1,26 @@
+{
+  "workload": "share",
+  "seed": 42,
+  "qps": 1.0,
+  "mode": "pd",
+  "offset": 0,
+  "count": 100,
+  "arm": "sg1r000",
+  "slo": 180,
+  "origin": 2684149982246854,
+  "sessions": 100,
+  "status": {
+    "arm": "sg1r000",
+    "mode": "pd",
+    "inflight": 0,
+    "requests": 452,
+    "sessions": 100,
+    "errors": 0,
+    "entries": 2,
+    "decisions": {
+      "('first', False)": 100,
+      "('pd', False)": 352
+    }
+  },
+  "planned_requests": 452
+}

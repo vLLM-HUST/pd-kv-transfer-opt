@@ -10,13 +10,16 @@ from ride_ppd.common import BYTES, CFG
 from ride_ppd.evidence import read, metrics
 
 
-def probe(d):
+def probe(d, transport="full"):
     directory = Path(d)
     record = json.loads((directory/"probe.json").read_bytes())
     with gzip.open(directory/"events.jsonl.gz", "rt") as log:
         events = [json.loads(line) for line in log]
     rows = record["pairs"]
     st = record["status"]
+    assert st.get("transport","full")==transport
+    [epoch]=[e for e in events if e["event"]=="begin"]
+    assert epoch.get("transport","full")==transport
     assert st["requests"] == len(rows)*2 and st["errors"] == st["inflight"] == 0
     assert not any(e["event"] in ("error","wire_error") for e in events)
     by_id = defaultdict(list)
@@ -74,7 +77,13 @@ def probe(d):
             else:
                 [tx], [rx], [ld], [stage] = map(of, ("send","recv","load","stage"))
                 assert tx["sha"] == rx["sha"] and len(tx["sha"]) == len(ld["checked"]) == 64
-                assert tx["size"] == rx["size"] == stage["size"] == BYTES*n
+                if transport=="resident_suffix":
+                    assert stage["wire_start"]==results["D_apc"] and stage["wire_end"]==n-1
+                    assert tx["sha"]==ld["checked"]
+                    size=BYTES*(n-1-results["D_apc"])
+                else:
+                    size=BYTES*n
+                assert tx["size"] == rx["size"] == stage["size"] == size
                 assert ld["start"] == results["D_apc"] and ld["end"] == n-1
                 assert ld["copied"] == n-1-results["D_apc"]
                 results.update(wire_bytes=tx["size"], readback_bytes=ld["copied"]*BYTES)

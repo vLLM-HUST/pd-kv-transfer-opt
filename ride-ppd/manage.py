@@ -35,7 +35,10 @@ def main():
     cfg = dict(schema="ride.controller/v1", id=name, role="ppd", endpoint=ep,
                state_file=str(directory/"controller.db"), experiment=CFG,
                modes=["probe", "pd", "static"] if not args else ["pd", "static", "dynamic", "source"])
-    if args:
+    if args==["--resident-suffix"]:
+        # This diagnostic cannot construct a profile or run PPD.
+        cfg.update(transport="resident_suffix",modes=["probe","pd"])
+    elif args:
         path = str(Path(args[0]).resolve())
         cfg.update(table=path, table_sha256=digest_table(path))
         if args[1:]:
@@ -57,6 +60,8 @@ def main():
             assert identity == dict(id=name, role="ppd", protocol_version=PROTOCOL_VERSION, configuration_sha256=digest)
             receipt = dict(identity=identity, status=client.get("/status"), ready=desc["ready"],
                            executor="local", job=desc.get("job_id"), table=cfg.get("table_sha256"))
+            if "transport" in cfg:
+                receipt["transport"]=cfg["transport"]
             print(receipt)
             (directory/"ready.json").write_text(json.dumps(receipt, indent=2))
             return

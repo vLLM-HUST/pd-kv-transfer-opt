@@ -57,6 +57,10 @@ def metrics(rows):
 
 def audit(rows, events, meta):
     groups = defaultdict(lambda: defaultdict(list))
+    transport=meta["status"].get("transport","full")
+    assert transport=="full" or transport=="resident_suffix" and meta["mode"]=="pd"
+    [epoch]=[e for e in events if e["event"]=="begin"]
+    assert epoch.get("transport","full")==transport
     for e in events:
         assert e["event"] not in ("wire_error", "error")
         if e["event"] != "begin":
@@ -124,7 +128,14 @@ def audit(rows, events, meta):
             b, s, d, l = [single(what) for what in ("stage","send","recv","load")]
             assert b["inst"] == s["inst"] == "P"+str(a["lane"])
             assert d["inst"] == l["inst"] == "D"+str(a["lane"])
-            assert n*BYTES == s["size"] == b["size"] == d["size"]
+            if transport=="resident_suffix":
+                assert f["potential"]==f["D_apc"]
+                assert b["wire_start"]==f["D_apc"] and b["wire_end"]==n-1
+                wire_tokens=f["D_ext"]
+            else:
+                assert b.get("wire_start",0)==0 and b.get("wire_end",n)==n
+                wire_tokens=n
+            assert wire_tokens*BYTES == s["size"] == b["size"] == d["size"]
             assert b["ns"] <= single("pdone")["ns"] <= d["queued"] <= d["begin"] <= d["end"]
             assert d["end"] <= single("dto")["ns"] <= l["begin"]
             assert l["start"] == f["D_apc"] and l["end"] == n-1 and l["copied"] == f["D_ext"]

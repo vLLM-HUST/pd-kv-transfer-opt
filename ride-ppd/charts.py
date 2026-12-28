@@ -81,15 +81,116 @@ def interference(a):
     save(fig,a.dest/"interference.png")
 
 
+def share(a):
+    """Every ordinate is a real streamed token or a completed request."""
+    from capacity import token_stamps
+    from compare import accepted
+    from ride_ppd.evidence import read as events
+    from matplotlib.ticker import PercentFormatter
+    import bisect
+    primary="rerun1r" if (a.raw/"out/rerun1r001/times.u64.gz").exists() else "sg1r"
+    paths=[(primary+"000","PD · 整段传输","#265884","-"),
+           (primary+"001","Static PPD","#008870","-"),
+           ("sg1r002","Dynamic PPD","#C45A20",(0,(4,3))),
+           ("cutshare000","PD · 只传缺失部分","#77529C",(0,(2,2)))]
+    chosen=[(accepted(a.raw,p),label,col,ls) for p,label,col,ls in paths
+            if (accepted(a.raw,p)/"times.u64.gz").is_file()]
+    if len(chosen)<2:
+        return
+    fig,(ax,bx)=plt.subplots(1,2,figsize=(12.1,5.3),gridspec_kw={"width_ratios":[1.25,1]})
+    fig.subplots_adjust(left=.07,right=.98,bottom=.195,top=.723,wspace=.23)
+    fig.text(.015,.954,"ShareGPT 同一批请求何时完成",weight="bold",size=16)
+    lines=[]
+    reference=None
+    for folder,tag,c,ls in chosen:
+        requests,_,m=events(folder)
+        start=min(x["planned"] for x in requests if x["turn"]==1)
+        times=sorted(v for seq in token_stamps(folder).values() for v in seq)
+        latency=sorted((r["end"]-r["begin"])/1e9 for r in requests)
+        wall=(max(r["end"] for r in requests)-start)/1e9
+        identity=(len(times),m["sessions"],len(requests),m["qps"],m["seed"])
+        if reference is None:
+            reference=identity
+        assert reference==identity
+        points=range(0,len(times),50)
+        xx=[0]+[(times[k]-start)/1e9 for k in points]+[wall]
+        yy=[0]+[100*(k+1)/len(times) for k in points]+[100]
+        line,=ax.plot(xx,yy,color=c,linestyle=ls,lw=2.1,label=tag)
+        lines.append(line)
+        ax.scatter([wall],[100],color=c,s=21,edgecolors="white",lw=.3,zorder=4)
+        xx=[0]+latency+[max(95,latency[-1])]
+        yy=[0]+[100*(i+1)/len(latency) for i in range(len(latency))]+[100]
+        bx.step(xx,yy,color=c,where="post",linestyle=ls,lw=2)
+        bx.scatter([30],[100*bisect.bisect_right(latency,30)/len(latency)],color=c,s=27,
+                   edgecolors="white",lw=.6,zorder=4)
+    tokens,sessions,n,q,seed=reference
+    assert q==1
+    for p,title,xlabel in ((ax,"累计生成进度","从首条计划到达开始计时（秒）"),
+                          (bx,"在给定时间内完成的请求","单条请求从发出到结束（秒）")):
+        p.grid(axis="y",color="#DCE5EB",lw=.85)
+        p.set_title(title,loc="left",fontsize=12.5,pad=10)
+        p.set_ylim(0,105)
+        p.set_xlim(left=0)
+        p.set_xlabel(xlabel,labelpad=6)
+        p.yaxis.set_major_formatter(PercentFormatter(100))
+    bx.axvline(30,color="#778591",linestyle=":",lw=1.25,zorder=1)
+    bx.text(31,4,"30 秒",size=9,color="#576D7D")
+    fig.legend(handles=lines,loc="upper left",bbox_to_anchor=(.005,.916),ncol=4,
+               frameon=False,handlelength=3,columnspacing=1.9)
+    fig.text(.015,.028,f"{sessions} 个会话，{n} 条请求，每组输出 {tokens:,} 个 token。每秒 1 个新会话，所有 P→D 共享 1 Gbit/s。右图计入全部轮次。",size=10,color="#415E71")
+    save(fig,a.dest/"share.png")
+
+
+def cells(a):
+    from ride_ppd.review import RATES,REST
+    from matplotlib.patches import Rectangle,Patch
+    if not (a.data/"coverage.csv").exists():
+        return
+    rows=read(a.data,"coverage")
+    values={(r["context"],r["kind"],float(r["qps"])):r for r in rows}
+    assert len(values)==180
+    fig,axes=plt.subplots(1,2,figsize=(12.5,5.65))
+    fig.subplots_adjust(top=.725,left=.094,right=.99,bottom=.15,wspace=.29)
+    fig.text(.012,.944,"动态路由查询了哪些实测表项",weight="bold",size=16)
+    colors={"missing":"#EEF2F5","idle":"#C1D2DE","D":"#03796C","P":"#9E4F1F"}
+    for j,ctx in enumerate(("small","large")):
+        ax=axes[j]
+        ax.set_xlim(0,len(RATES))
+        ax.set_ylim(len(REST),0)
+        for y,kind in enumerate(REST):
+            for x,q in enumerate(RATES):
+                r=values[ctx,kind,q]
+                n=int(r["lookups"])
+                k=r["action"] if n else "idle" if int(r["measured"]) else "missing"
+                ax.add_patch(Rectangle((x,y),1,1,lw=1.5,edgecolor="white",facecolor=colors[k]))
+                if n:
+                    ax.text(x+.5,y+.5,str(n),ha="center",va="center",color="white",
+                            fontweight="bold",fontsize=10)
+        ax.set_xticks([k+.5 for k in range(10)],RATES)
+        ax.set_yticks([k+.5 for k in range(9)],[f"{n} / {y}" for n,y in REST.values()],fontsize=10)
+        ax.set_title(["历史 ≤ 512 token","历史 > 512 token"][j],loc="left",pad=9)
+        ax.set_xlabel("实测标定档位（QPS）")
+        ax.spines["bottom"].set_visible(False)
+    h=[Patch(fc=colors[k],label=t)for k,t in zip(colors,
+        ["未测","已测，未访问","命中后选 D","命中后选 P"])]
+    fig.legend(handles=h,loc="upper left",bbox_to_anchor=(.005,.913),frameon=False,
+               ncol=4,columnspacing=2,handlelength=1.5)
+    fig.text(.012,.017,"纵轴为标定时的新增输入 / 输出 token 数。格中数字为正式实验的实际查询次数。首轮固定在 P。",size=10,color="#415E71")
+    save(fig,a.dest/"lookup.png")
+
+
 def main():
     p=argparse.ArgumentParser()
     p.add_argument("--data",type=Path,default=BASE/"tables")
     p.add_argument("--dest",type=Path,default=BASE/"figures")
     p.add_argument("--font")
+    p.add_argument("--raw",type=Path,default=BASE/"raw")
     a=p.parse_args()
     a.dest.mkdir(exist_ok=True,parents=True)
     configure(a.font)
     interference(a)
+    share(a)
+    cells(a)
 
 
 if __name__=="__main__":
