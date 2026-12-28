@@ -1,0 +1,24 @@
+{
+  "workload": "small_tiny",
+  "qps": 4.0,
+  "seed": 29001,
+  "mode": "dynamic",
+  "arm": "test0r002",
+  "slo": 120,
+  "origin": 2693020792050261,
+  "sessions": 41,
+  "status": {
+    "arm": "test0r002",
+    "mode": "dynamic",
+    "inflight": 0,
+    "requests": 82,
+    "sessions": 41,
+    "errors": 0,
+    "entries": 50,
+    "decisions": {
+      "('first', False)": 41,
+      "('lookup', True)": 41
+    }
+  },
+  "planned_requests": 82
+}

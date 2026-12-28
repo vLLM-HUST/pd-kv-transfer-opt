@@ -29,7 +29,7 @@ pair,context,kind,qps,measured,score,action,PD,Static,planned_payload,reason,ant
 144,large,long_gen,12,0,,,,,88464162816,,0,0,0,0
 128,large,long_gen,16,0,,,,,143652814848,,0,0,0,0
 254,large,long_gen,20,0,,,,,152580390912,,0,0,0,0
-226,large,mid_bal,0.5,0,,,,,4152360960,,0,0,0,0
+226,large,mid_bal,0.5,1,0.9393579319613233,D,grid227,grid226,4152360960,needSynth,18,18,18,0
 20,large,mid_bal,1,1,0.9104535204818894,D,grid020,grid021,12457082880,,0,0,0,0
 232,large,mid_bal,2,0,,,,,16609443840,,0,0,0,0
 110,large,mid_bal,4,1,0.8023448511176337,D,grid111,grid110,35710304256,need1,19,38,19,19
@@ -114,9 +114,9 @@ pair,context,kind,qps,measured,score,action,PD,Static,planned_payload,reason,ant
 172,small,long_gen,2,1,0.9175299357518996,D,grid172,grid173,2032140288,need1,11,22,11,11
 350,small,long_gen,4,1,0.9141896731304266,D,grid351,grid350,3957325824,need1,27,54,27,27
 280,small,long_gen,6,0,,,,,6096420864,,0,0,0,0
-250,small,long_gen,8,0,,,,,8449425408,,0,0,0,0
-56,small,long_gen,10,0,,,,,10053746688,,0,0,0,0
-48,small,long_gen,12,0,,,,,11765022720,,0,0,0,0
+250,small,long_gen,8,1,0.8188052952294195,D,grid251,grid250,8449425408,needSynth,49,50,50,0
+56,small,long_gen,10,1,0.7585326316914589,D,grid056,grid057,10053746688,needSynth,33,35,35,0
+48,small,long_gen,12,1,0.7186117504093164,D,grid048,grid049,11765022720,needSynth,7,4,4,0
 248,small,long_gen,16,0,,,,,16257122304,,0,0,0,0
 188,small,long_gen,20,0,,,,,23102226432,,0,0,0,0
 58,small,mid_bal,0.5,0,,,,,754974720,,0,0,0,0
@@ -151,9 +151,9 @@ pair,context,kind,qps,measured,score,action,PD,Static,planned_payload,reason,ant
 290,small,short_gen,20,0,,,,,22888316928,,0,0,0,0
 264,small,small_bal,0.5,0,,,,,1358954496,,0,0,0,0
 202,small,small_bal,1,0,,,,,679477248,,0,0,0,0
-300,small,small_bal,2,1,0.8933089365963937,D,grid300,grid301,1811939328,need1,8,16,8,8
-240,small,small_bal,4,1,0.8984123157078692,D,grid240,grid241,3397386240,need1,8,16,8,8
-276,small,small_bal,6,0,,,,,8380219392,,0,0,0,0
+300,small,small_bal,2,1,0.8933089365963937,D,grid300,grid301,1811939328,need1+needSynth,10,18,10,8
+240,small,small_bal,4,1,0.8984123157078692,D,grid240,grid241,3397386240,need1+needSynth,17,25,17,8
+276,small,small_bal,6,1,0.7786296860894315,D,grid276,grid277,8380219392,needSynth,30,30,30,0
 82,small,small_bal,8,0,,,,,9059696640,,0,0,0,0
 92,small,small_bal,10,0,,,,,12570329088,,0,0,0,0
 200,small,small_bal,12,0,,,,,16307453952,,0,0,0,0

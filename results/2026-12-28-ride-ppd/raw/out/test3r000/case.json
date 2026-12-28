@@ -1,0 +1,24 @@
+{
+  "workload": "large_mid_bal",
+  "qps": 2.0,
+  "seed": 29004,
+  "mode": "pd",
+  "arm": "test3r000",
+  "slo": 120,
+  "origin": 2692303724281273,
+  "sessions": 18,
+  "status": {
+    "arm": "test3r000",
+    "mode": "pd",
+    "inflight": 0,
+    "requests": 36,
+    "sessions": 18,
+    "errors": 0,
+    "entries": 45,
+    "decisions": {
+      "('first', False)": 18,
+      "('pd', False)": 18
+    }
+  },
+  "planned_requests": 36
+}

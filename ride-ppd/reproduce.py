@@ -18,6 +18,7 @@ from check_sampling import check as sampled
 from capacity import assess
 from traffic import account, budget
 import details
+from completion import completion, gateway_groups, paired_cost
 from coverage_cells import audit as audit_cells
 from bounds import endpoint, outcome, deadlines
 from gateway_schedule import pairs as gateway_pairs
@@ -350,6 +351,7 @@ def run(a):
     if (raw/"out/gw059/done").exists():
         gateway=gateway_pairs(raw/"out")
         write_csv(a.dest/"gateway.csv",gateway)
+        write_csv(a.dest/"gateway_summary.csv",list(gateway_groups(gateway)))
         info["gateway_pairs"]=len(gateway)
     pilot=[measure(raw/f"out/pmini{i:03d}", timestamps=a.timestamps)for i in range(2)]
     contrasts(*pilot)
@@ -407,6 +409,25 @@ def run(a):
                 nominal_changes=sum(x["paper"]!=x["nominal"] for x in decisions if x["nominal"] is not None),
                 session_known=sum(x["session_only"] is not None for x in decisions),
                 session_changes=sum(x["paper"]!=x["session_only"] for x in decisions if x["session_only"] is not None))
+    # Count the post-fix ShareGPT triplet and the independent synthetic trials
+    # once. All individual measurements, including the early ShareGPT run,
+    # remain available above for the repeated-measurement audit.
+    updated=any(x["arm"].startswith("stable1r") for x in records)
+    def official(label):
+        return not (updated and label.startswith("sg1r"))
+    primary=[x for x in records if official(x["arm"])]
+    actual=[x for x in decisions if official(x["id"])]
+    assert len(actual)==sum(x["primary_lookups"] for x in coverage)
+    assert len(actual)==sum(x["t2_count"] for x in primary if x["mode"]=="dynamic")
+    info["primary"]=dict(runs=len(primary),requests=sum(x["requested"] for x in primary),
+                         measured_cells=sum(int(x["primary_lookups"]>0) for x in coverage),
+                         lookups=len(actual),routed_D=sum(x["local"] for x in actual),
+                         routed_P=sum(not x["local"] for x in actual),
+                         missing=sum(not x["measured"] and x["primary_lookups"]>0 for x in coverage),
+                         below512=sum(x["add"]<512 for x in actual),
+                         route_changes_with_512=sum(x["paper"]!=x["source"] for x in actual))
+    write_csv(a.dest/"primary_runs.csv",primary)
+    compared=primary.copy()
     if (raw/"out/cutkv/probe.json").exists():
         from resident_check import numerical, compare
         probes=numerical(raw)
@@ -420,8 +441,11 @@ def run(a):
         for x in diagnostic["resident_runs"]:
             _,facts,case=measure(raw/"out"/x["arm"],timestamps=a.timestamps)
             traces.extend(details.requests(facts,case))
+        compared.extend(diagnostic["resident_runs"])
         info["resident_probes"]=len(probes)
         info["resident_runs"]=len(diagnostic["resident_runs"])
+    write_csv(a.dest/"session_end.csv",list(completion(raw,compared)))
+    write_csv(a.dest/"transport_effect.csv",list(paired_cost(compared)))
     write_csv(a.dest/"work_by_turn.csv",turns)
     write_csv(a.dest/"by_request.csv",traces)
     write_csv(a.dest/"followup_latency.csv",list(details.by_arm(traces)))

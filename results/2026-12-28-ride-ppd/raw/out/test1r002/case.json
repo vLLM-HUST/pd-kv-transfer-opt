@@ -1,0 +1,24 @@
+{
+  "workload": "small_long_gen",
+  "qps": 8.0,
+  "seed": 29002,
+  "mode": "pd",
+  "arm": "test1r002",
+  "slo": 120,
+  "origin": 2693081227030162,
+  "sessions": 89,
+  "status": {
+    "arm": "test1r002",
+    "mode": "pd",
+    "inflight": 0,
+    "requests": 178,
+    "sessions": 89,
+    "errors": 0,
+    "entries": 50,
+    "decisions": {
+      "('first', False)": 89,
+      "('pd', False)": 89
+    }
+  },
+  "planned_requests": 178
+}

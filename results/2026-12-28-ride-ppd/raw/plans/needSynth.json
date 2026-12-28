@@ -1,0 +1,90 @@
+{
+  "sources": [
+    "test0r",
+    "test1r",
+    "test3r"
+  ],
+  "failed": [],
+  "needed": [
+    48,
+    56,
+    226,
+    240,
+    250,
+    276,
+    300
+  ],
+  "additional": [
+    48,
+    56,
+    226,
+    250,
+    276
+  ],
+  "cells": [
+    {
+      "key": [
+        "large",
+        "mid_bal",
+        0.5
+      ],
+      "requests": 18,
+      "pair": 226
+    },
+    {
+      "key": [
+        "small",
+        "long_gen",
+        8
+      ],
+      "requests": 49,
+      "pair": 250
+    },
+    {
+      "key": [
+        "small",
+        "long_gen",
+        10
+      ],
+      "requests": 33,
+      "pair": 56
+    },
+    {
+      "key": [
+        "small",
+        "long_gen",
+        12
+      ],
+      "requests": 7,
+      "pair": 48
+    },
+    {
+      "key": [
+        "small",
+        "small_bal",
+        2
+      ],
+      "requests": 2,
+      "pair": 300
+    },
+    {
+      "key": [
+        "small",
+        "small_bal",
+        4
+      ],
+      "requests": 9,
+      "pair": 240
+    },
+    {
+      "key": [
+        "small",
+        "small_bal",
+        6
+      ],
+      "requests": 30,
+      "pair": 276
+    }
+  ],
+  "bytes": 42800775168
+}
