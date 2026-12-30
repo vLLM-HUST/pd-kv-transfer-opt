@@ -105,6 +105,36 @@ def queue():
     fig.text(.042,.027,'首测轨迹。每秒初取样待发送字节，排除已经开始发送的请求。C、D 接近零，E 无跨端传输。',fontsize=9.8,color='#42596c')
     save(fig,'queue.png')
 
+def pauses():
+    rows=read('requests.csv.gz')
+    if not any(r['arm']=='W2F1' for r in rows):return
+    fig,axes=pt.subplots(1,2,figsize=(12,5.9))
+    fig.subplots_adjust(left=.085,right=.97,bottom=.21,top=.706,wspace=.22)
+    fig.text(.042,.91,'W2  ·  谁在等待下一枚 token？',fontsize=19,weight='bold')
+    fig.text(.042,.845,'取每条请求最长的一次输出间隔。曲线越靠左，生成过程中遇到的最长停顿越短。',fontsize=10.8)
+    palette={**colors,'F':'#34485B'}
+    order='CEDF'
+    labels={'C':names[2],'D':names[3],'E':names[4],'F':'F   同 D 的生成位置，全本地'}
+    fig.legend(handles=[Line2D([0],[0],color=palette[s],lw=2.7,ls='--' if s=='F' else '-',
+                              label=labels[s]) for s in order],loc='upper left',bbox_to_anchor=(.035,.83),
+               ncol=4,frameon=False,columnspacing=1.7)
+    for ax,key,title in zip(axes,['other','long'],['短输入会话','长输入会话']):
+        for code in order:
+            samples=sorted(float(r['max_gap_ms']) for r in rows if r['arm']=='W2'+code+'1'
+                           and r['cohort']==key and int(r['out'])>1)
+            n=len(samples)
+            ax.step([0]+samples+[540],[0]+[j*100/n for j in range(1,n+1)]+[100],
+                    lw=1.95,where='post',color=palette[code],ls='--' if code=='F' else '-')
+        ax.set_title(f'{title}  ·  {n} 条请求',loc='left',fontsize=11.5,pad=7,weight='bold')
+        ax.grid(axis='y',color='#dce3e9')
+        ax.set_xlim(0,515)
+        ax.set_ylim(-2,103)
+        ax.set_yticks([0,25,50,75,100],['0','25%','50%','75%','100%'])
+        ax.set_xlabel('最长相邻输出间隔（毫秒）',labelpad=4)
+    fig.text(.042,.045,'纵轴为最长间隔不超过给定时长的请求占比。图中采用首测，排除只生成 1 个 token 的请求。',fontsize=10,color='#42596c')
+    save(fig,'pauses.png')
+
 if __name__=='__main__':
     performance()
     queue()
+    pauses()

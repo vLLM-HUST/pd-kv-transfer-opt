@@ -46,9 +46,16 @@ def index(ev):
     return out
 
 
+def effective_mode(meta):
+    if meta.get('diagnostic')=='fixed-local':
+        assert meta['arm'].startswith('W2F') and meta['mode']==meta['status']['mode']=='probe'
+        return 'F'
+    return meta['mode']
+
+
 def verify(rows,ev,meta,times=None):
     arm=meta['arm']
-    mode=meta['mode']
+    mode=effective_mode(meta)
     formal=mode!='probe'
     assert rows and {r['id'] for r in rows}=={e['rid'] for e in ev if e['event']=='route'}
     assert len(rows)==len({r['id'] for r in rows})==meta['status']['requests']
@@ -109,7 +116,7 @@ def verify(rows,ev,meta,times=None):
             rr[i]=row
             assert act["long"]==plan['long']
             expect=mode=='A' or (k==1 and (mode=='B' or (mode in ('C','D') and not plan['long'])))
-            required=instances[al[i]] if mode=='E' else ('P' if mode=='D' and plan['long'] else 'D')+str(plan['lane'])
+            required=instances[al[i]] if mode=='E' else ('P' if mode in ('D','F') and plan['long'] else 'D')+str(plan['lane'])
             assert wire==expect and dest==required and act['lane']==int(dest[-1]),(rid,act,required)
         need={dest,prod} if wire else {dest}
         assert len(es['finish'])==len(need) and {x['inst'] for x in es['finish']}==need,(rid,es['finish'])

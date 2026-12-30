@@ -17,7 +17,12 @@ from verify import verify
 async def run(cli,arm):
     workload,mode=arm[:2],arm[2]
     plan,proof=generate(ROOT,workload)
-    case=await begin(cli,arm,mode)
+    # Diagnostic F exercises the deployed controller's explicit sticky routes.
+    # No editing controller/engine code or switching audit mode between arms.
+    fixed=mode=='F'
+    if fixed:assert workload=='W2'
+    case=await begin(cli,arm,'probe' if fixed else mode)
+    if fixed:case[2]['diagnostic']='fixed-local'
     origin=case[2]["origin"]
     rows=[]
     ts={}
@@ -26,10 +31,14 @@ async def run(cli,arm):
         release=origin+at
         await asyncio.sleep(max(0.,(release-now())/1e9))
         history=[]
+        flags={}
+        if fixed:
+            lane=proof[i]['lane']+(2 if proof[i]['long'] else 0)
+            flags=dict(lane=lane,local=True,audit=False)
         for k,(delta,y) in enumerate(turns,1):
             rid=f"{arm}-{i}-{k}"
             row,tokens,times,_=await submit(cli,arm,rid,sid,k,history,delta,y,42+i*1009+k,
-                                           timeout=1800,planned=release if k==1 else None)
+                                           timeout=1800,planned=release if k==1 else None,**flags)
             assert row["ok"] and row["out"]==y
             rows.append(dict(row,session=i))
             ts[rid]=array("Q",times)
@@ -54,7 +63,7 @@ async def main(arms):
             if (ROOT/'pause').exists():
                 print("Pause requested",a)
                 break
-            assert a[:2] in ("W1","W2") and a[2] in "ABCDE" and a[3:].isdigit()
+            assert a[:2] in ("W1","W2") and a[2] in "ABCDEF" and a[3:].isdigit()
             print("START",a,time.strftime("%H:%M:%S",time.gmtime()),flush=True)
             await run(cli,a)
 

@@ -4,7 +4,7 @@
 
 ## 复算已有实验
 
-在仓库根目录运行，保留上一批的 `raw/out/stable1r000`。Python 3.11+，小端，启用断言。表格分析只用标准库，图表另需 matplotlib。
+在仓库根目录运行，保留上一批的 `raw/out/stable1r000`。建议 Python 3.11+，小端，启用断言。表格分析只用标准库，图表另需 matplotlib。
 
 ```bash
 python -B exp1-flex/analyze.py
@@ -53,6 +53,8 @@ PY
 python -Bu campaign.py W2B1 W2C1 W2D1 W2E1
 python -Bu campaign.py W2A1 W1A1 W1B1 W1C1 W1D1 W1E1
 python -Bu campaign.py W2D2 W2C2 W1D2 W1C2
+python -Bu campaign.py W1E2
+python -Bu campaign.py W2F1
 python -B manage.py stop exp1
 python -B services.py stop manager P0 P1 D0 D1
 ```
@@ -62,3 +64,13 @@ python -B services.py stop manager P0 P1 D0 D1
 `connector.py` 以原生 HBM 命中为准。按完整历史块预先发送增量，D 分配页后若发现历史丢失，由 `recovery.py` 在已分配的位置仅补发缺口。诊断用独立 D 命名空间模拟该情况。若实际命中超出计划范围或出现抢占，该轮中止。跨轮可命中的完整块止于上一轮已经前向计算的最后位置。末个采样结果还未进入 KV。两个 P 使用相同的共享文件时钟和每次 256 KiB 的发送配额。正常运行仅保存本次传输所需的临时内存，跨轮缓存只在 HBM。
 
 原始目录按 `exp1-flex-1230` 归档到原 CPU 工作区。保留 `private/`、`out/`、部署回执、复算代码和报告。以二进制复制并用 SHA-256 逐文件核验。公共归档只收录 `out/` 和核验后的配置及回执。勿复制 RPC 密钥、完整服务日志、语料或模型。
+
+
+为区分会话分配和跨端执行，W2F1 只做一次位置匹配诊断。控制器保持原样，客户端通过已部署的 probe 模式显式指定 D 组的生成实例，所有请求走本地路径，audit 关闭。正常采样、预算、计时和校验与正式组相同。原始事件中的模式仍为 probe，case.json 另记 diagnostic=fixed-local。分析时检验每条请求的生成位置与 D 组一致，并确认全程没有网络载荷。这一对照只改变短会话的首轮执行路径。
+
+
+## 版本及复测
+
+主实验和 C、D、E 的复测使用 `d1980b4` 的驱动，组内仅等待所有校验通过才启动下一组。为匹配生成位置，W2F1 另放了当前版 `campaign.py` 和 `verify.py`。两版对 A–E 执行相同的操作。工作进程、控制器与传输实现全程保持不变，分析时对照平台回执复核这些源文件摘要。图表以固定首测为主，同时标出独立重放的结果。
+
+`interruptions.csv` 按会话类型统计每条请求内相邻输出的最大间隔。第一个输出由 Prefill 产生，之后每个调度步骤只生成一个 token，故可把第 j 个 Decode 步骤与第 j 到 j+1 个输出之间的间隔对齐。same_step 指同一实例的同一步还处理了 W2 人工扩展会话的首轮。客户端时间还包含主机、排队与流式返回的影响。按输出序号关联不等于把整个间隔都归给设备计算。
