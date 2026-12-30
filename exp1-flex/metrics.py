@@ -101,6 +101,8 @@ def system(meta,q,summary):
                last_session=end['session'],last_dest=end['dest'],last_cohort=end['cohort'],
                final_arrival_s=meta['plan'][-1]['arrival']/1e9,launch_lag_max_ms=max(x['lag_ms'] for x in first),
                follow_gap_max_ms=max(x['lag_ms'] for x in follow),decision_us=avg([x['ctrl_us'] for x in q]))
+    first_window=summary['seconds']-meta['plan'][0]['arrival']/1e9
+    total.update(first_release_seconds=first_window,first_release_throughput=total['out']/first_window)
     return total,groups
 
 def devices(meta,events,place,seconds):

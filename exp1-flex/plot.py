@@ -56,6 +56,7 @@ def performance():
                 ax.xaxis.set_major_locator(MaxNLocator(5))
             ax.tick_params(axis='x',labelsize=9,pad=6)
             ax.set_ylim(4.53,-.55)
+            ax.tick_params(axis='y',pad=10)
             ax.set_yticks(list(range(5)),names if not j else ['']*5)
             ax.grid(axis='x',color='#dae1e8',lw=.7)
             if j==0:
@@ -70,7 +71,7 @@ def performance():
                 if rep in data:
                     x=float(data[rep][key])
                     ax.plot([x,x],[k-.357,k+.357],lw=1.8,color='#162a39')
-                ax.annotate(format(val,fmt),(val,k),xytext=(7,0),textcoords='offset points',va='center',fontsize=10)
+                ax.annotate(format(val,fmt),(max(val,x) if rep in data else val,k),xytext=(7,0),textcoords='offset points',va='center',fontsize=10)
     fig.text(.031,.028,'首字延迟用对数刻度。TPOT 对有第二个输出的 451 条请求等权平均。吞吐包含到达间隔及末尾排空时间。',fontsize=10,color='#42596c')
     save(fig,'comparison.png')
 
@@ -100,7 +101,7 @@ def queue():
         b.step([0]+ends,list(range(101)),where='post',color=colors[s],lw=1.9 if s!='E' else 1.35,alpha=.91)
     b.set_xlabel('从计划起点开始的时间（秒）',labelpad=6)
     b.set_xlim(left=0)
-    a.set_ylim(bottom=-.12)
+    a.set_ylim(-.12,8.75)
     fig.text(.042,.027,'首测轨迹。每秒初取样待发送字节，排除已经开始发送的请求。C、D 接近零，E 无跨端传输。',fontsize=9.8,color='#42596c')
     save(fig,'queue.png')
 

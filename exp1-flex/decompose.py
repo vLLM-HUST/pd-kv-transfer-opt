@@ -1,5 +1,5 @@
 """Where did the finite replay end? Follow the last sessions and match batch sizes."""
-from statistics import mean
+from collections import defaultdict
 from network import avg, qtile
 
 def sessions(meta,requests):
@@ -41,4 +41,41 @@ def overlap(meta,events,requests,batches):
                 pf_tokens=sum(e['nt'] for e in selected),pf_peak=max(e['nt'] for e in selected),
                 matched=len(matched),matched_mix_ms=avg([e['ms'] for e,_ in matched]),
                 matched_pure_ms=avg([p for _,p in matched]),mix_ms_p95=qtile([e['ms'] for e in selected],.95)))
+    return out
+
+
+def interruptions(meta,events,requests,times):
+    # A worker decodes exactly one token per listed request and step. In worker
+    # order, step j corresponds to output j+2 (the first came from Prefill).
+    # Match by ordinal, not by where an asynchronous host callback happened.
+    owner={r['id']:r for r in requests}
+    incoming={r['id'] for r in requests
+              if r['turn']==1 and 'extension' in meta['plan'][r['session']]}
+    by_id=defaultdict(list)
+    for e in sorted((x for x in events if x['event']=='batch'),key=lambda x:x['schedule']):
+        extended=bool(incoming.intersection(e['pf']))
+        for rid in e['dec']:
+            assert e['inst']==owner[rid]['dest']
+            j=len(by_id[rid])
+            delay=(times[rid][j+1]-times[rid][j])/1e6
+            by_id[rid].append((extended,delay))
+    out=[]
+    for group in ('all','long','other'):
+        rows=[x for x in requests if group in ('all',x['cohort'])]
+        assert all(len(by_id[r['id']])==r['out']-1 for r in rows)
+        seq=[by_id[x['id']] for x in rows if x['out']>1]
+        worst=[max(g for _,g in line) for line in seq]
+        assert worst==[x['max_gap_ms'] for x in rows if x['out']>1]
+        ex=[g for line in seq for ext,g in line if ext]
+        other=[g for line in seq for ext,g in line if not ext]
+        item=dict(arm=meta['arm'],cohort=group,requests=len(rows),with_gap=len(seq),
+                  peak_p50_ms=qtile(worst,.5),peak_p95_ms=qtile(worst,.95),peak_p99_ms=qtile(worst,.99),
+                  co_scheduled_requests=sum(any(k for k,_ in line) for line in seq),
+                  same_step_gaps=len(ex),same_step_median_ms=qtile(ex,.5),
+                  other_gaps=len(other),other_median_ms=qtile(other,.5))
+        for limit in (100,200,300,400):
+            item['requests_above_'+str(limit)]=sum(g>limit for g in worst)
+            item['same_step_above_'+str(limit)]=sum(g>limit for g in ex)
+            item['other_above_'+str(limit)]=sum(g>limit for g in other)
+        out.append(item)
     return out
