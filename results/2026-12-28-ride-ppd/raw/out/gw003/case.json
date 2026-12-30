@@ -1,0 +1,20 @@
+{
+  "n": 20,
+  "repeat": 0,
+  "case": "base",
+  "count": 1,
+  "arm": "gw003",
+  "launch": 2693740679693858,
+  "arrival": "overlap",
+  "status": {
+    "arm": "gw003",
+    "mode": "probe",
+    "transport": "resident_suffix",
+    "inflight": 0,
+    "requests": 0,
+    "sessions": 0,
+    "errors": 0,
+    "entries": 0,
+    "decisions": {}
+  }
+}

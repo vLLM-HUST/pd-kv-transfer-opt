@@ -1,0 +1,9 @@
+left,right,total,identical,same_first,mean_lcp,median_lcp,min_lcp,max_lcp
+solo,repeat,16,16,16,128,128.0,128,128
+solo,batch,16,4,16,72.5625,57.0,7,128
+batch,batch2,16,16,16,128,128.0,128,128
+batch,other_seed,16,0,13,2.4375,1.0,0,7
+solo,wire,16,4,16,64.0625,48.5,4,128
+wire,wire2,16,16,16,128,128.0,128,128
+greedy,greedy_batch,16,6,16,79.75,83.0,17,128
+greedy,greedy_wire,16,6,16,71.6875,67.0,8,128

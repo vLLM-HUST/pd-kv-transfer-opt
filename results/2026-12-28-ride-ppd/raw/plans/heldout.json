@@ -1,0 +1,250 @@
+[
+  {
+    "stage": "primary",
+    "prefix": "sg1r",
+    "params": {
+      "workload": "share",
+      "qps": 1,
+      "seed": 42,
+      "offset": 0,
+      "count": 100
+    },
+    "modes": [
+      "pd",
+      "static",
+      "dynamic"
+    ]
+  },
+  {
+    "stage": "primary",
+    "prefix": "sg4r",
+    "params": {
+      "workload": "share",
+      "qps": 4,
+      "seed": 42,
+      "offset": 0,
+      "count": 100
+    },
+    "modes": [
+      "static",
+      "dynamic",
+      "pd"
+    ]
+  },
+  {
+    "stage": "primary",
+    "prefix": "sg20r",
+    "params": {
+      "workload": "share",
+      "qps": 20,
+      "seed": 42,
+      "offset": 0,
+      "count": 100
+    },
+    "modes": [
+      "dynamic",
+      "pd",
+      "static"
+    ]
+  },
+  {
+    "stage": "synthetic",
+    "prefix": "test0r",
+    "params": {
+      "workload": "small_tiny",
+      "qps": 4,
+      "seed": 29001
+    },
+    "modes": [
+      "pd",
+      "static",
+      "dynamic"
+    ]
+  },
+  {
+    "stage": "synthetic",
+    "prefix": "test1r",
+    "params": {
+      "workload": "small_long_gen",
+      "qps": 8,
+      "seed": 29002
+    },
+    "modes": [
+      "static",
+      "dynamic",
+      "pd"
+    ]
+  },
+  {
+    "stage": "synthetic",
+    "prefix": "test2r",
+    "params": {
+      "workload": "large_huge_paste",
+      "qps": 1,
+      "seed": 29003
+    },
+    "modes": [
+      "dynamic",
+      "pd",
+      "static"
+    ]
+  },
+  {
+    "stage": "synthetic",
+    "prefix": "test3r",
+    "params": {
+      "workload": "large_mid_bal",
+      "qps": 2,
+      "seed": 29004
+    },
+    "modes": [
+      "pd",
+      "static",
+      "dynamic"
+    ]
+  },
+  {
+    "stage": "rates",
+    "prefix": "sg2r",
+    "params": {
+      "workload": "share",
+      "qps": 2,
+      "seed": 42,
+      "offset": 0,
+      "count": 100
+    },
+    "modes": [
+      "static",
+      "dynamic",
+      "pd"
+    ]
+  },
+  {
+    "stage": "rates",
+    "prefix": "sg6r",
+    "params": {
+      "workload": "share",
+      "qps": 6,
+      "seed": 42,
+      "offset": 0,
+      "count": 100
+    },
+    "modes": [
+      "dynamic",
+      "pd",
+      "static"
+    ]
+  },
+  {
+    "stage": "rates",
+    "prefix": "sg8r",
+    "params": {
+      "workload": "share",
+      "qps": 8,
+      "seed": 42,
+      "offset": 0,
+      "count": 100
+    },
+    "modes": [
+      "pd",
+      "static",
+      "dynamic"
+    ]
+  },
+  {
+    "stage": "rates",
+    "prefix": "sg10r",
+    "params": {
+      "workload": "share",
+      "qps": 10,
+      "seed": 42,
+      "offset": 0,
+      "count": 100
+    },
+    "modes": [
+      "static",
+      "dynamic",
+      "pd"
+    ]
+  },
+  {
+    "stage": "rates",
+    "prefix": "sg12r",
+    "params": {
+      "workload": "share",
+      "qps": 12,
+      "seed": 42,
+      "offset": 0,
+      "count": 100
+    },
+    "modes": [
+      "dynamic",
+      "pd",
+      "static"
+    ]
+  },
+  {
+    "stage": "rates",
+    "prefix": "sg16r",
+    "params": {
+      "workload": "share",
+      "qps": 16,
+      "seed": 42,
+      "offset": 0,
+      "count": 100
+    },
+    "modes": [
+      "pd",
+      "static",
+      "dynamic"
+    ]
+  },
+  {
+    "stage": "replicate",
+    "prefix": "repeat4r",
+    "params": {
+      "workload": "share",
+      "qps": 4,
+      "seed": 43,
+      "offset": 100,
+      "count": 100
+    },
+    "modes": [
+      "dynamic",
+      "pd",
+      "static"
+    ]
+  },
+  {
+    "stage": "replicate",
+    "prefix": "repeat20r",
+    "params": {
+      "workload": "share",
+      "qps": 20,
+      "seed": 43,
+      "offset": 100,
+      "count": 100
+    },
+    "modes": [
+      "pd",
+      "static",
+      "dynamic"
+    ]
+  },
+  {
+    "stage": "replicate",
+    "prefix": "repeat1r",
+    "params": {
+      "workload": "share",
+      "qps": 1,
+      "seed": 43,
+      "offset": 100,
+      "count": 100
+    },
+    "modes": [
+      "static",
+      "dynamic",
+      "pd"
+    ]
+  }
+]

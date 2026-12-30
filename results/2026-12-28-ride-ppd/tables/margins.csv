@@ -1,0 +1,4 @@
+left,right,diverged,same_first,lowest_prefix,missing,tie_on_either_side,worst_rank,median_gap,max_gap,max_first_abs_logp,same_as_no_logprobs
+solo,batch,10,16,17,0,10,3,0.0625,0.25,0.15545833110809326,16
+solo,wire,10,16,8,0,10,2,0.06249997019767761,0.25,0.06967663764953613,16
+batch,wire,11,16,8,0,10,3,0.125,0.25,0.08578169345855713,16

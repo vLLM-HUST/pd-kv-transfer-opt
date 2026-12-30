@@ -1,0 +1,9 @@
+arm,mode,workload,qps,threshold_sec,requests,ontime,ontime_pct,passes95,late_ttft,t1_late,t2_late,t2_ontime_pct,longest_ms,complete_sessions,sessions
+cutpaste000,pd,large_huge_paste,1.0,10,30,15,50.0,False,8,15,0,100.0,47967.796402,0,15
+cutpaste000,pd,large_huge_paste,1.0,30,30,15,50.0,False,0,15,0,100.0,47967.796402,0,15
+cutpaste000,pd,large_huge_paste,1.0,120,30,30,100.0,True,0,0,0,100.0,47967.796402,15,15
+cutpaste000,pd,large_huge_paste,1.0,1800,30,30,100.0,True,0,0,0,100.0,47967.796402,15,15
+cutshare000,pd,share,1.0,10,452,234,51.769911504424776,False,0,39,179,49.14772727272727,34647.498106,17,100
+cutshare000,pd,share,1.0,30,452,447,98.89380530973452,True,0,1,4,98.86363636363636,34647.498106,95,100
+cutshare000,pd,share,1.0,180,452,452,100.0,True,0,0,0,100.0,34647.498106,100,100
+cutshare000,pd,share,1.0,1800,452,452,100.0,True,0,0,0,100.0,34647.498106,100,100

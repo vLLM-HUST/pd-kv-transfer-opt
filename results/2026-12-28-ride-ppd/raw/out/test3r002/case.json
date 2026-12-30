@@ -1,0 +1,24 @@
+{
+  "workload": "large_mid_bal",
+  "qps": 2.0,
+  "seed": 29004,
+  "mode": "dynamic",
+  "arm": "test3r002",
+  "slo": 120,
+  "origin": 2693157119588508,
+  "sessions": 18,
+  "status": {
+    "arm": "test3r002",
+    "mode": "dynamic",
+    "inflight": 0,
+    "requests": 36,
+    "sessions": 18,
+    "errors": 0,
+    "entries": 50,
+    "decisions": {
+      "('first', False)": 18,
+      "('lookup', True)": 18
+    }
+  },
+  "planned_requests": 36
+}

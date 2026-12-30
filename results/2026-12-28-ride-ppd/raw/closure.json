@@ -1,0 +1,13 @@
+{
+  "manager_stopped": true,
+  "controller_stopped": true,
+  "services": [
+    "P0",
+    "P1",
+    "D0",
+    "D1"
+  ],
+  "free_devices": 4,
+  "closed_endpoints": 10,
+  "system_rate_modified": false
+}

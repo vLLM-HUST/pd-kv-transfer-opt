@@ -1,0 +1,22 @@
+{
+  "identity": {
+    "role": "ppd",
+    "id": "ppd-real1",
+    "protocol_version": "1",
+    "configuration_sha256": "6cbab00ea68a02d83cc1f3bf07eb8eb3aef8b569681f73cd965d73b0a12a6482"
+  },
+  "status": {
+    "arm": "none",
+    "mode": "pd",
+    "inflight": 0,
+    "requests": 0,
+    "sessions": 0,
+    "errors": 0,
+    "entries": 45,
+    "decisions": {}
+  },
+  "ready": true,
+  "executor": "local",
+  "job": "ride-controller-ppd-18f004a43cb847fd82f317779873ea59-6d6e0056",
+  "table": "a180227951bb1abc5de46c7d399eea0622964c2c0d1b9a3f4b7a403d91e73d81"
+}

@@ -1,0 +1,17 @@
+{
+  "arm": "grid218",
+  "accepted": false,
+  "requests": 34,
+  "rid": "grid218-12-2",
+  "reason": "ClientConnectionResetError",
+  "out": 1024,
+  "client_end": 2687479480475556,
+  "controller_end": 2687479481853082,
+  "failure_at": 2687479482176116,
+  "hashes": {
+    "events.jsonl.gz": "210215da176484ec42a49c2ccae29f0ca454c2664211ab9d6b736d0bc5698335",
+    "requests.jsonl.gz": "552791a401e706fcb0e1473526cff1350d2b29e2aa1979f47c2df39746d5bbde",
+    "case.json": "596e0cf198042e086993684bb7a64909cdd904bdbef0db8c658ba6518a579503",
+    "times.u64.gz": "f107f8ce9c38f34d7e51d9451b6f531ebf86d0a68deb3ceaae738c1b2ce93b40"
+  }
+}

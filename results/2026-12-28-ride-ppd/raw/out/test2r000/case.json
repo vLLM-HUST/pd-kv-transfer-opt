@@ -1,0 +1,24 @@
+{
+  "workload": "large_huge_paste",
+  "qps": 1.0,
+  "seed": 29003,
+  "mode": "dynamic",
+  "arm": "test2r000",
+  "slo": 120,
+  "origin": 2683922499817873,
+  "sessions": 15,
+  "status": {
+    "arm": "test2r000",
+    "mode": "dynamic",
+    "inflight": 0,
+    "requests": 30,
+    "sessions": 15,
+    "errors": 0,
+    "entries": 2,
+    "decisions": {
+      "('first', False)": 15,
+      "('lookup', True)": 15
+    }
+  },
+  "planned_requests": 30
+}

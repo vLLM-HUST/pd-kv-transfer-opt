@@ -1,0 +1,38 @@
+{
+  "n": 200,
+  "repeat": 1,
+  "case": "full",
+  "count": 1,
+  "arm": "joint004",
+  "launch": 2674932500608804,
+  "arrival": "joint",
+  "status": {
+    "arm": "joint004",
+    "mode": "probe",
+    "inflight": 0,
+    "requests": 202,
+    "sessions": 202,
+    "errors": 0,
+    "entries": 0,
+    "decisions": {
+      "('diagnostic', True)": 202
+    }
+  },
+  "decode": {
+    "count": 200,
+    "avg_ttft_ms": 943.618489265,
+    "avg_tpot_ms": 102.68564460174603,
+    "avg_e2e_ms": 7412.814099175,
+    "p99_ttft_ms": 1280.2400267599999,
+    "p99_tpot_ms": 107.55863368095237,
+    "p99_e2e_ms": 7534.11574741,
+    "p99_worst_gap_ms": 282.288654
+  },
+  "steps": [
+    [
+      1024,
+      87
+    ]
+  ],
+  "worst_ms": 204.044573295
+}

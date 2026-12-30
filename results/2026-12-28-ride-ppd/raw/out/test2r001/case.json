@@ -1,0 +1,24 @@
+{
+  "workload": "large_huge_paste",
+  "qps": 1.0,
+  "seed": 29003,
+  "mode": "pd",
+  "arm": "test2r001",
+  "slo": 120,
+  "origin": 2683981902667876,
+  "sessions": 15,
+  "status": {
+    "arm": "test2r001",
+    "mode": "pd",
+    "inflight": 0,
+    "requests": 30,
+    "sessions": 15,
+    "errors": 0,
+    "entries": 2,
+    "decisions": {
+      "('first', False)": 15,
+      "('pd', False)": 15
+    }
+  },
+  "planned_requests": 30
+}

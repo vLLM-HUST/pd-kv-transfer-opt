@@ -1,0 +1,49 @@
+{
+  "config": "2P_2D",
+  "workload": "large_huge_paste",
+  "qps": 1,
+  "turn1": {
+    "count": 8,
+    "avg_ttft_ms": 5004.7749805,
+    "avg_tpot_ms": 29.24181588184262,
+    "avg_e2e_ms": 34919.152627625,
+    "p99_ttft_ms": 6755.673017499999,
+    "p99_tpot_ms": 29.887977014652982,
+    "p99_e2e_ms": 37331.07350349,
+    "p99_worst_gap_ms": 86.1147226
+  },
+  "turn2": {
+    "count": 8,
+    "avg_ttft_ms": 17447.750436125,
+    "avg_tpot_ms": 26.948044286290322,
+    "avg_e2e_ms": 18283.139809,
+    "p99_ttft_ms": 27056.301053339997,
+    "p99_tpot_ms": 27.054522203548387,
+    "p99_e2e_ms": 27894.99124165,
+    "p99_worst_gap_ms": 30.792169339999997
+  },
+  "average": {
+    "count": 16,
+    "avg_ttft_ms": 11226.262708312499,
+    "avg_tpot_ms": 28.094930084066473,
+    "avg_e2e_ms": 26601.1462183125,
+    "p99_ttft_ms": 26787.628722299996,
+    "p99_tpot_ms": 29.88482211783969,
+    "p99_e2e_ms": 37319.050688049996,
+    "p99_worst_gap_ms": 86.114657
+  },
+  "duration_sec": 71.789695023,
+  "output": 8448,
+  "throughput": {
+    "tokens_per_sec": 117.67705653706187,
+    "requests_per_sec": 0.22287321313837477
+  },
+  "success_rate": 1.0,
+  "completed": 16,
+  "late": 0,
+  "size": 6442450944,
+  "active_Gbps": 0.9966541343878023,
+  "active_sec": 51.712631066,
+  "local": 0,
+  "p99_release_ms": 1.96093166
+}

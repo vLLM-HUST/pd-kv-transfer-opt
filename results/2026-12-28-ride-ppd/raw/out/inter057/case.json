@@ -1,0 +1,21 @@
+{
+  "n": 200,
+  "repeat": 4,
+  "case": "equal_total",
+  "count": 1,
+  "arm": "inter057",
+  "launch": 2674874219144577,
+  "arrival": "overlap",
+  "status": {
+    "arm": "inter057",
+    "mode": "probe",
+    "inflight": 0,
+    "requests": 202,
+    "sessions": 202,
+    "errors": 0,
+    "entries": 0,
+    "decisions": {
+      "('diagnostic', True)": 202
+    }
+  }
+}

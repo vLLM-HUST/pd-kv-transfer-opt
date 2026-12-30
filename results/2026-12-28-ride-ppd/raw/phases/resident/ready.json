@@ -1,0 +1,24 @@
+{
+  "identity": {
+    "role": "ppd",
+    "id": "ppd-resident",
+    "protocol_version": "1",
+    "configuration_sha256": "a50e4b828f55662dd875dc0df1fd2e85f3a6288dc0dd1f38f541b0c3c1a93291"
+  },
+  "status": {
+    "arm": "none",
+    "mode": "pd",
+    "transport": "resident_suffix",
+    "inflight": 0,
+    "requests": 0,
+    "sessions": 0,
+    "errors": 0,
+    "entries": 0,
+    "decisions": {}
+  },
+  "ready": true,
+  "executor": "local",
+  "job": "ride-controller-ppd-18f004a43cb847fd82f317779873ea59-7ac90df0",
+  "table": null,
+  "transport": "resident_suffix"
+}

@@ -1,0 +1,26 @@
+{
+  "cell": 142,
+  "workload": "small_very_long_gen",
+  "qps": 4,
+  "seed": 1693437849,
+  "empty": [],
+  "mode": "pd",
+  "sessions": 48,
+  "arm": "grid284",
+  "slo": 120,
+  "origin": 2689299821521530,
+  "status": {
+    "arm": "grid284",
+    "mode": "pd",
+    "inflight": 0,
+    "requests": 96,
+    "sessions": 48,
+    "errors": 0,
+    "entries": 0,
+    "decisions": {
+      "('first', False)": 48,
+      "('pd', False)": 48
+    }
+  },
+  "planned_requests": 96
+}

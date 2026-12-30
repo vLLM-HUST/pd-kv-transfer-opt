@@ -1,0 +1,24 @@
+{
+  "workload": "small_tiny",
+  "qps": 1.0,
+  "seed": 2401,
+  "mode": "static",
+  "arm": "pmini001",
+  "slo": 120,
+  "origin": 2674500093619138,
+  "sessions": 7,
+  "status": {
+    "arm": "pmini001",
+    "mode": "static",
+    "inflight": 0,
+    "requests": 14,
+    "sessions": 7,
+    "errors": 0,
+    "entries": 0,
+    "decisions": {
+      "('first', False)": 7,
+      "('static', True)": 7
+    }
+  },
+  "planned_requests": 14
+}
