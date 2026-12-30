@@ -1,0 +1,3561 @@
+{
+  "arm": "W2C1",
+  "mode": "C",
+  "origin": 1632802161879422,
+  "work": "W2",
+  "seed": 42,
+  "offered": 1,
+  "plan": [
+    {
+      "session": 0,
+      "lane": 1,
+      "arrival": 1020060287,
+      "turns": [
+        {
+          "add": 30,
+          "added": "4733d5b5d90cf4d72c5af892b49a1a6b2ee4bde67a79e337b3f7c348d6ae10a2",
+          "y": 530,
+          "seed": 43
+        },
+        {
+          "add": 13,
+          "added": "836e8a2e67f91b4ba85c0c73637b99272339d32b259ccd027f88d107f1a159ac",
+          "y": 259,
+          "seed": 44
+        }
+      ],
+      "long": false
+    },
+    {
+      "session": 1,
+      "lane": 0,
+      "arrival": 1045389126,
+      "turns": [
+        {
+          "add": 46,
+          "added": "ea7a53fdc52be0b6a89b365b67f15c8f2aaaa7ab49a9563dd8972f5f3cfe6cef",
+          "y": 243,
+          "seed": 1052
+        },
+        {
+          "add": 12,
+          "added": "8ff0131a80c1e3e96875bf914923ba6e6bcca24edaf8edb71e68c5a27f0d67fd",
+          "y": 137,
+          "seed": 1053
+        },
+        {
+          "add": 13,
+          "added": "c27862d5c28637c1c2f85cff22d7f979ef477a2e07dc148e2ce91a183550a831",
+          "y": 124,
+          "seed": 1054
+        },
+        {
+          "add": 20,
+          "added": "1e527fbf496a75639227d6ccecbbdd2571128b3a713da9d4c7a9c312b2f08666",
+          "y": 42,
+          "seed": 1055
+        },
+        {
+          "add": 21,
+          "added": "f02c093858306f261a572fcc016d9ec38c7c117347822bcd4006269d4272725f",
+          "y": 65,
+          "seed": 1056
+        }
+      ],
+      "long": false
+    },
+    {
+      "session": 2,
+      "lane": 1,
+      "arrival": 1367013190,
+      "turns": [
+        {
+          "add": 27,
+          "added": "ac455fb7e261114bc77eaf81034183bafc4d55916bb6575d750acf9eeb58af97",
+          "y": 14,
+          "seed": 2061
+        },
+        {
+          "add": 51,
+          "added": "7f3caeb2d25b5e38cacb6d217ae758914d276738b2d57963e8ec166e8422068e",
+          "y": 429,
+          "seed": 2062
+        }
+      ],
+      "long": false
+    },
+    {
+      "session": 3,
+      "lane": 1,
+      "arrival": 1619599376,
+      "turns": [
+        {
+          "add": 3200,
+          "added": "ea946f74334edd08c0616920a9d397ab51c93bda4808cd3e12bbe002b4315238",
+          "y": 529,
+          "seed": 3070
+        },
+        {
+          "add": 87,
+          "added": "e6d364df3ecd66623f7a2f85dbee2a44b140b9283756b51f091410c2efc34688",
+          "y": 693,
+          "seed": 3071
+        },
+        {
+          "add": 30,
+          "added": "56426d66b60bf2b9e10d977e64328cf09a9506e6d7c77cdd1425e896b006952e",
+          "y": 299,
+          "seed": 3072
+        },
+        {
+          "add": 175,
+          "added": "80a60d9b8bd28d528cecadc0f6260881f9629f065175af2965954bd798e650e4",
+          "y": 553,
+          "seed": 3073
+        }
+      ],
+      "extension": "d92fc5eea6ed33ad7cab2d5608da99f9e61450a0eb3a5b9873f40d08d5ea3edb",
+      "long": true
+    },
+    {
+      "session": 4,
+      "lane": 1,
+      "arrival": 2953192049,
+      "turns": [
+        {
+          "add": 3104,
+          "added": "9f02572a643f17f8e721e8de98d263527d097af911fc3f925903ffa8c9be3ebb",
+          "y": 84,
+          "seed": 4079
+        },
+        {
+          "add": 487,
+          "added": "32a56587288cfd5852aa8a283063bc69dfc53111dccbf334aeaf527376821a4f",
+          "y": 232,
+          "seed": 4080
+        },
+        {
+          "add": 31,
+          "added": "ea15b74231eb503aa9f9a323d96ae76461927020244645deb7909e83910df892",
+          "y": 502,
+          "seed": 4081
+        },
+        {
+          "add": 9,
+          "added": "ee1760a33c876c9e5178b368a17be8edf1ebdeb4fbada37bd4a372fe5610eae1",
+          "y": 336,
+          "seed": 4082
+        },
+        {
+          "add": 12,
+          "added": "e3a0705cd344b961757e7a5d7b79a4e7a895cb28a856da24aae7bfb679c374fa",
+          "y": 426,
+          "seed": 4083
+        }
+      ],
+      "extension": "2cc7c93005a2e97b09e2e704edb7ad5bf753feb3920ef3db323d1ef6a2e0bb64",
+      "long": true
+    },
+    {
+      "session": 5,
+      "lane": 1,
+      "arrival": 4082365058,
+      "turns": [
+        {
+          "add": 7,
+          "added": "b418b621bd0c4ebd967d71be50e0128b9f75e023cdeeac65c11d0907565ce60b",
+          "y": 277,
+          "seed": 5088
+        },
+        {
+          "add": 8,
+          "added": "9830052bcdf500685486ed42ea0d7a816e47e99ed73815213d7958912fc5e3e3",
+          "y": 326,
+          "seed": 5089
+        }
+      ],
+      "long": false
+    },
+    {
+      "session": 6,
+      "lane": 0,
+      "arrival": 6309653157,
+      "turns": [
+        {
+          "add": 18,
+          "added": "c69702b3defbedbf347e9d823a8c04f6ccaf09945dcc9359c1fee68586cbb23b",
+          "y": 390,
+          "seed": 6097
+        },
+        {
+          "add": 19,
+          "added": "60b3a199988a03db4a047a2cdc9c7fb6cc3ed86696a5717f95dda474610e57e2",
+          "y": 174,
+          "seed": 6098
+        },
+        {
+          "add": 19,
+          "added": "bf9418d5de82283f89cfe1eb2f210363cc568d9064a6ef5c747ce4f6802cc555",
+          "y": 360,
+          "seed": 6099
+        },
+        {
+          "add": 18,
+          "added": "bea1fc620f80985709316c2822ef6eb49425342877531fcad813aaff522d47ca",
+          "y": 317,
+          "seed": 6100
+        },
+        {
+          "add": 30,
+          "added": "67b9f74fcb08b6401a841682be54a9eaeeac8e4003af91fb0595c30259e1af5a",
+          "y": 518,
+          "seed": 6101
+        }
+      ],
+      "long": false
+    },
+    {
+      "session": 7,
+      "lane": 0,
+      "arrival": 6400605562,
+      "turns": [
+        {
+          "add": 30,
+          "added": "87385a46ecdd42454de46da375a2720c2a48ee28447e094646c045dfbc6f0faa",
+          "y": 147,
+          "seed": 7106
+        },
+        {
+          "add": 19,
+          "added": "31889932bd90a8d6f443ef99a4623c4390887c807f444c3ccc979bfc39f699a6",
+          "y": 147,
+          "seed": 7107
+        },
+        {
+          "add": 12,
+          "added": "92d569526c41ad54beda36b8c72739763887792a285cb6dab37557760c962aca",
+          "y": 111,
+          "seed": 7108
+        },
+        {
+          "add": 10,
+          "added": "bb1e3030155c0314d20b47c38c31dcd0675205ab190e36fb167b68cb5f00d8d1",
+          "y": 158,
+          "seed": 7109
+        }
+      ],
+      "long": false
+    },
+    {
+      "session": 8,
+      "lane": 0,
+      "arrival": 6948651721,
+      "turns": [
+        {
+          "add": 12,
+          "added": "1d07543467a2690a1593484915858d08298d2e85cb01be0f4f53eb8ce1e3a402",
+          "y": 199,
+          "seed": 8115
+        },
+        {
+          "add": 46,
+          "added": "122a9790269be545a59a905d6b8d31659d943c53f522358d52e9618bc2e3a7cb",
+          "y": 285,
+          "seed": 8116
+        },
+        {
+          "add": 16,
+          "added": "863c8a735722eeb0c831b346e90de5be8f030cdae60526425f88005457dca7bf",
+          "y": 494,
+          "seed": 8117
+        }
+      ],
+      "long": false
+    },
+    {
+      "session": 9,
+      "lane": 0,
+      "arrival": 6978901898,
+      "turns": [
+        {
+          "add": 17,
+          "added": "b62971b9b32cac3b0eb3f3ec86ac1c6c8a4f8bd65ee8fa4452eb9f40bab0ab99",
+          "y": 767,
+          "seed": 9124
+        },
+        {
+          "add": 25,
+          "added": "b7c82426f3910ab4b1e3b5e08a7e0f8f56490057b1bf6fa0643f08c080172e80",
+          "y": 315,
+          "seed": 9125
+        }
+      ],
+      "long": false
+    },
+    {
+      "session": 10,
+      "lane": 0,
+      "arrival": 7225618594,
+      "turns": [
+        {
+          "add": 18,
+          "added": "02ca60d144e4e642f40255386754a38f024eb05b00047ce20eaef371ec107361",
+          "y": 268,
+          "seed": 10133
+        },
+        {
+          "add": 15,
+          "added": "1da63237c29ded2c64c637a3275ee615e5f8db5bc3f187d0c897c5f2e1258779",
+          "y": 354,
+          "seed": 10134
+        },
+        {
+          "add": 11,
+          "added": "6ffdc54ce7e920b758039ef76ac5a96030f15e96cc1c0a0076d98c355aa7c4b6",
+          "y": 447,
+          "seed": 10135
+        }
+      ],
+      "long": false
+    },
+    {
+      "session": 11,
+      "lane": 0,
+      "arrival": 7929534122,
+      "turns": [
+        {
+          "add": 3106,
+          "added": "3d96b752c88890e68e2a96230369860347a53ecdac35da93c6d739ca9a83c358",
+          "y": 283,
+          "seed": 11142
+        },
+        {
+          "add": 18,
+          "added": "75c30b8acbbdc675e264857f31b6cd2991629b21b676f10446d088b7685c8f6b",
+          "y": 284,
+          "seed": 11143
+        }
+      ],
+      "extension": "ff754f89b71f8ff6bfda98acd89cb62270c237d7160a8499b29403c7439cb711",
+      "long": true
+    },
+    {
+      "session": 12,
+      "lane": 0,
+      "arrival": 7956428526,
+      "turns": [
+        {
+          "add": 10,
+          "added": "955bf11df7f17e821ed491c8e95e12c16c72bd4dcb9bdd4bd93a0866bfb68a03",
+          "y": 124,
+          "seed": 12151
+        },
+        {
+          "add": 37,
+          "added": "7fa84e9da3d3b2b588e9cbb65e60b0fc968044238499cf5b8cf01ab56da54a0c",
+          "y": 311,
+          "seed": 12152
+        },
+        {
+          "add": 30,
+          "added": "6bc648f16c2c95915ff14d7ab7015dc52735de4020c5ad4ada636d3caf93b6c2",
+          "y": 365,
+          "seed": 12153
+        },
+        {
+          "add": 15,
+          "added": "74ea66c2c876158e7d80f4784879842a3e99d69de46af0f57397269a7819571e",
+          "y": 431,
+          "seed": 12154
+        },
+        {
+          "add": 12,
+          "added": "78c33966d4aa49eb9e562046a0e59ed05524a535ae844799bf4329909a826d13",
+          "y": 485,
+          "seed": 12155
+        },
+        {
+          "add": 26,
+          "added": "7e97700341fc6fb4a7d751db222c0da8d33b2a4da63acdafacf9c0b27420e631",
+          "y": 107,
+          "seed": 12156
+        }
+      ],
+      "long": false
+    },
+    {
+      "session": 13,
+      "lane": 0,
+      "arrival": 8178120195,
+      "turns": [
+        {
+          "add": 3091,
+          "added": "ca64987550e4cf91a59e8074d5481de3d2ad233fa949b05035b042225c904e29",
+          "y": 216,
+          "seed": 13160
+        },
+        {
+          "add": 20,
+          "added": "06f282ceaa309a6b9c67118b482d30adcaaea36cb6998fee772e47d80ba043cc",
+          "y": 175,
+          "seed": 13161
+        },
+        {
+          "add": 18,
+          "added": "5c378a0b996523ccfdd9aa38c404be17a27b66e5ef1e29c5b218291f618fdd72",
+          "y": 174,
+          "seed": 13162
+        }
+      ],
+      "extension": "f3d645ccd0e0d2dc3c825404faed04ca338117cd69c8b0d2f91db178f92a80f0",
+      "long": true
+    },
+    {
+      "session": 14,
+      "lane": 1,
+      "arrival": 9227612196,
+      "turns": [
+        {
+          "add": 3089,
+          "added": "d60efdb054f262256a6b0a62e7e6d68d11e87fc508f19d1288ed5731a08bc52f",
+          "y": 282,
+          "seed": 14169
+        },
+        {
+          "add": 12,
+          "added": "4bc4416a7edf85e396c5c744266aa5263840a8235f2f53ae5b3a310fb43b071a",
+          "y": 416,
+          "seed": 14170
+        },
+        {
+          "add": 16,
+          "added": "8f772f0480807009eb266f7399c2626598d3044b40f993a7d1c3862a75796e1f",
+          "y": 354,
+          "seed": 14171
+        },
+        {
+          "add": 23,
+          "added": "2834cc75b5b3d8c3102a4d275b0a335de383ee84a57d43276bb62d4b4def40f9",
+          "y": 390,
+          "seed": 14172
+        },
+        {
+          "add": 19,
+          "added": "1ca102730dc8238209a481be75d849b10097b7dab9e20f6453472e1789322bac",
+          "y": 551,
+          "seed": 14173
+        }
+      ],
+      "extension": "d74bd0211fa293a6ff9c10de32c3dd17f35ae2877cd7d2d70da1d4500687aa49",
+      "long": true
+    },
+    {
+      "session": 15,
+      "lane": 0,
+      "arrival": 10014941451,
+      "turns": [
+        {
+          "add": 21,
+          "added": "98bf900054e46b75105e92557b650bf96c83f8349d3183ae918821b33f37e520",
+          "y": 224,
+          "seed": 15178
+        },
+        {
+          "add": 12,
+          "added": "0cca589c6329d7c337ecbd9130cb91c6663254979e06244e99d4ddfef8f5eff4",
+          "y": 309,
+          "seed": 15179
+        }
+      ],
+      "long": false
+    },
+    {
+      "session": 16,
+      "lane": 1,
+      "arrival": 10263967870,
+      "turns": [
+        {
+          "add": 20,
+          "added": "a36a7cb684066edd49bd73f6e0c513f6bdac8d7ddc9039faa91d092e0cd69948",
+          "y": 421,
+          "seed": 16187
+        },
+        {
+          "add": 19,
+          "added": "362aca045d930410293b6c2ad0278ec8ebdcccfd98de8c48b500766b3a5f58e8",
+          "y": 652,
+          "seed": 16188
+        },
+        {
+          "add": 16,
+          "added": "fe0e3eed92a3ca646673190b16a783e8db2147d6194f7b797ab3dbeb8ef9d9f9",
+          "y": 790,
+          "seed": 16189
+        }
+      ],
+      "long": false
+    },
+    {
+      "session": 17,
+      "lane": 0,
+      "arrival": 11153776576,
+      "turns": [
+        {
+          "add": 3165,
+          "added": "97141f938d8ec348aac54291e6bbb65515a9d228c101d2d3860488e25c14219f",
+          "y": 192,
+          "seed": 17196
+        },
+        {
+          "add": 65,
+          "added": "8a21cda4fe2d6f173ee424c7a3ad2ff0ca59fa5129f172c8223bd9833961a4ed",
+          "y": 379,
+          "seed": 17197
+        },
+        {
+          "add": 20,
+          "added": "f0ae32e89ee4633eab7ef5e6f6c1ae71ef4d4dd53e8f134fc4dccc3a6bf0f108",
+          "y": 385,
+          "seed": 17198
+        },
+        {
+          "add": 183,
+          "added": "6a122cd46d5f864874c6fad2ea253358f1d1f8082635c5a6dbce56b52e49491b",
+          "y": 306,
+          "seed": 17199
+        },
+        {
+          "add": 15,
+          "added": "611f067f01fdd4408bef1064d4f5bb6e42fd0ea44857b834f2e142c90f552e57",
+          "y": 415,
+          "seed": 17200
+        }
+      ],
+      "extension": "a64eaafc1908cf230211192bce8154af76491074a57ac3622cbe6fcf13671bfd",
+      "long": true
+    },
+    {
+      "session": 18,
+      "lane": 1,
+      "arrival": 12811514670,
+      "turns": [
+        {
+          "add": 790,
+          "added": "3ac0253103b49f17e57fed41624294e3fdbd8390bbb47d105c1334929bcc9cb9",
+          "y": 309,
+          "seed": 18205
+        },
+        {
+          "add": 88,
+          "added": "5ad4df98bf7f821620642837e74911265ea2451eb2146249c7cd79777fa52f30",
+          "y": 650,
+          "seed": 18206
+        }
+      ],
+      "long": true
+    },
+    {
+      "session": 19,
+      "lane": 0,
+      "arrival": 12818034639,
+      "turns": [
+        {
+          "add": 64,
+          "added": "2aedb8fa9107248d1fab84a5ed0c5837303d8c3ae99ea8212a97a4044725a81a",
+          "y": 24,
+          "seed": 19214
+        },
+        {
+          "add": 213,
+          "added": "6981f137e793efc14900f02955d77ec4a0d859739c534529b1fb763585c09eb1",
+          "y": 457,
+          "seed": 19215
+        },
+        {
+          "add": 190,
+          "added": "71f802698a5056e75b4cfae557ae16bd995450b1f10ebeb153eb19af2cdb85cb",
+          "y": 340,
+          "seed": 19216
+        },
+        {
+          "add": 72,
+          "added": "4355966402b53393dc8a6425557d15f0edce417675fdcbb7da747fd26a96d24d",
+          "y": 389,
+          "seed": 19217
+        },
+        {
+          "add": 198,
+          "added": "69ed78f43bdedc4ee8a659f508436abe8f5a6319c310294aa7b609fd890bf271",
+          "y": 403,
+          "seed": 19218
+        }
+      ],
+      "long": false
+    },
+    {
+      "session": 20,
+      "lane": 1,
+      "arrival": 14457000501,
+      "turns": [
+        {
+          "add": 493,
+          "added": "61cfde84944d1348738153f20a4dea1b4a988050de0e58fe5fdb8f3f2d18aa78",
+          "y": 661,
+          "seed": 20223
+        },
+        {
+          "add": 14,
+          "added": "927e8745984728a145f24f8c29ade4849ea2575b557235f3e4f23c4fe8c1e936",
+          "y": 639,
+          "seed": 20224
+        }
+      ],
+      "long": false
+    },
+    {
+      "session": 21,
+      "lane": 0,
+      "arrival": 15654790442,
+      "turns": [
+        {
+          "add": 12,
+          "added": "e342d03861641a2a46231194d3fd05595b3be7b20c4e3c724014a482c0dfae14",
+          "y": 76,
+          "seed": 21232
+        },
+        {
+          "add": 20,
+          "added": "7eafdba9d249bfda3abdf357417d9b7ed2153d76e219ad7e57d03b42556438d9",
+          "y": 350,
+          "seed": 21233
+        },
+        {
+          "add": 20,
+          "added": "43bb265d20c3ab8b40a4d31d30b1ed6687c419a168b01e0636c95eea8b6ade39",
+          "y": 320,
+          "seed": 21234
+        }
+      ],
+      "long": false
+    },
+    {
+      "session": 22,
+      "lane": 0,
+      "arrival": 16070685528,
+      "turns": [
+        {
+          "add": 204,
+          "added": "a6ee948cf2b6b2985677d8ef497d8f0d94dca4ba782f8cc160d6a20ababba3cf",
+          "y": 198,
+          "seed": 22241
+        },
+        {
+          "add": 31,
+          "added": "6fd13557207bc69a5dd30fe9850c23dbabb066c09115c9d17fa11b361c569f5f",
+          "y": 243,
+          "seed": 22242
+        },
+        {
+          "add": 17,
+          "added": "b1f760550929027540b2d5b26053aa865aca745e9c3e0a4b7b2b556a6e096343",
+          "y": 162,
+          "seed": 22243
+        },
+        {
+          "add": 210,
+          "added": "5da341b84823735e1855945c6fbeb3d782c1085c75aebfc346b742ecc7f70f38",
+          "y": 179,
+          "seed": 22244
+        },
+        {
+          "add": 47,
+          "added": "fd597eac1e5bb750067daf6a1a2ae665388542acde0dcabe4db2760d54f1d14d",
+          "y": 432,
+          "seed": 22245
+        },
+        {
+          "add": 47,
+          "added": "f9244f7e85035753cef86675875758cc82e857ad295a4f991351df7a09b3bdd3",
+          "y": 502,
+          "seed": 22246
+        }
+      ],
+      "long": false
+    },
+    {
+      "session": 23,
+      "lane": 1,
+      "arrival": 16239671796,
+      "turns": [
+        {
+          "add": 49,
+          "added": "8d20542c565496d1e0da5c0288c5b978f6bae6c2864fb04637adad9a574e340c",
+          "y": 10,
+          "seed": 23250
+        },
+        {
+          "add": 17,
+          "added": "424b9f74e98e42cde665f890d278de8d03425e491d18a05142c2f4036f7b3f7b",
+          "y": 15,
+          "seed": 23251
+        },
+        {
+          "add": 16,
+          "added": "d174b9f7519474b16dc84f15c0d3cd4dfbf8918a853bda355ab5dbb8363e738e",
+          "y": 7,
+          "seed": 23252
+        },
+        {
+          "add": 11,
+          "added": "42ae0331fb5822dbd225fe259d1a5fe1206381d0b9c7a27e56a3cea360945cf5",
+          "y": 36,
+          "seed": 23253
+        },
+        {
+          "add": 10,
+          "added": "d99a0f9d73a16cedee8bce98559fd809ec5c38c3d3121bdf3fd5a02653456e17",
+          "y": 17,
+          "seed": 23254
+        },
+        {
+          "add": 13,
+          "added": "dfa7623a47fa8b0f5a1c2da64742b7b1342db9efbebb8581654cb5991a977c46",
+          "y": 29,
+          "seed": 23255
+        },
+        {
+          "add": 10,
+          "added": "5fc5a9546f8163920ab6fda1de629659a521030d448e258066a01a812e34c8e2",
+          "y": 17,
+          "seed": 23256
+        },
+        {
+          "add": 17,
+          "added": "315c06d0d4a2f4358b8549c6ca5c19193c654e4d25c60f24b55c26aa00dc3fd4",
+          "y": 41,
+          "seed": 23257
+        },
+        {
+          "add": 10,
+          "added": "92ee76a2259541fb3891aee4e268983e29aff726872b7100511beb603df7c1d9",
+          "y": 16,
+          "seed": 23258
+        },
+        {
+          "add": 11,
+          "added": "9aeed57bedc73896a4b12a38a5d2340754da7cbc7dd69aa8d92917cf3810f47c",
+          "y": 36,
+          "seed": 23259
+        },
+        {
+          "add": 9,
+          "added": "acacbaaad2e2228b945bf1dbfe975fd95de2c2123327c5dbd18da6c61c376458",
+          "y": 16,
+          "seed": 23260
+        },
+        {
+          "add": 11,
+          "added": "eb3aa120012b1a6677355ce9ab15590df1b8aae83973c1b92cdee9d4270eea02",
+          "y": 36,
+          "seed": 23261
+        },
+        {
+          "add": 10,
+          "added": "a20fa89e0cea6886f1dcb46e0e56ddd4574fd0ab7ff153e9b98ed2d508bf6e96",
+          "y": 15,
+          "seed": 23262
+        },
+        {
+          "add": 17,
+          "added": "4db203d1dc41f178f811088a451cd9e8f56143e2accfa8b157dff91c0372171c",
+          "y": 37,
+          "seed": 23263
+        },
+        {
+          "add": 11,
+          "added": "961105628c8c84f277ceaccb99dec7de14b443e3eeebb273f7c61ad98da738df",
+          "y": 17,
+          "seed": 23264
+        },
+        {
+          "add": 20,
+          "added": "87b66c020e381adb9b8e94c07229e673e9895f626515a88abf193be7ef916f90",
+          "y": 44,
+          "seed": 23265
+        },
+        {
+          "add": 11,
+          "added": "80a4312cb8f2ecfcceee2445d56e0d19684b45400ae55cc44e3b7635b21a0bd9",
+          "y": 18,
+          "seed": 23266
+        },
+        {
+          "add": 11,
+          "added": "9aeed57bedc73896a4b12a38a5d2340754da7cbc7dd69aa8d92917cf3810f47c",
+          "y": 38,
+          "seed": 23267
+        },
+        {
+          "add": 10,
+          "added": "35261bf2827c00e4ff3cf318f29aca93efbb718d03f68f7436b2dcd7c94f7960",
+          "y": 16,
+          "seed": 23268
+        },
+        {
+          "add": 11,
+          "added": "9aeed57bedc73896a4b12a38a5d2340754da7cbc7dd69aa8d92917cf3810f47c",
+          "y": 37,
+          "seed": 23269
+        }
+      ],
+      "long": false
+    },
+    {
+      "session": 24,
+      "lane": 0,
+      "arrival": 19391194445,
+      "turns": [
+        {
+          "add": 51,
+          "added": "bd61c75a3373fbae77008c45a851c91f9df85bab818dc21468452e026295b4ea",
+          "y": 3,
+          "seed": 24259
+        },
+        {
+          "add": 29,
+          "added": "af0fb4cd8a291fe2efc4897652748c49ffd1c91dae2f970244bf004bde8818c5",
+          "y": 24,
+          "seed": 24260
+        },
+        {
+          "add": 547,
+          "added": "275a04b4224c201400927bc980689756a445c39b63f4edfc7e48410794eed231",
+          "y": 26,
+          "seed": 24261
+        },
+        {
+          "add": 19,
+          "added": "2c7b54c8c53113705a58b5fe95010991ff79cd30aeeba867eac587333fb7927b",
+          "y": 47,
+          "seed": 24262
+        },
+        {
+          "add": 30,
+          "added": "262fe3391689478cdc27001b5d92370361c1c5f3edcd09510bcefa62b8aa9122",
+          "y": 20,
+          "seed": 24263
+        },
+        {
+          "add": 166,
+          "added": "dcf66e33048f2e896447e449543f0f000d64f514a6b54116c2d84e42634652e4",
+          "y": 86,
+          "seed": 24264
+        },
+        {
+          "add": 108,
+          "added": "f905eeea944807ce0f19c6541f0f04af3b4efdb9a915b6223ecd15050be11995",
+          "y": 230,
+          "seed": 24265
+        },
+        {
+          "add": 107,
+          "added": "1a2da12cb307f30d17f5359e52011102b3459afd9afa5a5be5882aa7181b265c",
+          "y": 785,
+          "seed": 24266
+        }
+      ],
+      "long": false
+    },
+    {
+      "session": 25,
+      "lane": 1,
+      "arrival": 19801563375,
+      "turns": [
+        {
+          "add": 3152,
+          "added": "4fc56b618034298312d9550d2a4545b00a756d4aa2ade205f8904a6cabf5ecd5",
+          "y": 49,
+          "seed": 25268
+        },
+        {
+          "add": 287,
+          "added": "ae2e3e41411d071503e525d2f58ec0ec3a11f85be4a7adcd2309cd0b48a78555",
+          "y": 142,
+          "seed": 25269
+        },
+        {
+          "add": 405,
+          "added": "ef1e0f39628920f159e8ace9d2319a8d97e35c98edd83a7bdbfe862ecd81c222",
+          "y": 137,
+          "seed": 25270
+        },
+        {
+          "add": 559,
+          "added": "b55f1099d47eca8e7e4ecf47c4df0aa675ca92012b0046b28a89816667cf476b",
+          "y": 364,
+          "seed": 25271
+        }
+      ],
+      "extension": "17e65d3f4728655f99ae790dd6fb872e309f32bcdedb654502c9895eaa59705b",
+      "long": true
+    },
+    {
+      "session": 26,
+      "lane": 0,
+      "arrival": 19898896026,
+      "turns": [
+        {
+          "add": 20,
+          "added": "158e918627bcdb18e6bea264cdb3298fd0e0702b5c3dbe899922202b5aab48b9",
+          "y": 80,
+          "seed": 26277
+        },
+        {
+          "add": 22,
+          "added": "08f93c9f4f8d992d738abea1ce58016afa3176c744af6414c02f5302ec5cb457",
+          "y": 178,
+          "seed": 26278
+        },
+        {
+          "add": 32,
+          "added": "5af0832d75f8ea0b1f339f5a78cb051f45cdeb9f9de1dffb9fd5a0752bc3ba80",
+          "y": 156,
+          "seed": 26279
+        },
+        {
+          "add": 17,
+          "added": "feb7ebd4d774e3be964e8181ba9bd4ed88c4d7b9eecac60df804e470f2bd926c",
+          "y": 123,
+          "seed": 26280
+        }
+      ],
+      "long": false
+    },
+    {
+      "session": 27,
+      "lane": 0,
+      "arrival": 20000614711,
+      "turns": [
+        {
+          "add": 3093,
+          "added": "09ae24334be2f756351f5c293d2c16b09e95f9d3c0b153407987958c35fa9a96",
+          "y": 518,
+          "seed": 27286
+        },
+        {
+          "add": 24,
+          "added": "fd187cd0247a0c61603519e08b7da54ba8c6224cf8da89d27b78f9e0c1c25dc5",
+          "y": 673,
+          "seed": 27287
+        },
+        {
+          "add": 18,
+          "added": "33734955bf392fe6859c9381cc96d3d607b1f84d41f371b8ca695d74299051d4",
+          "y": 537,
+          "seed": 27288
+        }
+      ],
+      "extension": "f48f488e6b5b751ad43368e065b74f7a0461b585249ad129826b05e9b4139a5b",
+      "long": true
+    },
+    {
+      "session": 28,
+      "lane": 1,
+      "arrival": 21881168453,
+      "turns": [
+        {
+          "add": 3117,
+          "added": "121396e5a4e5a13c9186021544d72a49ceeb3d9a0b3d7bc3dc7685761e7f5e94",
+          "y": 292,
+          "seed": 28295
+        },
+        {
+          "add": 49,
+          "added": "7b0138c8d36e6f0a3295c840e5931498765d6a8314b7ad2f5082770f2fd6bd2f",
+          "y": 361,
+          "seed": 28296
+        },
+        {
+          "add": 32,
+          "added": "348fcc6b3a0b5d7f7bde125ba8ffe0fd8c66f86a2f6857e988bf99b7c4b6095c",
+          "y": 240,
+          "seed": 28297
+        },
+        {
+          "add": 33,
+          "added": "15faf6e318d825f8f34ebceb8a34167052125ccf6558ef25b99562ba43a44750",
+          "y": 187,
+          "seed": 28298
+        },
+        {
+          "add": 26,
+          "added": "932f752a4e8b5097c4133ecab841187583cfae6014bed88e484619fd338bc1d9",
+          "y": 245,
+          "seed": 28299
+        },
+        {
+          "add": 17,
+          "added": "523b4111a543fba1a7a1c673666c2c58a085469b73010dd2c01508b897fb9719",
+          "y": 244,
+          "seed": 28300
+        },
+        {
+          "add": 20,
+          "added": "a38f44edd82af58c9eb1c29ef7ad2c890e78640f7615d899d6596431ea6bf3c3",
+          "y": 356,
+          "seed": 28301
+        }
+      ],
+      "extension": "5ca9ca94cca1d4967742874a42e1cf079f819bd0b9610e56bef33c2913b788ad",
+      "long": true
+    },
+    {
+      "session": 29,
+      "lane": 0,
+      "arrival": 22806817920,
+      "turns": [
+        {
+          "add": 3103,
+          "added": "de16eebfc7d49d5f17269eb81a3b7aef552d206c82787c6f66e5d4b23c0ad62b",
+          "y": 224,
+          "seed": 29304
+        },
+        {
+          "add": 15,
+          "added": "1a8e3197760017d1fe9d352130b4002390f2b8c78cd50c86ea66d92e7413beb6",
+          "y": 334,
+          "seed": 29305
+        },
+        {
+          "add": 22,
+          "added": "f5a1faebe180daae49db560a370e3d53712f23b5cc1c2248a09b80c468f3ef88",
+          "y": 120,
+          "seed": 29306
+        },
+        {
+          "add": 34,
+          "added": "e0e362535c9777d0cc0a962a0195185fbde4bc3326db512e4eb64d6f3f540bdc",
+          "y": 475,
+          "seed": 29307
+        },
+        {
+          "add": 25,
+          "added": "2fceb995be79bff4e3fb4248b53748691c40a37d580e3b1909f327e08cc465f4",
+          "y": 256,
+          "seed": 29308
+        },
+        {
+          "add": 10,
+          "added": "90b82d3bd65a413e4f5a8787e21391ff6a3cd37363b469ccc11cbb38b92b93d2",
+          "y": 220,
+          "seed": 29309
+        },
+        {
+          "add": 29,
+          "added": "45486cf758fa08cdb339808b0fbdc3c663d128f4f2557836f5a1e3c82c88499c",
+          "y": 587,
+          "seed": 29310
+        }
+      ],
+      "extension": "34de72347ab7ba21f9b2b007ce887758514274bd4b605bad4516d769552b0128",
+      "long": true
+    },
+    {
+      "session": 30,
+      "lane": 1,
+      "arrival": 24452547859,
+      "turns": [
+        {
+          "add": 64,
+          "added": "90f44846d39a4c6881961b5f385ddec36efd9822284c599324b3a32c16710ac8",
+          "y": 696,
+          "seed": 30313
+        },
+        {
+          "add": 49,
+          "added": "04dc9e337c4d6170f1953ce830e979ccbbf2d2530987a6eebdd2f95535441f95",
+          "y": 701,
+          "seed": 30314
+        }
+      ],
+      "long": false
+    },
+    {
+      "session": 31,
+      "lane": 1,
+      "arrival": 25760888289,
+      "turns": [
+        {
+          "add": 3632,
+          "added": "207770e217d3a3b975e7aef69e6a15eef9cfe36b715bb69a152b55caf85a0f5c",
+          "y": 207,
+          "seed": 31322
+        },
+        {
+          "add": 13,
+          "added": "09c20771e120deef5c42e16cdeedd18a569f93fce825dc91fc87bca720a3c36b",
+          "y": 210,
+          "seed": 31323
+        },
+        {
+          "add": 10,
+          "added": "aa037d0ac39f825c388180f1e347556c95ad488ff3e1bc36646207aaf98c3b7a",
+          "y": 352,
+          "seed": 31324
+        },
+        {
+          "add": 20,
+          "added": "55f7c518302b7eb32baf6400d1cd5005e223c3c88ae161a1a7fbd26450cf0b1b",
+          "y": 205,
+          "seed": 31325
+        },
+        {
+          "add": 13,
+          "added": "cabea95443ef69fff0dad76a3e56d8fc5203878c7189b9b0f6803c89a6ee5402",
+          "y": 68,
+          "seed": 31326
+        },
+        {
+          "add": 50,
+          "added": "b2e5e76991611b4899b7be53dc09487b67593aa7551d4574068bd2a7738fdbc1",
+          "y": 142,
+          "seed": 31327
+        }
+      ],
+      "extension": "a54a0d7899a8fdf4c756040e535f3611a41a96ed670fcc3427816270cdd86608",
+      "long": true
+    },
+    {
+      "session": 32,
+      "lane": 0,
+      "arrival": 26529250713,
+      "turns": [
+        {
+          "add": 1853,
+          "added": "596abc41c19dab09952403d162d72fc942966ea3a65eba0eacd7add9014f9b56",
+          "y": 45,
+          "seed": 32331
+        },
+        {
+          "add": 12,
+          "added": "ff076c817daca117e55a214231676d5165809a231d3b0fba27c70c2295568001",
+          "y": 28,
+          "seed": 32332
+        },
+        {
+          "add": 26,
+          "added": "6650cca4ba222e66b8ae00256def8b1ac942276d4c0462ef43e87970b2656d0a",
+          "y": 14,
+          "seed": 32333
+        }
+      ],
+      "long": true
+    },
+    {
+      "session": 33,
+      "lane": 0,
+      "arrival": 30145465899,
+      "turns": [
+        {
+          "add": 25,
+          "added": "f7249323b2d432ea02c55d8352e743cff36b348e015f2c6dee94f40028a31afe",
+          "y": 288,
+          "seed": 33340
+        },
+        {
+          "add": 12,
+          "added": "8d6663361c0568cc9ab12ea9469a805468ee415061801b9e4a46ff8e59effb4a",
+          "y": 383,
+          "seed": 33341
+        },
+        {
+          "add": 20,
+          "added": "ae9defeb9b8cd59d301de7448c6a07a34eeab7695628cbc0f730b022e145231a",
+          "y": 515,
+          "seed": 33342
+        },
+        {
+          "add": 15,
+          "added": "c4cfbdd9362a7af4d491b040bb8e7ac870a394e188e94c4225e0797473640b42",
+          "y": 528,
+          "seed": 33343
+        }
+      ],
+      "long": false
+    },
+    {
+      "session": 34,
+      "lane": 0,
+      "arrival": 30621140582,
+      "turns": [
+        {
+          "add": 11,
+          "added": "cff2786ad25e460a10df96ff6943da82696b2f15c30092f9ffc230bcd4cb542f",
+          "y": 118,
+          "seed": 34349
+        },
+        {
+          "add": 13,
+          "added": "4fe5cd9ef83ddf041401a40b46c3aedac0504cacf65114b66f49f9bf4941c4e4",
+          "y": 187,
+          "seed": 34350
+        },
+        {
+          "add": 15,
+          "added": "da047ea7ec354f4a8f41bbf3cf03245f7b59d7d1e4ec46701e7920f77b937d8a",
+          "y": 266,
+          "seed": 34351
+        }
+      ],
+      "long": false
+    },
+    {
+      "session": 35,
+      "lane": 0,
+      "arrival": 31424193327,
+      "turns": [
+        {
+          "add": 3315,
+          "added": "3f02e800a23f75a7a26e12c8b5f237d24b27575453cbe003b0a036dbf01c3a3b",
+          "y": 502,
+          "seed": 35358
+        },
+        {
+          "add": 94,
+          "added": "68c3411a074bb5116cc8c81dca06b7e0f3aa5e478fd9697243118c8743194a07",
+          "y": 257,
+          "seed": 35359
+        },
+        {
+          "add": 62,
+          "added": "be01e9b475dfd928f7cb646ea1912d13469a225b383f65dd04cafd54aba4126a",
+          "y": 268,
+          "seed": 35360
+        },
+        {
+          "add": 75,
+          "added": "34765f751553f4ac97aa10ef6b5c1ce95fc58a16b20575f60e433b791517031d",
+          "y": 340,
+          "seed": 35361
+        },
+        {
+          "add": 33,
+          "added": "07fd41f55d4687713cb746bd80dd4d2996a57ad99a56aa6b1408f4008e3314f6",
+          "y": 228,
+          "seed": 35362
+        }
+      ],
+      "extension": "5eca3d249222f05f0ac3048b8bc5e1fa1553f04ae3311eb41b94e676f9602e00",
+      "long": true
+    },
+    {
+      "session": 36,
+      "lane": 1,
+      "arrival": 33192654312,
+      "turns": [
+        {
+          "add": 274,
+          "added": "0109172b133d1de0358f497ec02891d5df24e86ca2ddc120d7566eaaff55dca5",
+          "y": 672,
+          "seed": 36367
+        },
+        {
+          "add": 27,
+          "added": "90105adfe8ad1c293603d92f194b3ecacc657fc2ea27c5914a3307e809a5fe09",
+          "y": 670,
+          "seed": 36368
+        }
+      ],
+      "long": false
+    },
+    {
+      "session": 37,
+      "lane": 1,
+      "arrival": 34156350517,
+      "turns": [
+        {
+          "add": 473,
+          "added": "d549b85aa102dfb44ee3e4de4dc26ca16ceb37bc3c34c298ecc1212d0d1279d1",
+          "y": 127,
+          "seed": 37376
+        },
+        {
+          "add": 18,
+          "added": "2468650416b705c664749d616f202aa914a85242136ef2e9f7f38a5f1f6b9a19",
+          "y": 376,
+          "seed": 37377
+        },
+        {
+          "add": 67,
+          "added": "be5170198c23ba87455411ee15ea0fff6eba7f46a4409b0bc699fc1b8b30f426",
+          "y": 343,
+          "seed": 37378
+        },
+        {
+          "add": 15,
+          "added": "09484c3e31c3554ac97a443ae40c24233312551da05e4445c80f632319d6ddd0",
+          "y": 322,
+          "seed": 37379
+        },
+        {
+          "add": 15,
+          "added": "c198d07e8630bc3bf15de946333b734c43d73acdb5c836a89ea58b99616396b3",
+          "y": 336,
+          "seed": 37380
+        }
+      ],
+      "long": false
+    },
+    {
+      "session": 38,
+      "lane": 1,
+      "arrival": 36134730452,
+      "turns": [
+        {
+          "add": 24,
+          "added": "39c3ddead703e2c435f006db87c2f2fbd01564ea28a165b9a6afd3eaec371e0d",
+          "y": 173,
+          "seed": 38385
+        },
+        {
+          "add": 22,
+          "added": "1aab3d65f8862210d02bc13f6ed699fa59285a494d756ff677872d80437e802d",
+          "y": 215,
+          "seed": 38386
+        },
+        {
+          "add": 19,
+          "added": "5f83767f9943bda1a8548debb98ec27d7a7f65cc58cf1fe9776170fe18962535",
+          "y": 223,
+          "seed": 38387
+        },
+        {
+          "add": 24,
+          "added": "e22307a3b844aff7fad90c2701fd279c2cca63e0b5011f2def85ee26c975aa53",
+          "y": 386,
+          "seed": 38388
+        },
+        {
+          "add": 25,
+          "added": "fafcfc66c72de730f87d76c0f6119a074af930cd89b9b558fc7d367e2b33ef6e",
+          "y": 630,
+          "seed": 38389
+        },
+        {
+          "add": 24,
+          "added": "13950b818b05bf8824dd07aefb56d204edac5f4e4e0b980c7f4af95ddda8f436",
+          "y": 302,
+          "seed": 38390
+        }
+      ],
+      "long": false
+    },
+    {
+      "session": 39,
+      "lane": 1,
+      "arrival": 36995946394,
+      "turns": [
+        {
+          "add": 36,
+          "added": "cf8d87963b20905acfaab2f2229499a1fed96ed307e8c13d10dba359a0338d0f",
+          "y": 156,
+          "seed": 39394
+        },
+        {
+          "add": 14,
+          "added": "3283c587a459ee4d49518ee6644b054fa51612d08b3058f7e558f021bd212a85",
+          "y": 163,
+          "seed": 39395
+        },
+        {
+          "add": 18,
+          "added": "34f90b1cd601c2621ff381c43f46870c794db80015a65180c7a2ff4a1301fd06",
+          "y": 146,
+          "seed": 39396
+        },
+        {
+          "add": 12,
+          "added": "2e61786dba7fda9660eda6539ce3f46a6e8d16d927758b6dd409bddbc3ab7850",
+          "y": 148,
+          "seed": 39397
+        },
+        {
+          "add": 19,
+          "added": "24f0595106ea1c84de1d64b76e5f6e0cac0939d032f15b8d855ccf0cfe31b631",
+          "y": 103,
+          "seed": 39398
+        },
+        {
+          "add": 20,
+          "added": "b6a716a0c2f37b0d9f8944a606ca23bb0d12df6631e849bed233e1974f17b73a",
+          "y": 193,
+          "seed": 39399
+        },
+        {
+          "add": 9,
+          "added": "e80f584f3165009c9683d35a5e5ef881c3a54fc70d14881da28a1155b159ca80",
+          "y": 255,
+          "seed": 39400
+        },
+        {
+          "add": 15,
+          "added": "c9ccd04c6992153678dd14e87ee7c71aef2c66920b962f8e3cdad5d5d5086b7e",
+          "y": 319,
+          "seed": 39401
+        }
+      ],
+      "long": false
+    },
+    {
+      "session": 40,
+      "lane": 0,
+      "arrival": 38215275966,
+      "turns": [
+        {
+          "add": 1259,
+          "added": "3259d195b33f6109feb151d7d6c72dce643ec7eae5cb7526747097e60ad90e5f",
+          "y": 18,
+          "seed": 40403
+        },
+        {
+          "add": 16,
+          "added": "84a99a29f5daa59ffb3ad53c3d39e219fcd452412747f8ae7e582c9d1ab90d8a",
+          "y": 7,
+          "seed": 40404
+        },
+        {
+          "add": 17,
+          "added": "eeca2f007c77bced6c50b871b76a241823954c46e4367f7739a5acde42ea37e4",
+          "y": 7,
+          "seed": 40405
+        },
+        {
+          "add": 17,
+          "added": "722d85e42a76338f9f0d819ec753e65268ca75af01f26972e849cdce43392011",
+          "y": 148,
+          "seed": 40406
+        },
+        {
+          "add": 14,
+          "added": "04d8e0dcc51726a1de8d56141a772265014c4d0128f9a0af94c0de248b1d4a57",
+          "y": 562,
+          "seed": 40407
+        }
+      ],
+      "long": true
+    },
+    {
+      "session": 41,
+      "lane": 1,
+      "arrival": 38262183506,
+      "turns": [
+        {
+          "add": 28,
+          "added": "a335eb4c08a924878effe82fbe6b9edffe2028d45f8611f54269df6fd7f50b10",
+          "y": 399,
+          "seed": 41412
+        },
+        {
+          "add": 26,
+          "added": "883594c16f185d249947d12ca65744d31e36e4f268c5ce7c853d219b99aa1c47",
+          "y": 741,
+          "seed": 41413
+        },
+        {
+          "add": 32,
+          "added": "82a7f2595106dfd8f0b9417faebbca54f38568676ba735767c8626b586cda383",
+          "y": 90,
+          "seed": 41414
+        },
+        {
+          "add": 219,
+          "added": "92ee45ceb7dd18c27a7ae00cf1ec6fc6d881fbf3620b4ad3d51037caa452f92d",
+          "y": 36,
+          "seed": 41415
+        },
+        {
+          "add": 71,
+          "added": "6036fd536cf9d00b87c93340596ef256318afabcc79d6d80b2cf0fb779c627a0",
+          "y": 366,
+          "seed": 41416
+        }
+      ],
+      "long": false
+    },
+    {
+      "session": 42,
+      "lane": 1,
+      "arrival": 38520822477,
+      "turns": [
+        {
+          "add": 490,
+          "added": "6d98e2b88d7125a7a6b65b7ca1c9e57a635f5bc1786fa1a1a9fd8f368f3e50a1",
+          "y": 771,
+          "seed": 42421
+        },
+        {
+          "add": 20,
+          "added": "5ad2432c51ff5c923963e365318ecb8ee6f6a042ce998e1a73f07e0a211a02de",
+          "y": 499,
+          "seed": 42422
+        }
+      ],
+      "long": false
+    },
+    {
+      "session": 43,
+      "lane": 1,
+      "arrival": 38862451134,
+      "turns": [
+        {
+          "add": 14,
+          "added": "84d5559c42fcd37c007f92930f35b73a2c2f48f9199be06d79091a2565bb22fa",
+          "y": 98,
+          "seed": 43430
+        },
+        {
+          "add": 12,
+          "added": "796c935fa29e728ab58141d4e96983b03e82ae4b3af0f1cf4927d185ae415f1e",
+          "y": 395,
+          "seed": 43431
+        },
+        {
+          "add": 11,
+          "added": "698c546b394cd5c03ed751c098f3b203f487ad1f29fc2a1396e2b9612c06a60e",
+          "y": 522,
+          "seed": 43432
+        },
+        {
+          "add": 13,
+          "added": "7a336fb0cbd1cf407d6ac0146460f3a1206398839fb99e3172a443d39a2f73e8",
+          "y": 281,
+          "seed": 43433
+        }
+      ],
+      "long": false
+    },
+    {
+      "session": 44,
+      "lane": 0,
+      "arrival": 38945606656,
+      "turns": [
+        {
+          "add": 20,
+          "added": "965588fa9572c6bdb0e71c9a92ddc20fe9c79504c5d8905127ad78dc26586f10",
+          "y": 331,
+          "seed": 44439
+        },
+        {
+          "add": 18,
+          "added": "9efd364c65f6446d751b3083ca517d3a2df892e5ebc1f07b34d9a8a1a33a77a6",
+          "y": 344,
+          "seed": 44440
+        },
+        {
+          "add": 16,
+          "added": "05a84282be2a9ec9919ce3c642d38bcfe6eac85a2ace75e0caa9a6dc3e6f82cf",
+          "y": 276,
+          "seed": 44441
+        },
+        {
+          "add": 83,
+          "added": "3df0e574352dfef8c527f9eb257b3750ae140d2c97e0553e0d4a6fdad7391ba7",
+          "y": 342,
+          "seed": 44442
+        },
+        {
+          "add": 59,
+          "added": "3a04462df3235e186620322d9d028faab700052a9e33ecb5f6fe665e18395dce",
+          "y": 291,
+          "seed": 44443
+        },
+        {
+          "add": 29,
+          "added": "7dd2785ac0498b502fc132c527698a91bfe0c80477c9e4bf8bf18f96dd262989",
+          "y": 289,
+          "seed": 44444
+        }
+      ],
+      "long": false
+    },
+    {
+      "session": 45,
+      "lane": 1,
+      "arrival": 39210602533,
+      "turns": [
+        {
+          "add": 133,
+          "added": "91b90b892f74a854025415cb270169adb3081b3788d6da6030d2bbc31c6de3df",
+          "y": 295,
+          "seed": 45448
+        },
+        {
+          "add": 52,
+          "added": "71da64d544217de51de711436a35f8d678ad3c7b87e8a42ea1352281404fe39b",
+          "y": 356,
+          "seed": 45449
+        },
+        {
+          "add": 23,
+          "added": "c0a3e7199e9ca3d4752604fcc954ccb43b27cb53278b89415bf4f809e5b46876",
+          "y": 328,
+          "seed": 45450
+        },
+        {
+          "add": 11,
+          "added": "6d1ee33eebf973d0448546b834d1d89cb3ac756926968bf5823d0bf4bd0eb13a",
+          "y": 248,
+          "seed": 45451
+        }
+      ],
+      "long": false
+    },
+    {
+      "session": 46,
+      "lane": 0,
+      "arrival": 39317076367,
+      "turns": [
+        {
+          "add": 12,
+          "added": "75144625d116748d82f15177fa2803ed5175be9421334c47fa2946373a5b431f",
+          "y": 233,
+          "seed": 46457
+        },
+        {
+          "add": 19,
+          "added": "a48634859a51a8001e34899df326dbe6b0e1e291681c8555d4e4b10440b250ad",
+          "y": 242,
+          "seed": 46458
+        },
+        {
+          "add": 11,
+          "added": "9039c0f48d5842cd10eb141dda27593f5a0e630b6a1649116b437332e3bbe99e",
+          "y": 245,
+          "seed": 46459
+        },
+        {
+          "add": 31,
+          "added": "1b1994dc3d4b9ae442be2964ef52ebaed7e430c83c476a0945a0ab31bc9f569f",
+          "y": 271,
+          "seed": 46460
+        }
+      ],
+      "long": false
+    },
+    {
+      "session": 47,
+      "lane": 1,
+      "arrival": 39642769947,
+      "turns": [
+        {
+          "add": 253,
+          "added": "4e2e0942b95f2dc0c2d54dde5514390185dc99d7f6c93da76a99df4abfd29372",
+          "y": 617,
+          "seed": 47466
+        },
+        {
+          "add": 13,
+          "added": "f5f6665a8653f6f00b831c384d41cbe3d20fca9cec3473f83141e8230027062f",
+          "y": 625,
+          "seed": 47467
+        },
+        {
+          "add": 68,
+          "added": "b71afef04e698f07b41d194fbbb1dfed6d460f8a182a5c721f42a1dbd3689ab5",
+          "y": 413,
+          "seed": 47468
+        }
+      ],
+      "long": false
+    },
+    {
+      "session": 48,
+      "lane": 1,
+      "arrival": 40652504823,
+      "turns": [
+        {
+          "add": 127,
+          "added": "167fa8d2eaee04d8e2477845145faab119bbf10f29c0af0072ebf0de0ac7dc12",
+          "y": 616,
+          "seed": 48475
+        },
+        {
+          "add": 42,
+          "added": "1bf24546a35d96030d6270d30b38b3346adb29fcb64132647722f9b52e8142ec",
+          "y": 753,
+          "seed": 48476
+        },
+        {
+          "add": 23,
+          "added": "25bc12a7b86cdbd5caf11d93436c30dad6cf247afc6a23ce099387162f321216",
+          "y": 240,
+          "seed": 48477
+        }
+      ],
+      "long": false
+    },
+    {
+      "session": 49,
+      "lane": 1,
+      "arrival": 41106370853,
+      "turns": [
+        {
+          "add": 24,
+          "added": "e32c6117f04fc67626fa6fd5de548260971066a23ca118b65ba1bd50e289413f",
+          "y": 192,
+          "seed": 49484
+        },
+        {
+          "add": 18,
+          "added": "738044396c937437ac56c8b55d6c9be3664160d38d846a610390b8c47370c555",
+          "y": 262,
+          "seed": 49485
+        },
+        {
+          "add": 24,
+          "added": "0fd67e859e5a1c4105fa95b992d1b86056c30dc65a743f5a2017970a6dc8fd8a",
+          "y": 390,
+          "seed": 49486
+        },
+        {
+          "add": 14,
+          "added": "f45a7bafb8aab025d051d827355cdde8bd9d220072c52f878bc724e58b553de5",
+          "y": 335,
+          "seed": 49487
+        },
+        {
+          "add": 25,
+          "added": "071d569c2f2b1b1a7098d46864a3f52f75c484a400411539085265191a82b915",
+          "y": 482,
+          "seed": 49488
+        },
+        {
+          "add": 19,
+          "added": "f9707a04bbb32a26328ccbd4c27ba7bc58dbd5f96b0a666857e68afabaaa16e0",
+          "y": 312,
+          "seed": 49489
+        }
+      ],
+      "long": false
+    },
+    {
+      "session": 50,
+      "lane": 0,
+      "arrival": 41568693603,
+      "turns": [
+        {
+          "add": 21,
+          "added": "3a4421fc1ee507b7d733189ab2eb9d0acb7fd7b6d0da5ca85443cef472743125",
+          "y": 561,
+          "seed": 50493
+        },
+        {
+          "add": 28,
+          "added": "72c2c33d46614590567f1a06f4b356cf1d140c0e899df8070cc58d1700b76393",
+          "y": 560,
+          "seed": 50494
+        },
+        {
+          "add": 30,
+          "added": "691d78c56e8bdac7a1c4978b892cf733073bf53cf7277fa5470752d7b4ea0495",
+          "y": 443,
+          "seed": 50495
+        },
+        {
+          "add": 36,
+          "added": "cd02e613d890e2a4da7f2bde15276c2caa93022f76777d708e480125c71f76a5",
+          "y": 679,
+          "seed": 50496
+        }
+      ],
+      "long": false
+    },
+    {
+      "session": 51,
+      "lane": 0,
+      "arrival": 41803792119,
+      "turns": [
+        {
+          "add": 88,
+          "added": "1384af1bf776d33cf70e47b96e03cdadbc7c30db244bc50184313238cb377da5",
+          "y": 115,
+          "seed": 51502
+        },
+        {
+          "add": 23,
+          "added": "ad63ffb40aad8d75a90d97b12dbe59d5d5d4b84d939125e878964db6783b8535",
+          "y": 906,
+          "seed": 51503
+        }
+      ],
+      "long": false
+    },
+    {
+      "session": 52,
+      "lane": 0,
+      "arrival": 42114371440,
+      "turns": [
+        {
+          "add": 47,
+          "added": "8826ac18589a111ad519432dd079284c87ce60c2ab117ea75d7cd3528c567315",
+          "y": 443,
+          "seed": 52511
+        },
+        {
+          "add": 10,
+          "added": "2c2c8a563738b0e026511f2046214f1999b8266253880e901bb051c1641c2cb1",
+          "y": 279,
+          "seed": 52512
+        },
+        {
+          "add": 10,
+          "added": "a9cad084b1d5649487dc3dd00ba08e1cfbf5b87c81e210e251c1d080803e2e21",
+          "y": 312,
+          "seed": 52513
+        },
+        {
+          "add": 10,
+          "added": "87cb477350cd12a1979bc15eb3be2c06f95bd0f03a5249e003882e73220e48ee",
+          "y": 603,
+          "seed": 52514
+        }
+      ],
+      "long": false
+    },
+    {
+      "session": 53,
+      "lane": 0,
+      "arrival": 44873524234,
+      "turns": [
+        {
+          "add": 13,
+          "added": "53155a375666a86702716fad27181838e02c019776896e6be3c713e1a7861f68",
+          "y": 214,
+          "seed": 53520
+        },
+        {
+          "add": 10,
+          "added": "15835ef3446cd8a147d05bd25df841e7fcf3274aa8b77a981df15a82107a2151",
+          "y": 159,
+          "seed": 53521
+        },
+        {
+          "add": 13,
+          "added": "afc5ee78a57f6f48fa8a8af1b454dd7d4877f3b87674e8429d428d4e30641156",
+          "y": 121,
+          "seed": 53522
+        }
+      ],
+      "long": false
+    },
+    {
+      "session": 54,
+      "lane": 1,
+      "arrival": 45917748869,
+      "turns": [
+        {
+          "add": 3116,
+          "added": "2e2c6acb9b93b7778288315284b557ff7722ca13630edfe9c53621f1e9ab0803",
+          "y": 268,
+          "seed": 54529
+        },
+        {
+          "add": 81,
+          "added": "25b26fe062debb0e052043c7f7ea13e7b75072a2d4bfef181ce395d4dc3ac532",
+          "y": 249,
+          "seed": 54530
+        },
+        {
+          "add": 16,
+          "added": "125171e9a772ec5735f8f286487d00bcdc9d250a286d11e11a62814d39ad58c7",
+          "y": 223,
+          "seed": 54531
+        },
+        {
+          "add": 39,
+          "added": "93fcb960b91b925ffade329f0bf40457a67d10f07c3e0ad03cbb80d12e4a23ee",
+          "y": 222,
+          "seed": 54532
+        },
+        {
+          "add": 17,
+          "added": "130dc670c51f6c3aa7c6a6bc58ff943d4831cafde0aca5f8a3e2f8b0f7d85019",
+          "y": 129,
+          "seed": 54533
+        },
+        {
+          "add": 19,
+          "added": "144c2c6f6f40f96a1e8130603988fe01d801e4a081baec60825357e626b1ca08",
+          "y": 139,
+          "seed": 54534
+        },
+        {
+          "add": 59,
+          "added": "5e95105c9ecd2c0609426142f9e315f281efae924d6b70b6fe7c2bfc59b2e217",
+          "y": 241,
+          "seed": 54535
+        },
+        {
+          "add": 101,
+          "added": "a9a514b1babbe0945da2ea225d8f04021528689eaf9918c5be831060a0635d86",
+          "y": 233,
+          "seed": 54536
+        }
+      ],
+      "extension": "ef3098f09e847c9b32474c6703c0c6febb71d610911c31da4ec3340b50ad94ed",
+      "long": true
+    },
+    {
+      "session": 55,
+      "lane": 0,
+      "arrival": 46857131697,
+      "turns": [
+        {
+          "add": 10,
+          "added": "524ded81eb70873c81f82e0a491ae2e845dd9055fd8dbc36a554ee20c1b0e469",
+          "y": 115,
+          "seed": 55538
+        },
+        {
+          "add": 41,
+          "added": "3936527df65342e79b5a92090bac35e60dbc727e2a6b6823d8f0d54edcfdfe7f",
+          "y": 30,
+          "seed": 55539
+        },
+        {
+          "add": 15,
+          "added": "c17b9ba13ee22a89bb7c5062c48fc1c1d74c010feb1e82fabefde547c9758dd0",
+          "y": 45,
+          "seed": 55540
+        },
+        {
+          "add": 9,
+          "added": "fcbb8732ca056d4a3da4124a5d9d0fe8794135e5bcf99d0dc0e0c83f289ec408",
+          "y": 193,
+          "seed": 55541
+        },
+        {
+          "add": 70,
+          "added": "b8f1d211253e327d25e4fab649c596a0f6a752acfa198b7720d710c4ae600ea3",
+          "y": 142,
+          "seed": 55542
+        },
+        {
+          "add": 49,
+          "added": "09751b449f53c585b5f9a4ba9235799c0167c95594a692f7808e1ebb1e24be37",
+          "y": 61,
+          "seed": 55543
+        },
+        {
+          "add": 27,
+          "added": "c65a98da3a7e357ecce7db36acb5d86fc106934251f567b2110d7df9254277f0",
+          "y": 19,
+          "seed": 55544
+        },
+        {
+          "add": 11,
+          "added": "3f4e3123f961232ce480e69f28ffc89c0454dd7b41c0032ceebdb27e54e3d567",
+          "y": 109,
+          "seed": 55545
+        },
+        {
+          "add": 14,
+          "added": "bea1c6621f900aef76bc34ee828152ac3cc423a8d5acac3213f19d2169d22b8d",
+          "y": 120,
+          "seed": 55546
+        }
+      ],
+      "long": false
+    },
+    {
+      "session": 56,
+      "lane": 0,
+      "arrival": 47044834082,
+      "turns": [
+        {
+          "add": 19,
+          "added": "616f1732d04202bc639b3fe1afee55a6e980fe14629d6efde0f1fa8b3f480744",
+          "y": 282,
+          "seed": 56547
+        },
+        {
+          "add": 18,
+          "added": "61eab47a26f8adfaa3964ed5daefe3d95d7b4c6bd492991f4f45909a943e61b7",
+          "y": 143,
+          "seed": 56548
+        },
+        {
+          "add": 20,
+          "added": "7d94bae112e87c8cb7bc8248210152d71ca1a854297ee544f6bebeb4f908b757",
+          "y": 203,
+          "seed": 56549
+        },
+        {
+          "add": 26,
+          "added": "7f4076b5d284fe489559d468eb43644ff835f0ce6f93f4938bd9bc69fcf9959a",
+          "y": 250,
+          "seed": 56550
+        },
+        {
+          "add": 29,
+          "added": "79ba916a6ad9b7518ca72731e97f9e96039a2313aa3602de9e04421a21fc5a9f",
+          "y": 196,
+          "seed": 56551
+        },
+        {
+          "add": 18,
+          "added": "3964e2a98cceddeee56637f801fbc2dae5f54e11576c372a359931991a90906f",
+          "y": 290,
+          "seed": 56552
+        },
+        {
+          "add": 19,
+          "added": "e3d0ca4b04f0d6834c4333428db022f20199f42fa79bb257d664f27842378ffb",
+          "y": 766,
+          "seed": 56553
+        }
+      ],
+      "long": false
+    },
+    {
+      "session": 57,
+      "lane": 1,
+      "arrival": 48350938539,
+      "turns": [
+        {
+          "add": 41,
+          "added": "772539c33e7d89c534454dde3adfda63377d6d9c7f94e4f8f511b3ad36505e7f",
+          "y": 514,
+          "seed": 57556
+        },
+        {
+          "add": 43,
+          "added": "1adecdfbad0da47e7bf890b240a1632d3406358989f5f0236a71d925d56832bf",
+          "y": 525,
+          "seed": 57557
+        },
+        {
+          "add": 31,
+          "added": "1c93d06dc7b99d2a7931b4864e97fb06e54f4d37e9cd09561afabe0a1e1d2c81",
+          "y": 503,
+          "seed": 57558
+        }
+      ],
+      "long": false
+    },
+    {
+      "session": 58,
+      "lane": 0,
+      "arrival": 48529350739,
+      "turns": [
+        {
+          "add": 26,
+          "added": "dda66cada17c8ecaa76c1763904fce3f9dd916d2f53e9aaa52b8ed78a858e4aa",
+          "y": 250,
+          "seed": 58565
+        },
+        {
+          "add": 22,
+          "added": "cc33ec62ebc5e4eee7030331c435539cd3e27af85190852deea080a99a0ac15b",
+          "y": 215,
+          "seed": 58566
+        }
+      ],
+      "long": false
+    },
+    {
+      "session": 59,
+      "lane": 0,
+      "arrival": 49006508606,
+      "turns": [
+        {
+          "add": 603,
+          "added": "270e737edb84ea1c452015b84414c6472c92e035cb732382757c62db26e35126",
+          "y": 189,
+          "seed": 59574
+        },
+        {
+          "add": 81,
+          "added": "ba9a3ebd3b9688e5e3a5d5f02c4bc6d4412af487b19a6a42318ca73ee902f625",
+          "y": 778,
+          "seed": 59575
+        },
+        {
+          "add": 7,
+          "added": "809a058f1611eb522c04762ada878e8021b156fcb21c5a1b413c7eae6146e9de",
+          "y": 481,
+          "seed": 59576
+        }
+      ],
+      "long": true
+    },
+    {
+      "session": 60,
+      "lane": 0,
+      "arrival": 53565114975,
+      "turns": [
+        {
+          "add": 450,
+          "added": "3591bc0bf2d75a54fe087aff6c3d2cc0daae373470e3d86176c45bf3c50f503b",
+          "y": 334,
+          "seed": 60583
+        },
+        {
+          "add": 13,
+          "added": "1c0e78c5a52b567e205ad1e4d88699802f4934068e5a3523e3bc08bf36daa8ac",
+          "y": 173,
+          "seed": 60584
+        },
+        {
+          "add": 330,
+          "added": "59b91ca08a9a93097565d8580c84493b6ea71da676d70787d3b860353ee3445d",
+          "y": 346,
+          "seed": 60585
+        },
+        {
+          "add": 83,
+          "added": "54265fadcab61f9a24f962513cc2f9cbfa3e38b2c080a19455500d6a5b31eff8",
+          "y": 362,
+          "seed": 60586
+        }
+      ],
+      "long": false
+    },
+    {
+      "session": 61,
+      "lane": 1,
+      "arrival": 54586765555,
+      "turns": [
+        {
+          "add": 12,
+          "added": "755d10bd43bdde3fd22f4a6fa2d6e4c75b65cb5be9a32bd176dbd5e4896a968f",
+          "y": 18,
+          "seed": 61592
+        },
+        {
+          "add": 269,
+          "added": "9df99bd67b8e08abde7c9434f9abf5ddab31a283038936b11b7681c7639d0620",
+          "y": 84,
+          "seed": 61593
+        },
+        {
+          "add": 21,
+          "added": "26233f72b267e1664b10ff81b46d8afc4531dac653115b00c18ad0e394065bf2",
+          "y": 191,
+          "seed": 61594
+        },
+        {
+          "add": 40,
+          "added": "0337a00dcafca675cfd4ffa99b6e88e51b1140f245457e41cd0918a8a241dd65",
+          "y": 26,
+          "seed": 61595
+        },
+        {
+          "add": 580,
+          "added": "39af9dac2a0a89366ae1c2a9eae35df639b00b6a353c4eb01d39edf65964ab83",
+          "y": 169,
+          "seed": 61596
+        },
+        {
+          "add": 469,
+          "added": "bb437d30bc8a3c99b1630ac8ff24c5ac8cdc8a1d82b4f363f80a273048563c50",
+          "y": 233,
+          "seed": 61597
+        }
+      ],
+      "long": false
+    },
+    {
+      "session": 62,
+      "lane": 0,
+      "arrival": 55400837625,
+      "turns": [
+        {
+          "add": 98,
+          "added": "7206ee14a37b1d59f7bdc21fbaf9d123dfd4314aa9c728029cdf55b16465603d",
+          "y": 150,
+          "seed": 62601
+        },
+        {
+          "add": 13,
+          "added": "ebada6fb37d1dab941884a581e85996f1e3aa5d68b4798da9fa018d2aa96a5f4",
+          "y": 196,
+          "seed": 62602
+        }
+      ],
+      "long": false
+    },
+    {
+      "session": 63,
+      "lane": 0,
+      "arrival": 56554796415,
+      "turns": [
+        {
+          "add": 247,
+          "added": "8fceb31cf4ca6dd2ec185d51bc3dbb47038d774bcd59980412e9698c7617ba81",
+          "y": 461,
+          "seed": 63610
+        },
+        {
+          "add": 13,
+          "added": "42497019191a2145acf5100ab179e28d9db246cea30e4028c0f2d085a9b38683",
+          "y": 340,
+          "seed": 63611
+        },
+        {
+          "add": 18,
+          "added": "d07c40a6ece2c02e5b2b5de14396863cbc1d9804914564209040ed9be4fa84ac",
+          "y": 347,
+          "seed": 63612
+        },
+        {
+          "add": 15,
+          "added": "00bfb1ce9d01b0e5b75d528412d03c79db8cc2754020b5e4e469abcea84ced98",
+          "y": 349,
+          "seed": 63613
+        }
+      ],
+      "long": false
+    },
+    {
+      "session": 64,
+      "lane": 1,
+      "arrival": 58405363149,
+      "turns": [
+        {
+          "add": 3139,
+          "added": "10163dc4e19ef7e6e8b4aa40d142651ba4d37c9bc804e03db1720010bfbd90ed",
+          "y": 45,
+          "seed": 64619
+        },
+        {
+          "add": 31,
+          "added": "a85c1cee5acbdfa54ce21c8392d20b0ee8f0fc34773278b5c6a06fb135a4f127",
+          "y": 52,
+          "seed": 64620
+        }
+      ],
+      "extension": "4b8b75cf63cddf34d7fed55ff0264e79e8ae9b8e0b5d3f2f5dfd05068dd43a9c",
+      "long": true
+    },
+    {
+      "session": 65,
+      "lane": 0,
+      "arrival": 59901471981,
+      "turns": [
+        {
+          "add": 56,
+          "added": "49eb10781667c32afcad02cc441433f7426fda8358c6a79b9301009ac060c479",
+          "y": 495,
+          "seed": 65628
+        },
+        {
+          "add": 141,
+          "added": "0cc85891ae8b2da72900582c023fed6c25f2bc6fefab9504622c03b84f0fa834",
+          "y": 472,
+          "seed": 65629
+        },
+        {
+          "add": 104,
+          "added": "d3340ca89a34743fe34356a849d8d4b50a6a80444fe9f40e9c32c698dab5ab3e",
+          "y": 454,
+          "seed": 65630
+        },
+        {
+          "add": 99,
+          "added": "c99e7babbad660af5f6405438e3324f95fe2a9604ef6815c4977f79335cfc023",
+          "y": 104,
+          "seed": 65631
+        }
+      ],
+      "long": false
+    },
+    {
+      "session": 66,
+      "lane": 1,
+      "arrival": 60161601239,
+      "turns": [
+        {
+          "add": 9,
+          "added": "fae56002c2fdc1ebf72b4fc8ad9f072c5b3acfaf4471678efd34effcb7b65e78",
+          "y": 214,
+          "seed": 66637
+        },
+        {
+          "add": 21,
+          "added": "3c4801c4d8a59ff2c56ff8774721582a95eb4720ef59250b9cd54e7055200a89",
+          "y": 246,
+          "seed": 66638
+        },
+        {
+          "add": 15,
+          "added": "e083e980936dcb80dba16326412657d72c8611e3d86394b041cf75b18f38c2c4",
+          "y": 281,
+          "seed": 66639
+        }
+      ],
+      "long": false
+    },
+    {
+      "session": 67,
+      "lane": 0,
+      "arrival": 60194227994,
+      "turns": [
+        {
+          "add": 98,
+          "added": "8e31e11cfe1d59eda6f15d70d0a82ae31efa61a394a55b9ea220893a3023119e",
+          "y": 165,
+          "seed": 67646
+        },
+        {
+          "add": 22,
+          "added": "83896ef0ddab20a004aee0f5e0584ec7e52047a6503a80eca11437666029a505",
+          "y": 190,
+          "seed": 67647
+        },
+        {
+          "add": 25,
+          "added": "b446b53ffe12061dffb5a5785d02e16eaa9dec8cc7d1f340cf810c13114eaeba",
+          "y": 208,
+          "seed": 67648
+        }
+      ],
+      "long": false
+    },
+    {
+      "session": 68,
+      "lane": 1,
+      "arrival": 60573226037,
+      "turns": [
+        {
+          "add": 21,
+          "added": "ef4b5993940915bac14aaf2309c602233a5c34fe8f20995c0d3bda5806ea16d2",
+          "y": 127,
+          "seed": 68655
+        },
+        {
+          "add": 22,
+          "added": "1229b87a9c390f41caaccc2eb7ab3de90b8c090089f267eeb25ee6c6ed7f8468",
+          "y": 267,
+          "seed": 68656
+        },
+        {
+          "add": 31,
+          "added": "368bc4a991ed36b30191f3cfaefe0c2d64bdf1cbec77015a3989a8763be457d8",
+          "y": 231,
+          "seed": 68657
+        },
+        {
+          "add": 22,
+          "added": "fe5e11c1ab695b350f27ab7ccf128ee52293ae4d8ea870dffedf21c7217f9120",
+          "y": 315,
+          "seed": 68658
+        },
+        {
+          "add": 24,
+          "added": "73a0f40508ec7bb71abd9bd0b1d78dc1aa775aa91cf6b1fbf5dc34c966fc3f45",
+          "y": 375,
+          "seed": 68659
+        },
+        {
+          "add": 22,
+          "added": "c19fbc7feb726b5d7f0f3f984b3f930157fce4d85ed841d4dee060057614d94c",
+          "y": 464,
+          "seed": 68660
+        }
+      ],
+      "long": false
+    },
+    {
+      "session": 69,
+      "lane": 1,
+      "arrival": 60884846870,
+      "turns": [
+        {
+          "add": 3308,
+          "added": "539a341cbed531e15e6671d3c6b5f0027f3dc793394fcb6db23e8c03b3513c5a",
+          "y": 188,
+          "seed": 69664
+        },
+        {
+          "add": 11,
+          "added": "5c6ce7b2f70af80038bba738bc3597f3d7f6a0f2d2740a536c7b4cf68010012b",
+          "y": 132,
+          "seed": 69665
+        },
+        {
+          "add": 13,
+          "added": "469619db04fcaf6e1cec3e48d26982097e36efe50d0d5d23abbdf2b39d9f5acf",
+          "y": 33,
+          "seed": 69666
+        },
+        {
+          "add": 53,
+          "added": "555a9d596fd76308fc8261ab4ae167e8d43d73f22256b41ff05921766051f535",
+          "y": 247,
+          "seed": 69667
+        },
+        {
+          "add": 26,
+          "added": "b9246418fb13b177c69db4594c7a9b5518e90774b226636ba533664d9d2ef3b0",
+          "y": 216,
+          "seed": 69668
+        },
+        {
+          "add": 32,
+          "added": "c30457d6c9a1b0469b4e2651c4b6819d59d3ce234c85d89fac5c2db7423da94c",
+          "y": 103,
+          "seed": 69669
+        },
+        {
+          "add": 521,
+          "added": "1c31d4baac07567f8c3f273c4ed19cfb59c4ad7ff7615ae7f73384746f31022d",
+          "y": 145,
+          "seed": 69670
+        }
+      ],
+      "extension": "d29580ca3040cb0dfdbe69a84ba60b0ccf8abc63532c2be9ff60b42146391ac8",
+      "long": true
+    },
+    {
+      "session": 70,
+      "lane": 1,
+      "arrival": 61121814084,
+      "turns": [
+        {
+          "add": 35,
+          "added": "031a5bba7356dbb363e86e238f98e54d7e028be109ff0a7b7b7af8ba9032f53a",
+          "y": 314,
+          "seed": 70673
+        },
+        {
+          "add": 32,
+          "added": "71fbb194047546e669d23fb55b7d9ea285c0c97de58ec40444af4c4bd4e237d4",
+          "y": 315,
+          "seed": 70674
+        },
+        {
+          "add": 14,
+          "added": "b848f2486ca6950ef370f73d15d4bc07d803e88cd457ae7df59e2638f9a207d7",
+          "y": 310,
+          "seed": 70675
+        }
+      ],
+      "long": false
+    },
+    {
+      "session": 71,
+      "lane": 1,
+      "arrival": 63984935390,
+      "turns": [
+        {
+          "add": 3197,
+          "added": "95bd2396ca7e04811ead81f9756958335b989b9f1b43a2c4b3903aa66c9a71ac",
+          "y": 31,
+          "seed": 71682
+        },
+        {
+          "add": 12,
+          "added": "8b4bc0949494471d593a2de190f4c41c10fe010250605697aeacc8ef062f6e53",
+          "y": 49,
+          "seed": 71683
+        },
+        {
+          "add": 158,
+          "added": "a4214a64369d35da2e3f783a28d992174a15127a317feffa2c326e989ebfc796",
+          "y": 153,
+          "seed": 71684
+        },
+        {
+          "add": 242,
+          "added": "553b6cd17f06b94f3fc235b0d542007d3d082b5491ca1e7e832c92d7997a708b",
+          "y": 164,
+          "seed": 71685
+        },
+        {
+          "add": 280,
+          "added": "fd62de92378cab2b1345515069833422fd278476a954196c0dc5d6673af3628c",
+          "y": 267,
+          "seed": 71686
+        },
+        {
+          "add": 14,
+          "added": "a1b33481d315c41bca29cc03388e91e7102ae44b3649838af19ff353b86f3d07",
+          "y": 22,
+          "seed": 71687
+        },
+        {
+          "add": 35,
+          "added": "6049c016a251046272d0870943f39c895b7d126d6f4949b7324bc5513c1f9848",
+          "y": 29,
+          "seed": 71688
+        },
+        {
+          "add": 22,
+          "added": "985400c9d097a8958148991393adbe098e27adf7118c57ea7759ada897a66bcd",
+          "y": 62,
+          "seed": 71689
+        },
+        {
+          "add": 34,
+          "added": "a70aadb454fca69fc63f6487ff1d929bd37d0eb07ad05e57805ca8edd8a2a4e3",
+          "y": 56,
+          "seed": 71690
+        },
+        {
+          "add": 26,
+          "added": "062a48869abb74231af6963e9f682bd3a331afc7d972af333575113c16ce4b83",
+          "y": 143,
+          "seed": 71691
+        },
+        {
+          "add": 16,
+          "added": "7d670c1e8de782f65d3be8a0297a6b4feb4b6724e0293735c5befdf92f78e9d2",
+          "y": 40,
+          "seed": 71692
+        },
+        {
+          "add": 12,
+          "added": "30a0477e453fa00d182992f2f43c5c96b180081b986e95c174ca4685a93109e0",
+          "y": 92,
+          "seed": 71693
+        }
+      ],
+      "extension": "ff8019e92efde446036d18e79f2b164aa6d7793e724db31f7594ee441867ba42",
+      "long": true
+    },
+    {
+      "session": 72,
+      "lane": 1,
+      "arrival": 66075378236,
+      "turns": [
+        {
+          "add": 21,
+          "added": "2bd6cc2543b924bdf2749ea2be39a1453aa64776e7183b619c7d9cd8cf9b7c59",
+          "y": 135,
+          "seed": 72691
+        },
+        {
+          "add": 10,
+          "added": "c5dce0b80623166cda20b827a7f5c0c8d32a5a69b9f510a7325892a32d53ebb9",
+          "y": 131,
+          "seed": 72692
+        }
+      ],
+      "long": false
+    },
+    {
+      "session": 73,
+      "lane": 0,
+      "arrival": 66453244540,
+      "turns": [
+        {
+          "add": 33,
+          "added": "7517cb6702033f5b630c0223c5e908c8f3d272824607853dafb7e954698bac76",
+          "y": 486,
+          "seed": 73700
+        },
+        {
+          "add": 23,
+          "added": "065dbc7f397c8474c9494e6a8ad15c17b9b84df868a9f4aa72ca9dc328625c49",
+          "y": 608,
+          "seed": 73701
+        },
+        {
+          "add": 22,
+          "added": "3cb478dec4c6ab7db24a79ac98d5ee05e9ff2f50f43dd6f748e35afd30da67d1",
+          "y": 767,
+          "seed": 73702
+        }
+      ],
+      "long": false
+    },
+    {
+      "session": 74,
+      "lane": 1,
+      "arrival": 67518727705,
+      "turns": [
+        {
+          "add": 25,
+          "added": "376e5e9a2719ce288a2964d1a0b129f7922a7f29be3937554e2ff33eed9f306a",
+          "y": 302,
+          "seed": 74709
+        },
+        {
+          "add": 16,
+          "added": "a75c0a96f428cf286739253d46484c9d5fa1d878171656fbb5eb1eecb6be2607",
+          "y": 158,
+          "seed": 74710
+        },
+        {
+          "add": 43,
+          "added": "fdc466479f470132cfb01d011e7e784f007fd72321b156e47b9109bd753daefc",
+          "y": 386,
+          "seed": 74711
+        }
+      ],
+      "long": false
+    },
+    {
+      "session": 75,
+      "lane": 0,
+      "arrival": 68022299536,
+      "turns": [
+        {
+          "add": 3088,
+          "added": "192ff0193a6d356330ebd851961a7e2e281f01bea1b55dbd398b997969b2a7b5",
+          "y": 281,
+          "seed": 75718
+        },
+        {
+          "add": 12,
+          "added": "0488c0d256b1c86eeb0a90330f28510775ade00b4dbef2327efb4012bd870c02",
+          "y": 236,
+          "seed": 75719
+        }
+      ],
+      "extension": "402eb31a55a5a37c5991fd07c1a38664b506dbfa060215111e8bb362b9326ab4",
+      "long": true
+    },
+    {
+      "session": 76,
+      "lane": 0,
+      "arrival": 70482095199,
+      "turns": [
+        {
+          "add": 141,
+          "added": "e94d219c7fb190231eab71c618feec4e1b0f5d458da82020676c257377396b2a",
+          "y": 7,
+          "seed": 76727
+        },
+        {
+          "add": 31,
+          "added": "423dba9c7a083b5076aa53aa3d5d7a9e8fcfd7b8c4a312faea26e33532824bd0",
+          "y": 13,
+          "seed": 76728
+        }
+      ],
+      "long": false
+    },
+    {
+      "session": 77,
+      "lane": 0,
+      "arrival": 71096157397,
+      "turns": [
+        {
+          "add": 3095,
+          "added": "4f3686843c9115fce4022f5d8ed87ffd0618f78c4154a7328a1f275ce5e3d7f2",
+          "y": 76,
+          "seed": 77736
+        },
+        {
+          "add": 16,
+          "added": "52cbc65269869652ac7909e0a3c255f4a578ccea366f7cf55e64a98e99769c7d",
+          "y": 396,
+          "seed": 77737
+        },
+        {
+          "add": 23,
+          "added": "233f492159980ffe91d6a46e426a0caa4fae339c4261696316a8477b30aa77bd",
+          "y": 492,
+          "seed": 77738
+        }
+      ],
+      "extension": "aa3f47fb25b6906bea41fb861f4967b2325abb4eee118ed9120b4b9e3ace0908",
+      "long": true
+    },
+    {
+      "session": 78,
+      "lane": 1,
+      "arrival": 71403879151,
+      "turns": [
+        {
+          "add": 11,
+          "added": "197ecb713f3f3dffe35281918f00959dfd2a0c6b3bd3c8d0c366ea4ed4753af0",
+          "y": 274,
+          "seed": 78745
+        },
+        {
+          "add": 12,
+          "added": "33443869ecb2d17f17a5a64dd05e9e3f0a3937aec48ebbb1cdeaf0c7fd15422e",
+          "y": 121,
+          "seed": 78746
+        }
+      ],
+      "long": false
+    },
+    {
+      "session": 79,
+      "lane": 0,
+      "arrival": 71687074647,
+      "turns": [
+        {
+          "add": 13,
+          "added": "8d1f66817c09c7506f896cc0913eb0ad2aafcda5402cde20bb6d2d3577c3fadb",
+          "y": 268,
+          "seed": 79754
+        },
+        {
+          "add": 18,
+          "added": "848b71bca7dfcc94f3cafd2302e813e7000a48a2c76499fbd088eff0097fc276",
+          "y": 264,
+          "seed": 79755
+        },
+        {
+          "add": 19,
+          "added": "062d395a963b83111536b33e90c8d91235692db59bbbfb07a5680f744174b6bc",
+          "y": 302,
+          "seed": 79756
+        },
+        {
+          "add": 18,
+          "added": "227055ba84b2f2f47b80acf73b3bc14b72a8f2a9a61f35a52d31b781a83274c6",
+          "y": 226,
+          "seed": 79757
+        },
+        {
+          "add": 19,
+          "added": "badfce8e28a0606ec67c431342271fe6a6edd5d122a40ad9c8ed64358acd758e",
+          "y": 255,
+          "seed": 79758
+        },
+        {
+          "add": 12,
+          "added": "c610f812f00475cc9fd8962f4d42761b32abeaef51e1adb50786f8428f22ca50",
+          "y": 184,
+          "seed": 79759
+        }
+      ],
+      "long": false
+    },
+    {
+      "session": 80,
+      "lane": 0,
+      "arrival": 72511169439,
+      "turns": [
+        {
+          "add": 16,
+          "added": "36aeb47499f792425179215e53a01b29d8fe7fbaf78fc3c83292fd079f5e9d78",
+          "y": 404,
+          "seed": 80763
+        },
+        {
+          "add": 27,
+          "added": "60cbaacbe122bab29efa912527f76c353ea83d17edd873a8b71db36e92e0c58b",
+          "y": 303,
+          "seed": 80764
+        },
+        {
+          "add": 16,
+          "added": "369dd86025bb737fd4ea14bddc2252af76ce83405d7db110d3a504f57c61149b",
+          "y": 672,
+          "seed": 80765
+        },
+        {
+          "add": 18,
+          "added": "8cf4a84c7382ad6100d8af577332a21937803bdac9a5a697c4ba7f1e1b7ec3a5",
+          "y": 568,
+          "seed": 80766
+        }
+      ],
+      "long": false
+    },
+    {
+      "session": 81,
+      "lane": 1,
+      "arrival": 72815986288,
+      "turns": [
+        {
+          "add": 3114,
+          "added": "d3805497902a13c5c6b3a60a1cb882cf59a4f97050469c9c3dee0d01a5d7d675",
+          "y": 470,
+          "seed": 81772
+        },
+        {
+          "add": 14,
+          "added": "f0e69fcd7038e862bba7458b2d611119897da6cb9438b96b22ddd164f8cc1aa7",
+          "y": 529,
+          "seed": 81773
+        },
+        {
+          "add": 44,
+          "added": "540b7faf00f7e8490719e6f121d0cf80bce831e27b169325d3ef82442cb677dc",
+          "y": 471,
+          "seed": 81774
+        },
+        {
+          "add": 17,
+          "added": "ba230522b029c92ee4b8f9965c96dfcc07ca26de22be1b15fc2ff15608b752d6",
+          "y": 694,
+          "seed": 81775
+        }
+      ],
+      "extension": "3fa2d1b321c6bdffd558b096b33881ac7987434516df42bec463d0f899ee6126",
+      "long": true
+    },
+    {
+      "session": 82,
+      "lane": 1,
+      "arrival": 73694465931,
+      "turns": [
+        {
+          "add": 25,
+          "added": "6bb2107b4e86e27e0cc0d23e8b574fa16ee302ae74261d9872c6e443afc51520",
+          "y": 129,
+          "seed": 82781
+        },
+        {
+          "add": 25,
+          "added": "f68662466ad7aea9a8e73d9c5246c6a83f67f629e45322547c84a14af08338d5",
+          "y": 207,
+          "seed": 82782
+        }
+      ],
+      "long": false
+    },
+    {
+      "session": 83,
+      "lane": 1,
+      "arrival": 75975513467,
+      "turns": [
+        {
+          "add": 6,
+          "added": "3870a805c6c64bbfb75dff0cbc9ddd4c4ce080706563e07ff2ba898a10a4ba09",
+          "y": 9,
+          "seed": 83790
+        },
+        {
+          "add": 157,
+          "added": "d02549101765a5cb72334dfbfe540bd75702839517f05cc455d95356fe95b7b0",
+          "y": 418,
+          "seed": 83791
+        },
+        {
+          "add": 9,
+          "added": "208ecebc4f03a337f73b0b9f593ad8c67480c7dd6ead3d222735529a350ffa27",
+          "y": 65,
+          "seed": 83792
+        },
+        {
+          "add": 183,
+          "added": "33fabc4aec34a70de1db76c91c70df8469209160d1fdece00ea15850c380d086",
+          "y": 122,
+          "seed": 83793
+        },
+        {
+          "add": 48,
+          "added": "a1f3d3df6213ca13312b178bcd3f9b619487bcc7f9126d36a8c72854140b03f0",
+          "y": 345,
+          "seed": 83794
+        },
+        {
+          "add": 103,
+          "added": "3bcd3a5683f19ab8de2557b47adcfe3e8cd80c0d1d049e182e7928269530abaa",
+          "y": 248,
+          "seed": 83795
+        },
+        {
+          "add": 107,
+          "added": "8f505cccd0933cd2b2d066f1efea0af1c0728c04e817846264a623b09658ce14",
+          "y": 271,
+          "seed": 83796
+        },
+        {
+          "add": 9,
+          "added": "6e36b98c7d5260ba6d1a2c67e077a891b5ae967c9d303138c3532961cb297e8b",
+          "y": 236,
+          "seed": 83797
+        }
+      ],
+      "long": false
+    },
+    {
+      "session": 84,
+      "lane": 1,
+      "arrival": 76485340431,
+      "turns": [
+        {
+          "add": 3082,
+          "added": "33e9a934d002fc1184b853057ec3b270745a0ccafa11a2c54b542c92002f9e87",
+          "y": 38,
+          "seed": 84799
+        },
+        {
+          "add": 10,
+          "added": "02d119bc1ca1076798abde2742ec80dabb82513be20d4681db1f63cbeedf95b9",
+          "y": 377,
+          "seed": 84800
+        },
+        {
+          "add": 13,
+          "added": "349ce627cc1cc88e9e8bd0f3b87c6d6c75cbaa1477f3cb7ef15674c3dc45a7ac",
+          "y": 474,
+          "seed": 84801
+        },
+        {
+          "add": 12,
+          "added": "06207407187e60c464d82217e59ec601241a6d799bb2ed2c4982df6763b064e4",
+          "y": 552,
+          "seed": 84802
+        },
+        {
+          "add": 12,
+          "added": "ce2e483ce91436b60b6d2f1f9404d91d5a6407af0d3d30220d760dfc88ca68a0",
+          "y": 478,
+          "seed": 84803
+        }
+      ],
+      "extension": "81b3167257138317e563142eb9464641b7f7ddf0823cdde386f317a567cb788f",
+      "long": true
+    },
+    {
+      "session": 85,
+      "lane": 0,
+      "arrival": 76732931348,
+      "turns": [
+        {
+          "add": 15,
+          "added": "5e43de93732b2fe0656f0ae3df20ea4f4bf2dd103902b9656a3eae92f4a72b1e",
+          "y": 321,
+          "seed": 85808
+        },
+        {
+          "add": 17,
+          "added": "1ab157399095421fd2559fc95e158baf61d84eb6ab224d82adc697d23b10ce03",
+          "y": 278,
+          "seed": 85809
+        },
+        {
+          "add": 13,
+          "added": "d66356e66db107bb3a6d9c0d9366d22b00f20abc1aa655a6c3eeb52d48b558ae",
+          "y": 238,
+          "seed": 85810
+        },
+        {
+          "add": 14,
+          "added": "f36f8768d93f97a05fce1d4e3c6a382135e3a27162828fd2addedcb17fae684c",
+          "y": 271,
+          "seed": 85811
+        },
+        {
+          "add": 10,
+          "added": "aa4d62dc1b5222daf8c95fa0b487c89095060598a884e5beb8a4db5f293fa0ee",
+          "y": 286,
+          "seed": 85812
+        },
+        {
+          "add": 18,
+          "added": "69a78fb5113f213cfaf9eec54a64bb327265dbc596bf91d07eb8ac8ee13ef621",
+          "y": 328,
+          "seed": 85813
+        },
+        {
+          "add": 14,
+          "added": "792e4c9216b40425c7595bebc75b18c8a3cd50872237bb445d7812d719753c58",
+          "y": 362,
+          "seed": 85814
+        }
+      ],
+      "long": false
+    },
+    {
+      "session": 86,
+      "lane": 0,
+      "arrival": 82739552781,
+      "turns": [
+        {
+          "add": 3328,
+          "added": "a92260fbdaad768995a2e5138ddffd3fd24e6cfdb04bec0a73822de6c452ad2c",
+          "y": 22,
+          "seed": 86817
+        },
+        {
+          "add": 8,
+          "added": "a29d49222445fc70648dc10823b693ff7c42066381eefdcf4897bcae231bf4bb",
+          "y": 99,
+          "seed": 86818
+        },
+        {
+          "add": 23,
+          "added": "cc56ff1dc00cd23dcefb32ddf46792d36a33f661827330e57decadb1a8a497da",
+          "y": 127,
+          "seed": 86819
+        },
+        {
+          "add": 36,
+          "added": "13949d3724cfbd37401294bce16b6fcb3b1f993a3b501dcc705fcefc22e7ef6e",
+          "y": 252,
+          "seed": 86820
+        },
+        {
+          "add": 26,
+          "added": "f61f3938fd8fd9a516a769d02ef0c1d85934ac53c0e41905c5d572b1678274e7",
+          "y": 187,
+          "seed": 86821
+        },
+        {
+          "add": 8,
+          "added": "9e01e2f36955797fe09b3d47f48c4a7cefc0b3aa03a985a6306f428dde8a8452",
+          "y": 135,
+          "seed": 86822
+        },
+        {
+          "add": 7,
+          "added": "f067dfd78ebd4bb30eb8e2065ff1cbd92dda3570d7ac32517966e8c9d48eb41c",
+          "y": 145,
+          "seed": 86823
+        },
+        {
+          "add": 47,
+          "added": "a757ad65006b559e90a2cc4b83690e58daf33b20b363f1c5daae7963fd943d1e",
+          "y": 226,
+          "seed": 86824
+        }
+      ],
+      "extension": "fe4805312041ac7e56e19cfd7c4afdc8feeb2937294cebc00e153e35d111cf7f",
+      "long": true
+    },
+    {
+      "session": 87,
+      "lane": 1,
+      "arrival": 83451936388,
+      "turns": [
+        {
+          "add": 52,
+          "added": "799c290fe134b3dccf38990c417797cc7501f042db1992f3412b4d15ef73c264",
+          "y": 441,
+          "seed": 87826
+        },
+        {
+          "add": 69,
+          "added": "db224f24c52b5d98613ac7225e679ba25e99050ce574608e1fc62473149314e6",
+          "y": 522,
+          "seed": 87827
+        },
+        {
+          "add": 20,
+          "added": "b000f288d67ad56ee76123d78e697b0ac3c044c1107e4c340e8fe07bf6ad0cd9",
+          "y": 450,
+          "seed": 87828
+        },
+        {
+          "add": 17,
+          "added": "9b5f6c103b13e6dfb4bceb517f805eac2e81189e605268623cedbce55ea637bc",
+          "y": 374,
+          "seed": 87829
+        }
+      ],
+      "long": false
+    },
+    {
+      "session": 88,
+      "lane": 1,
+      "arrival": 83547246921,
+      "turns": [
+        {
+          "add": 3163,
+          "added": "0e1396b8d40e1c991c99656ef6f6ec9d2af1e98d8667cce3db6c5aa9245b5bce",
+          "y": 169,
+          "seed": 88835
+        },
+        {
+          "add": 37,
+          "added": "b9242123957cb335d5012c7d069855a03b21e580f266fd41df32e4f154436243",
+          "y": 169,
+          "seed": 88836
+        },
+        {
+          "add": 18,
+          "added": "3ec214851fa13ca144340e55aaacdb077bfbfb432516d6c13216c99ff5d0735b",
+          "y": 282,
+          "seed": 88837
+        },
+        {
+          "add": 19,
+          "added": "d5a7650356efdbe41b9f7b70373c967087a9f845c0df36b3d855c4bb0cf8b897",
+          "y": 287,
+          "seed": 88838
+        },
+        {
+          "add": 18,
+          "added": "e8a92cf804bb2900bc470c24f7dc08624718446e18492bcba503e73943496ee4",
+          "y": 158,
+          "seed": 88839
+        },
+        {
+          "add": 25,
+          "added": "7568b069bd256d2aba670c97a3ce31700b025e35c14624f156c3ebff449ac667",
+          "y": 381,
+          "seed": 88840
+        },
+        {
+          "add": 13,
+          "added": "18083e9d5da668bf53952d2561ad58ac57421dae321c8e7b5b4ca5c58dde0a4d",
+          "y": 156,
+          "seed": 88841
+        },
+        {
+          "add": 13,
+          "added": "325c95d9cc23e953eaaf22c915118f6dfad78a25ac3aaf88b33d1cde8bea52a2",
+          "y": 83,
+          "seed": 88842
+        },
+        {
+          "add": 13,
+          "added": "2007a2b29b41705978ac3a5967716a30c835f5aaa5a22c563d5a0a746a43ab55",
+          "y": 18,
+          "seed": 88843
+        }
+      ],
+      "extension": "b5af709348fcea1c1844fb787400e7723ac823ab965dc7d574e08c5c320c4e5d",
+      "long": true
+    },
+    {
+      "session": 89,
+      "lane": 0,
+      "arrival": 83595509419,
+      "turns": [
+        {
+          "add": 3113,
+          "added": "1ff09e37ac3ba4c79494ff6356fbae65cdbde8ed0d91e74c4d4148e34d56262e",
+          "y": 172,
+          "seed": 89844
+        },
+        {
+          "add": 68,
+          "added": "8e20c82e322a79e7ccc9c8d9af05993abcc22de96f972f72fafa12eac1af65f3",
+          "y": 450,
+          "seed": 89845
+        },
+        {
+          "add": 62,
+          "added": "15fe6de09cb34935877dced8baeafcd7eea3c19030b5cf594bbf3749214f55b6",
+          "y": 348,
+          "seed": 89846
+        },
+        {
+          "add": 8,
+          "added": "a43b26c667867af5fc7eb125f7774277f612152b5c40fd11f5ce7e705546d886",
+          "y": 52,
+          "seed": 89847
+        },
+        {
+          "add": 43,
+          "added": "08e251562dfa77f9646d545f324846f3848aeb7eb44d843212b794535563ae2b",
+          "y": 423,
+          "seed": 89848
+        },
+        {
+          "add": 59,
+          "added": "ee430aa321204f14f286f85598be37935d229e80330325bc68e595c4b1d3f868",
+          "y": 377,
+          "seed": 89849
+        }
+      ],
+      "extension": "23f52e6d188258060d60ac964d1538f033ba157560e01f9e41d900aa5a7e7448",
+      "long": true
+    },
+    {
+      "session": 90,
+      "lane": 0,
+      "arrival": 83711649077,
+      "turns": [
+        {
+          "add": 316,
+          "added": "bf9c4da62d39eec973b132eaa47931637cefeeaec56bfd85aa9f527d75e1ab4b",
+          "y": 1,
+          "seed": 90853
+        },
+        {
+          "add": 317,
+          "added": "dd60fdb4804d0d4101b36437071d211a5a0d9652ffd8b5640c38a2dec05cc1d9",
+          "y": 15,
+          "seed": 90854
+        },
+        {
+          "add": 12,
+          "added": "3ec20b60237d2988c12dc406248bb4adf6510a6b04bf7638d73afafef669443d",
+          "y": 181,
+          "seed": 90855
+        },
+        {
+          "add": 71,
+          "added": "1ea702614049dfb7027351dae9d027ec6a224ece7af90ea4d51350ff41d3f858",
+          "y": 307,
+          "seed": 90856
+        },
+        {
+          "add": 34,
+          "added": "8795e2de7228d255659440ffd81a55723ca573606b25c28a9438a74c27c9089a",
+          "y": 104,
+          "seed": 90857
+        },
+        {
+          "add": 24,
+          "added": "551d366f45349e0675121c0e47fd6d7c8ad80cec051870890cc88e5d643b8983",
+          "y": 126,
+          "seed": 90858
+        },
+        {
+          "add": 19,
+          "added": "8c2cd51ebe67e59878c2e1e5d476ea586e8b8a3ef329fc5907d753491c7badaf",
+          "y": 123,
+          "seed": 90859
+        },
+        {
+          "add": 23,
+          "added": "2354f1394568b62b6970791118be118f726d85d6d9215929d981bd94758f3f0e",
+          "y": 50,
+          "seed": 90860
+        },
+        {
+          "add": 50,
+          "added": "b77255a8281c7db7ee3a4232a071b45d0d03d56c4b5aee19aa97c767bbbed6f9",
+          "y": 87,
+          "seed": 90861
+        }
+      ],
+      "long": false
+    },
+    {
+      "session": 91,
+      "lane": 0,
+      "arrival": 84699022474,
+      "turns": [
+        {
+          "add": 20,
+          "added": "9d27fdacba3b1d14fef793a4df3f5f18e37468b806add2697c520e9b1ec3516e",
+          "y": 221,
+          "seed": 91862
+        },
+        {
+          "add": 19,
+          "added": "23d3bae17ea61b0509525340e76dc50945d6c1b0a5ddec3c048b33235453c7aa",
+          "y": 602,
+          "seed": 91863
+        },
+        {
+          "add": 20,
+          "added": "b914b49d84749f9dce95166f5eb93e1fa06507bfd00e5b02f43bcbf7325bdb12",
+          "y": 849,
+          "seed": 91864
+        },
+        {
+          "add": 12,
+          "added": "4505973d9d94879e9b0821047d03b1043e0d1f370f4e84e469b7739b2bd60e1d",
+          "y": 517,
+          "seed": 91865
+        }
+      ],
+      "long": false
+    },
+    {
+      "session": 92,
+      "lane": 0,
+      "arrival": 86269621306,
+      "turns": [
+        {
+          "add": 84,
+          "added": "b08e7eb055c6018b5c9aa8d2aad2033181ed6c19aa9b42aab8386fa92ac52b31",
+          "y": 46,
+          "seed": 92871
+        },
+        {
+          "add": 75,
+          "added": "58fd1c2c8faf40ebc6e9233495be6995e12715dffc08e3fee0a639e4446d83ed",
+          "y": 335,
+          "seed": 92872
+        },
+        {
+          "add": 42,
+          "added": "8e7a3834a50d4a2b132657dfbfd35f98f232d1feff98bfb6f41b25c185f70d37",
+          "y": 330,
+          "seed": 92873
+        },
+        {
+          "add": 15,
+          "added": "9c8430243b1dd2e832bbdd67e33c95e154f62c5e34330a3371f01c37a0f245b1",
+          "y": 190,
+          "seed": 92874
+        },
+        {
+          "add": 38,
+          "added": "7f12853f4e1628f8108cc70351cac690846acfa6dae757d0248809f8d60b3255",
+          "y": 698,
+          "seed": 92875
+        },
+        {
+          "add": 8,
+          "added": "7e9275cf44d4325f5e58c3db48f4c0e5f1a6f9dc186e02163541d9ec9b3cd597",
+          "y": 326,
+          "seed": 92876
+        }
+      ],
+      "long": false
+    },
+    {
+      "session": 93,
+      "lane": 0,
+      "arrival": 86818079514,
+      "turns": [
+        {
+          "add": 33,
+          "added": "70df05b0912952824c2ef70e3d9758e87746278dd985cd5501209bafe2a3522c",
+          "y": 39,
+          "seed": 93880
+        },
+        {
+          "add": 70,
+          "added": "90bb5f3fe644ea7363bfd03a5a2c11c7c093106da9ab03d19bcd4816d5ae9b6c",
+          "y": 534,
+          "seed": 93881
+        },
+        {
+          "add": 24,
+          "added": "0275763b83d764db74af4865d9b4d3ac386dcb749df0ded4fb6c60c6ebe526a0",
+          "y": 503,
+          "seed": 93882
+        },
+        {
+          "add": 14,
+          "added": "36a0d5f60b185d84a9ed9d76ab10469af8d264d7c3d7f56f8c746a5ec1738b66",
+          "y": 379,
+          "seed": 93883
+        },
+        {
+          "add": 42,
+          "added": "7d4e6b18e6085c0595f587736750c6bb5d8d2cd4852c5e1faf6e3944406cc312",
+          "y": 588,
+          "seed": 93884
+        }
+      ],
+      "long": false
+    },
+    {
+      "session": 94,
+      "lane": 0,
+      "arrival": 86883714856,
+      "turns": [
+        {
+          "add": 3086,
+          "added": "4fa3714ab48ab186d8bdd1fee50829788374421b390450596ed199cf89ebe772",
+          "y": 83,
+          "seed": 94889
+        },
+        {
+          "add": 27,
+          "added": "6f69b5c039aec9ecbcca4d905403f52606bbd1e2da9a622c1a356c851be4666c",
+          "y": 149,
+          "seed": 94890
+        },
+        {
+          "add": 24,
+          "added": "63af50b2dda783a241583ed6914b776bb8a40f45086c9af3df16d721a19a6c20",
+          "y": 284,
+          "seed": 94891
+        },
+        {
+          "add": 14,
+          "added": "61fd1e2917fb63aac19f2dbc76de90bf76bab9fd121d6cc98ac294f50e6b993a",
+          "y": 306,
+          "seed": 94892
+        }
+      ],
+      "extension": "748fdc3a1f1594d89a2c5bc89550c9539e0bfa08901efecc3d259b90f4221ddc",
+      "long": true
+    },
+    {
+      "session": 95,
+      "lane": 0,
+      "arrival": 87364365826,
+      "turns": [
+        {
+          "add": 272,
+          "added": "dd7b0a7a5696222ef5046fe4636fd3e6e4835800bc1c525681e309e44d7724da",
+          "y": 36,
+          "seed": 95898
+        },
+        {
+          "add": 109,
+          "added": "300d08d4c365e5220ea51cb305229615a7089b896b8ce4faffdb22be83163d98",
+          "y": 362,
+          "seed": 95899
+        },
+        {
+          "add": 119,
+          "added": "478191c0c626dad65aed20c6c8d0541bfff8f6af10ea99a9b6a24ee3a1654e66",
+          "y": 3,
+          "seed": 95900
+        },
+        {
+          "add": 169,
+          "added": "19c5b9aca13d6f9701d6ad9529b3b84643c53bac16c447cec001b03a07403a16",
+          "y": 3,
+          "seed": 95901
+        },
+        {
+          "add": 348,
+          "added": "04a82ac1e5d62f7c41f1e5c0d9983acdc866dad51d7f8c0f806d0c3e8c07f88e",
+          "y": 534,
+          "seed": 95902
+        }
+      ],
+      "long": false
+    },
+    {
+      "session": 96,
+      "lane": 1,
+      "arrival": 92916641746,
+      "turns": [
+        {
+          "add": 19,
+          "added": "e1a884a66568d3368a062e800ef64445f6ad5ad0126c585837f4732228c6c9b6",
+          "y": 136,
+          "seed": 96907
+        },
+        {
+          "add": 16,
+          "added": "6a7d9e5a988b06109dccc2570d4db811863d2976d1db3353a096e9faf312b1ad",
+          "y": 109,
+          "seed": 96908
+        },
+        {
+          "add": 22,
+          "added": "9e035b795af24bee183a33d83b253ad68a80a61ad6af02052a921a3a820d1a50",
+          "y": 186,
+          "seed": 96909
+        },
+        {
+          "add": 13,
+          "added": "c5d14a637a6a2260818975c0c839405c04ee626eb19e07eb629d7331745e690b",
+          "y": 358,
+          "seed": 96910
+        }
+      ],
+      "long": false
+    },
+    {
+      "session": 97,
+      "lane": 1,
+      "arrival": 93669781732,
+      "turns": [
+        {
+          "add": 3090,
+          "added": "fed4a80e2f62713ba9e6270293e850730f45174aa41404e1c64157c725642e57",
+          "y": 397,
+          "seed": 97916
+        },
+        {
+          "add": 14,
+          "added": "ac8b52b6b7483451ae56342ce685bdac020e0fc28fd8f8c07fc85735298f7e35",
+          "y": 197,
+          "seed": 97917
+        },
+        {
+          "add": 9,
+          "added": "deb6ff923f480c2da85e7e566b79a852c0a174c85337b2ca1c14212c13c6a11d",
+          "y": 310,
+          "seed": 97918
+        },
+        {
+          "add": 14,
+          "added": "7d58970a273f6e14b5c9632af625bd05b7af9bceb7b0e4881536a5f9a2ebd893",
+          "y": 159,
+          "seed": 97919
+        },
+        {
+          "add": 10,
+          "added": "ea286a590b77919f8b73cde628fdd1dada63c75425582712802eb767574ea98a",
+          "y": 362,
+          "seed": 97920
+        },
+        {
+          "add": 9,
+          "added": "3cd0eff57cca62a372dad1170087a337cb3417815c2e15161f38b5f68e7ed0d0",
+          "y": 235,
+          "seed": 97921
+        },
+        {
+          "add": 9,
+          "added": "f4fd07e56960d0c98ef66e1974a2886f7ccd717c31b4c0bbab57ecf97edb67b8",
+          "y": 44,
+          "seed": 97922
+        }
+      ],
+      "extension": "c54afbf1fd33e489b9e6777aa9844bff6b5fad5dac86cd3ec6ed1fb9a71e51d7",
+      "long": true
+    },
+    {
+      "session": 98,
+      "lane": 1,
+      "arrival": 97212947516,
+      "turns": [
+        {
+          "add": 21,
+          "added": "e74d57488bb982cba04b6e639b84c194169b8189149212c0c9c39d588bfb045f",
+          "y": 523,
+          "seed": 98925
+        },
+        {
+          "add": 27,
+          "added": "d46ad50a72ba7d8226f5a89fdd6bfcf85e124154b1ce6b2cdf37f1cd3c5773ae",
+          "y": 401,
+          "seed": 98926
+        },
+        {
+          "add": 16,
+          "added": "1b3934618cac0c98298778e54cf9180bb3df165fb1c0ecdaebde02d5dece6cdc",
+          "y": 510,
+          "seed": 98927
+        }
+      ],
+      "long": false
+    },
+    {
+      "session": 99,
+      "lane": 1,
+      "arrival": 99184645240,
+      "turns": [
+        {
+          "add": 28,
+          "added": "41e741fc775763c6784009d47161716643ea7968e3fa74d99b7d7886ad0c03bf",
+          "y": 158,
+          "seed": 99934
+        },
+        {
+          "add": 29,
+          "added": "276dd93d2aa37ef6d3870533514d51df09b74378fd6e302ebf15264b39251ba1",
+          "y": 216,
+          "seed": 99935
+        },
+        {
+          "add": 65,
+          "added": "2626a07ad90f97abd229ee6fcc1c284612f80ad1950befe2f25ccc059e600d20",
+          "y": 252,
+          "seed": 99936
+        },
+        {
+          "add": 38,
+          "added": "4097bb7d4c0292e0f60a97ea0bcdeadd9a1630bdb4206d4cbd4d4a6719c86cb0",
+          "y": 302,
+          "seed": 99937
+        }
+      ],
+      "long": false
+    }
+  ],
+  "status": {
+    "arm": "W2C1",
+    "mode": "C",
+    "transport": "resident_suffix",
+    "inflight": 0,
+    "requests": 452,
+    "sessions": 100,
+    "errors": 0,
+    "entries": 0,
+    "decisions": {
+      "PD": 71,
+      "D": 381
+    }
+  }
+}
