@@ -1,0 +1,15 @@
+rid,ref,equal,first,n,matched
+check01-localP-1,check01-coldlocalP1-1,16,True,321,True
+check01-localP-2,check01-coldlocalP2-1,16,True,404,True
+check01-localD-1,check01-coldlocalD1-1,16,True,321,True
+check01-localD-2,check01-coldlocalD2-1,16,True,404,True
+check01-pd-1,check01-coldpd1-1,16,True,321,True
+check01-pd-2,check01-coldpd2-1,16,True,404,True
+check01-static-1,check01-coldstatic1-1,16,True,321,True
+check01-static-2,check01-coldstatic2-1,16,True,404,True
+check01-otherP-1,check01-coldotherP1-1,16,True,321,True
+check01-otherP-2,check01-coldotherP2-1,16,True,404,True
+check01-loss-1,check01-coldloss1-1,16,True,321,True
+check01-loss-2,check01-coldloss2-1,16,True,404,True
+check01-long-1,check01-coldlong1-1,16,True,4371,True
+check01-long-2,check01-coldlong2-1,16,True,4454,True
