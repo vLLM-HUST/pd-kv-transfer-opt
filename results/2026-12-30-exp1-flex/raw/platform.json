@@ -1,0 +1,297 @@
+{
+  "python": "3.12.13",
+  "packages": {
+    "vllm": "0.23.0+empty",
+    "vllm-ascend": "0.23.0.post1",
+    "torch": "2.10.0+cpu",
+    "torch-npu": "2.10.0.post4",
+    "ride-control-plane": "0.3.4",
+    "aiohttp": "3.14.3",
+    "tokenizers": "0.22.2",
+    "numpy": "1.26.4",
+    "transformers": "5.5.4"
+  },
+  "model": {
+    "architectures": [
+      "Qwen2ForCausalLM"
+    ],
+    "hidden_size": 5120,
+    "num_hidden_layers": 48,
+    "num_attention_heads": 40,
+    "num_key_value_heads": 8,
+    "torch_dtype": "bfloat16"
+  },
+  "model_hashes": {
+    "config.json": "0f2085dbbe2ee251bd6a6a0797d84a6ce34436044d629aa3cba793b43d311a9e",
+    "tokenizer.json": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+    "model.safetensors.index.json": "46627f7a9e851d9cede6a7a4c49999082148ced9c22d2b9cfaaa5ba8b65dc68f"
+  },
+  "instances": {
+    "P0": {
+      "kv_tokens": 129920,
+      "flags": {
+        "--tensor-parallel-size": "1",
+        "--data-parallel-size": "1",
+        "--dtype": "bfloat16",
+        "--block-size": "128",
+        "--max-num-seqs": "256",
+        "--max-model-len": "8192",
+        "--max-num-batched-tokens": "4096",
+        "--gpu-memory-utilization": "0.85"
+      },
+      "transfer": {
+        "kv_connector": "HostTCP",
+        "kv_connector_module_path": "ride_ppd.connector",
+        "kv_role": "kv_producer",
+        "kv_load_failure_policy": "fail"
+      },
+      "prefix_caching": true,
+      "chunked_prefill": true,
+      "graph_request": {
+        "cudagraph_capture_sizes": [
+          1,
+          2,
+          4,
+          8,
+          12,
+          16,
+          24,
+          32,
+          48,
+          64,
+          96,
+          128,
+          160,
+          192,
+          200,
+          208,
+          256,
+          512,
+          1024,
+          2048,
+          3072,
+          4096
+        ]
+      },
+      "layout": {
+        "layers": 48,
+        "dtype": "torch.bfloat16",
+        "shape": [
+          1015,
+          128,
+          8,
+          128
+        ],
+        "strides": [
+          131072,
+          1024,
+          128,
+          1
+        ]
+      }
+    },
+    "P1": {
+      "kv_tokens": 129920,
+      "flags": {
+        "--tensor-parallel-size": "1",
+        "--data-parallel-size": "1",
+        "--dtype": "bfloat16",
+        "--block-size": "128",
+        "--max-num-seqs": "256",
+        "--max-model-len": "8192",
+        "--max-num-batched-tokens": "4096",
+        "--gpu-memory-utilization": "0.85"
+      },
+      "transfer": {
+        "kv_connector": "HostTCP",
+        "kv_connector_module_path": "ride_ppd.connector",
+        "kv_role": "kv_producer",
+        "kv_load_failure_policy": "fail"
+      },
+      "prefix_caching": true,
+      "chunked_prefill": true,
+      "graph_request": {
+        "cudagraph_capture_sizes": [
+          1,
+          2,
+          4,
+          8,
+          12,
+          16,
+          24,
+          32,
+          48,
+          64,
+          96,
+          128,
+          160,
+          192,
+          200,
+          208,
+          256,
+          512,
+          1024,
+          2048,
+          3072,
+          4096
+        ]
+      },
+      "layout": {
+        "layers": 48,
+        "dtype": "torch.bfloat16",
+        "shape": [
+          1015,
+          128,
+          8,
+          128
+        ],
+        "strides": [
+          131072,
+          1024,
+          128,
+          1
+        ]
+      }
+    },
+    "D0": {
+      "kv_tokens": 129920,
+      "flags": {
+        "--tensor-parallel-size": "1",
+        "--data-parallel-size": "1",
+        "--dtype": "bfloat16",
+        "--block-size": "128",
+        "--max-num-seqs": "256",
+        "--max-model-len": "8192",
+        "--max-num-batched-tokens": "4096",
+        "--gpu-memory-utilization": "0.85"
+      },
+      "transfer": {
+        "kv_connector": "HostTCP",
+        "kv_connector_module_path": "ride_ppd.connector",
+        "kv_role": "kv_consumer",
+        "kv_load_failure_policy": "fail"
+      },
+      "prefix_caching": true,
+      "chunked_prefill": true,
+      "graph_request": {
+        "cudagraph_capture_sizes": [
+          1,
+          2,
+          4,
+          8,
+          12,
+          16,
+          24,
+          32,
+          48,
+          64,
+          96,
+          128,
+          160,
+          192,
+          200,
+          208,
+          256,
+          512,
+          1024,
+          2048,
+          3072,
+          4096
+        ]
+      },
+      "layout": {
+        "layers": 48,
+        "dtype": "torch.bfloat16",
+        "shape": [
+          1015,
+          128,
+          8,
+          128
+        ],
+        "strides": [
+          131072,
+          1024,
+          128,
+          1
+        ]
+      }
+    },
+    "D1": {
+      "kv_tokens": 129920,
+      "flags": {
+        "--tensor-parallel-size": "1",
+        "--data-parallel-size": "1",
+        "--dtype": "bfloat16",
+        "--block-size": "128",
+        "--max-num-seqs": "256",
+        "--max-model-len": "8192",
+        "--max-num-batched-tokens": "4096",
+        "--gpu-memory-utilization": "0.85"
+      },
+      "transfer": {
+        "kv_connector": "HostTCP",
+        "kv_connector_module_path": "ride_ppd.connector",
+        "kv_role": "kv_consumer",
+        "kv_load_failure_policy": "fail"
+      },
+      "prefix_caching": true,
+      "chunked_prefill": true,
+      "graph_request": {
+        "cudagraph_capture_sizes": [
+          1,
+          2,
+          4,
+          8,
+          12,
+          16,
+          24,
+          32,
+          48,
+          64,
+          96,
+          128,
+          160,
+          192,
+          200,
+          208,
+          256,
+          512,
+          1024,
+          2048,
+          3072,
+          4096
+        ]
+      },
+      "layout": {
+        "layers": 48,
+        "dtype": "torch.bfloat16",
+        "shape": [
+          1015,
+          128,
+          8,
+          128
+        ],
+        "strides": [
+          131072,
+          1024,
+          128,
+          1
+        ]
+      }
+    }
+  },
+  "bytes_per_token": 196608,
+  "ride_commit": "babba3b4a2cc9c30eda9a55367a52940cd1dc023",
+  "experiment_sha256": "1c0f1e80b0b389f53cc60543ed2266c85483583a67cc342c46d25dfaaf1e2b5b",
+  "source": {
+    "ride_ppd/__init__.py": "7eeaea843691b2caf8e6d0ea7d5cef051338e7005a87e2981f12febf137e58bf",
+    "ride_ppd/client.py": "7ff876a6da36d0b7e78e3d282e35c33873c6701f10cee39e2dc6cca93550d323",
+    "ride_ppd/common.py": "335df899bddecdf738cb2d6e9579df8b101b2ed3759c262351466f420d8adc8b",
+    "ride_ppd/connector.py": "7a5e90dc5e522f822d671f3ffcfbbe230b1e832ba2e0292be4a4846c522f0134",
+    "ride_ppd/controller.py": "3a3653ab464263a7d9663e10a38055a0d572be53c79a1616f352b81571e809f0",
+    "ride_ppd/plugin.py": "b6aff6be80a39851100b8a3cb0a1c1fdb584458403a6adbbf1862cf75f18a393",
+    "ride_ppd/policy.py": "65818743032258e387b4d3392d5dd707e5128844d29bc1c0775f9bccf8c8833c",
+    "ride_ppd/recovery.py": "c812ca8cf1ddb92572fe55127d1398b2b4415bb8a09a3d0b8eb47f48f2675c12",
+    "ride_ppd/wire.py": "628cfcfa395664e3cd300eca6d0b323da9e9d95e4cdcdb3364c9f274b867fc60"
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "identity": {
+    "role": "ppd",
+    "id": "ppd-exp1",
+    "protocol_version": "1",
+    "configuration_sha256": "a7ea30af9274379030a442a3af9670769585a816b898e83d2d11f118531b2230"
+  },
+  "status": {
+    "arm": "none",
+    "mode": "A",
+    "transport": "resident_suffix",
+    "inflight": 0,
+    "requests": 0,
+    "sessions": 0,
+    "errors": 0,
+    "entries": 0,
+    "decisions": {}
+  },
+  "ready": true,
+  "executor": "local",
+  "job": "ride-controller-ppd-da3fa39477f048a5a3603fa10edda2f3-0d65a06c",
+  "table": null,
+  "transport": "resident_suffix"
+}

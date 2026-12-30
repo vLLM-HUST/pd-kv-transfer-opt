@@ -1,0 +1,106 @@
+{
+  "arm": "check01",
+  "mode": "probe",
+  "origin": 1632471220641375,
+  "checks": [
+    {
+      "rid": "check01-localP-1",
+      "ref": "check01-coldlocalP1-1",
+      "equal": 16,
+      "first": true
+    },
+    {
+      "rid": "check01-localP-2",
+      "ref": "check01-coldlocalP2-1",
+      "equal": 16,
+      "first": true
+    },
+    {
+      "rid": "check01-localD-1",
+      "ref": "check01-coldlocalD1-1",
+      "equal": 16,
+      "first": true
+    },
+    {
+      "rid": "check01-localD-2",
+      "ref": "check01-coldlocalD2-1",
+      "equal": 16,
+      "first": true
+    },
+    {
+      "rid": "check01-pd-1",
+      "ref": "check01-coldpd1-1",
+      "equal": 16,
+      "first": true
+    },
+    {
+      "rid": "check01-pd-2",
+      "ref": "check01-coldpd2-1",
+      "equal": 16,
+      "first": true
+    },
+    {
+      "rid": "check01-static-1",
+      "ref": "check01-coldstatic1-1",
+      "equal": 16,
+      "first": true
+    },
+    {
+      "rid": "check01-static-2",
+      "ref": "check01-coldstatic2-1",
+      "equal": 16,
+      "first": true
+    },
+    {
+      "rid": "check01-otherP-1",
+      "ref": "check01-coldotherP1-1",
+      "equal": 16,
+      "first": true
+    },
+    {
+      "rid": "check01-otherP-2",
+      "ref": "check01-coldotherP2-1",
+      "equal": 16,
+      "first": true
+    },
+    {
+      "rid": "check01-loss-1",
+      "ref": "check01-coldloss1-1",
+      "equal": 16,
+      "first": true
+    },
+    {
+      "rid": "check01-loss-2",
+      "ref": "check01-coldloss2-1",
+      "equal": 16,
+      "first": true
+    },
+    {
+      "rid": "check01-long-1",
+      "ref": "check01-coldlong1-1",
+      "equal": 16,
+      "first": true
+    },
+    {
+      "rid": "check01-long-2",
+      "ref": "check01-coldlong2-1",
+      "equal": 16,
+      "first": true
+    }
+  ],
+  "status": {
+    "arm": "check01",
+    "mode": "probe",
+    "transport": "resident_suffix",
+    "inflight": 0,
+    "requests": 28,
+    "sessions": 21,
+    "errors": 0,
+    "entries": 0,
+    "decisions": {
+      "P": 8,
+      "D": 14,
+      "PD": 6
+    }
+  }
+}
