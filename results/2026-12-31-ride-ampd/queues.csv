@@ -1,0 +1,1146 @@
+id,worker,depth,head,chosen,baseline,score,changed,overtake,protected,max_post
+carry01-0-1,P1,1,carry01-0-1,carry01-0-1,1,1,0,0,0,0
+carry01-1-1,P1,1,carry01-1-1,carry01-1-1,1,1,0,0,0,0
+carry01-2-1,P0,1,carry01-2-1,carry01-2-1,1,1,0,0,0,0
+carry01-3-1,P1,1,carry01-3-1,carry01-3-1,1,1,0,0,0,0
+carry01-2-2,P1,1,carry01-2-2,carry01-2-2,1,1,0,0,0,0
+carry01-4-1,P1,1,carry01-4-1,carry01-4-1,1,1,0,0,0,0
+carry01-5-1,P1,1,carry01-5-1,carry01-5-1,1,1,0,0,0,0
+carry01-4-2,P1,1,carry01-4-2,carry01-4-2,1,1,0,0,0,0
+carry01-6-1,P0,1,carry01-6-1,carry01-6-1,1,1,0,0,0,0
+carry01-7-1,P1,1,carry01-7-1,carry01-7-1,1,1,0,0,0,0
+carry01-8-1,P0,1,carry01-8-1,carry01-8-1,1,1,0,0,0,0
+carry01-9-1,P0,1,carry01-9-1,carry01-9-1,1,1,0,0,0,0
+carry01-10-1,P0,1,carry01-10-1,carry01-10-1,1,1,0,0,0,0
+carry01-11-1,P0,1,carry01-11-1,carry01-11-1,1,1,0,0,0,0
+carry01-12-1,P0,1,carry01-12-1,carry01-12-1,1,1,0,0,0,0
+carry01-1-2,P0,1,carry01-1-2,carry01-1-2,1,1,0,0,0,0
+carry01-13-1,P0,1,carry01-13-1,carry01-13-1,0,0,0,0,0,0
+carry01-14-1,P0,1,carry01-14-1,carry01-14-1,1,1,0,0,0,0
+carry01-15-1,P0,1,carry01-15-1,carry01-15-1,1,1,0,0,0,0
+carry01-16-1,P0,1,carry01-16-1,carry01-16-1,1,1,0,0,0,0
+carry01-7-2,P0,1,carry01-7-2,carry01-7-2,1,1,0,0,0,0
+carry01-17-1,P0,1,carry01-17-1,carry01-17-1,1,1,0,0,0,0
+carry01-12-2,D1,1,carry01-12-2,carry01-12-2,1,1,0,0,0,0
+carry01-5-2,D1,1,carry01-5-2,carry01-5-2,1,1,0,0,0,0
+carry01-18-1,D0,1,carry01-18-1,carry01-18-1,1,1,0,0,0,0
+carry01-19-1,D0,2,carry01-19-1 carry01-1-3,carry01-19-1 carry01-1-3,2,2,0,0,0,0
+carry01-1-3,D0,1,carry01-1-3,carry01-1-3,1,1,0,0,0,0
+carry01-8-2,D1,1,carry01-8-2,carry01-8-2,1,1,0,0,0,0
+carry01-4-3,D0,1,carry01-4-3,carry01-4-3,1,1,0,0,0,0
+carry01-19-2,D0,1,carry01-19-2,carry01-19-2,1,1,0,0,0,0
+carry01-20-1,D1,1,carry01-20-1,carry01-20-1,1,1,0,0,0,0
+carry01-21-1,D1,1,carry01-21-1,carry01-21-1,1,1,0,0,0,0
+carry01-13-2,D1,1,carry01-13-2,carry01-13-2,1,1,0,0,0,0
+carry01-10-2,D1,1,carry01-10-2,carry01-10-2,1,1,0,0,0,0
+carry01-22-1,D1,1,carry01-22-1,carry01-22-1,1,1,0,0,0,0
+carry01-7-3,D0,1,carry01-7-3,carry01-7-3,1,1,0,0,0,0
+carry01-23-1,D0,1,carry01-23-1,carry01-23-1,1,1,0,0,0,0
+carry01-23-2,D0,1,carry01-23-2,carry01-23-2,1,1,0,0,0,0
+carry01-0-2,D0,1,carry01-0-2,carry01-0-2,1,1,0,0,0,0
+carry01-11-2,D1,1,carry01-11-2,carry01-11-2,1,1,0,0,0,0
+carry01-1-4,D0,1,carry01-1-4,carry01-1-4,1,1,0,0,0,0
+carry01-23-3,D0,1,carry01-23-3,carry01-23-3,1,1,0,0,0,0
+carry01-15-2,D1,1,carry01-15-2,carry01-15-2,1,1,0,0,0,0
+carry01-23-4,D0,1,carry01-23-4,carry01-23-4,1,1,0,0,0,0
+carry01-17-2,D0,1,carry01-17-2,carry01-17-2,1,1,0,0,0,0
+carry01-3-2,D1,1,carry01-3-2,carry01-3-2,1,1,0,0,0,0
+carry01-21-2,D1,1,carry01-21-2,carry01-21-2,1,1,0,0,0,0
+carry01-14-2,D0,1,carry01-14-2,carry01-14-2,1,1,0,0,0,0
+carry01-1-5,D0,1,carry01-1-5,carry01-1-5,1,1,0,0,0,0
+carry01-6-2,D0,1,carry01-6-2,carry01-6-2,1,1,0,0,0,0
+carry01-23-5,D0,1,carry01-23-5,carry01-23-5,1,1,0,0,0,0
+carry01-24-1,D0,1,carry01-24-1,carry01-24-1,1,1,0,0,0,0
+carry01-24-2,D0,1,carry01-24-2,carry01-24-2,1,1,0,0,0,0
+carry01-23-6,D0,1,carry01-23-6,carry01-23-6,1,1,0,0,0,0
+carry01-25-1,D1,1,carry01-25-1,carry01-25-1,1,1,0,0,0,0
+carry01-26-1,D0,1,carry01-26-1,carry01-26-1,1,1,0,0,0,0
+carry01-27-1,D0,1,carry01-27-1,carry01-27-1,1,1,0,0,0,0
+carry01-7-4,D0,1,carry01-7-4,carry01-7-4,1,1,0,0,0,0
+carry01-24-3,D0,1,carry01-24-3,carry01-24-3,1,1,0,0,0,0
+carry01-23-7,D0,1,carry01-23-7,carry01-23-7,1,1,0,0,0,0
+carry01-25-2,D1,1,carry01-25-2,carry01-25-2,1,1,0,0,0,0
+carry01-24-4,D0,1,carry01-24-4,carry01-24-4,1,1,0,0,0,0
+carry01-23-8,D0,1,carry01-23-8,carry01-23-8,1,1,0,0,0,0
+carry01-13-3,D1,1,carry01-13-3,carry01-13-3,1,1,0,0,0,0
+carry01-28-1,D0,1,carry01-28-1,carry01-28-1,1,1,0,0,0,0
+carry01-12-3,D1,1,carry01-12-3,carry01-12-3,1,1,0,0,0,0
+carry01-22-2,D1,1,carry01-22-2,carry01-22-2,1,1,0,0,0,0
+carry01-29-1,D0,1,carry01-29-1,carry01-29-1,1,1,0,0,0,0
+carry01-26-2,D0,1,carry01-26-2,carry01-26-2,1,1,0,0,0,0
+carry01-8-3,D1,1,carry01-8-3,carry01-8-3,1,1,0,0,0,0
+carry01-23-9,D0,1,carry01-23-9,carry01-23-9,1,1,0,0,0,0
+carry01-24-5,D0,1,carry01-24-5,carry01-24-5,1,1,0,0,0,0
+carry01-23-10,D0,1,carry01-23-10,carry01-23-10,1,1,0,0,0,0
+carry01-18-2,D0,1,carry01-18-2,carry01-18-2,1,1,0,0,0,0
+carry01-24-6,D0,1,carry01-24-6,carry01-24-6,1,1,0,0,0,0
+carry01-16-2,D1,1,carry01-16-2,carry01-16-2,1,1,0,0,0,0
+carry01-30-1,D1,1,carry01-30-1,carry01-30-1,1,1,0,0,0,0
+carry01-23-11,D0,1,carry01-23-11,carry01-23-11,1,1,0,0,0,0
+carry01-6-3,D0,1,carry01-6-3,carry01-6-3,1,1,0,0,0,0
+carry01-23-12,D0,1,carry01-23-12,carry01-23-12,1,1,0,0,0,0
+carry01-31-1,D1,1,carry01-31-1,carry01-31-1,1,1,0,0,0,0
+carry01-25-3,D1,1,carry01-25-3,carry01-25-3,1,1,0,0,0,0
+carry01-32-1,D0,1,carry01-32-1,carry01-32-1,1,1,0,0,0,0
+carry01-23-13,D0,1,carry01-23-13,carry01-23-13,1,1,0,0,0,0
+carry01-24-7,D0,1,carry01-24-7,carry01-24-7,1,1,0,0,0,0
+carry01-23-14,D0,1,carry01-23-14,carry01-23-14,1,1,0,0,0,0
+carry01-10-3,D1,1,carry01-10-3,carry01-10-3,1,1,0,0,0,0
+carry01-32-2,D0,1,carry01-32-2,carry01-32-2,1,1,0,0,0,0
+carry01-23-15,D0,1,carry01-23-15,carry01-23-15,1,1,0,0,0,0
+carry01-32-3,D0,1,carry01-32-3,carry01-32-3,1,1,0,0,0,0
+carry01-26-3,D0,1,carry01-26-3,carry01-26-3,1,1,0,0,0,0
+carry01-23-16,D0,1,carry01-23-16,carry01-23-16,1,1,0,0,0,0
+carry01-33-1,D0,1,carry01-33-1,carry01-33-1,1,1,0,0,0,0
+carry01-21-3,D1,1,carry01-21-3,carry01-21-3,1,1,0,0,0,0
+carry01-19-3,D0,1,carry01-19-3,carry01-19-3,1,1,0,0,0,0
+carry01-34-1,D0,1,carry01-34-1,carry01-34-1,1,1,0,0,0,0
+carry01-25-4,D1,1,carry01-25-4,carry01-25-4,1,1,0,0,0,0
+carry01-22-3,D1,1,carry01-22-3,carry01-22-3,1,1,0,0,0,0
+carry01-29-2,D0,1,carry01-29-2,carry01-29-2,1,1,0,0,0,0
+carry01-35-1,D0,1,carry01-35-1,carry01-35-1,1,1,0,0,0,0
+carry01-23-17,D0,1,carry01-23-17,carry01-23-17,1,1,0,0,0,0
+carry01-4-4,D0,1,carry01-4-4,carry01-4-4,1,1,0,0,0,0
+carry01-23-18,D0,1,carry01-23-18,carry01-23-18,1,1,0,0,0,0
+carry01-17-3,D0,1,carry01-17-3,carry01-17-3,1,1,0,0,0,0
+carry01-9-2,D1,1,carry01-9-2,carry01-9-2,1,1,0,0,0,0
+carry01-28-2,D0,1,carry01-28-2,carry01-28-2,1,1,0,0,0,0
+carry01-31-2,D1,1,carry01-31-2,carry01-31-2,1,1,0,0,0,0
+carry01-36-1,D0,1,carry01-36-1,carry01-36-1,1,1,0,0,0,0
+carry01-23-19,D0,1,carry01-23-19,carry01-23-19,1,1,0,0,0,0
+carry01-37-1,D1,1,carry01-37-1,carry01-37-1,1,1,0,0,0,0
+carry01-14-3,D0,1,carry01-14-3,carry01-14-3,1,1,0,0,0,0
+carry01-23-20,D0,1,carry01-23-20,carry01-23-20,1,1,0,0,0,0
+carry01-12-4,D1,1,carry01-12-4,carry01-12-4,1,1,0,0,0,0
+carry01-34-2,D0,1,carry01-34-2,carry01-34-2,1,1,0,0,0,0
+carry01-26-4,D0,1,carry01-26-4,carry01-26-4,1,1,0,0,0,0
+carry01-24-8,D0,1,carry01-24-8,carry01-24-8,1,1,0,0,0,0
+carry01-38-1,D0,1,carry01-38-1,carry01-38-1,1,1,0,0,0,0
+carry01-22-4,D1,1,carry01-22-4,carry01-22-4,1,1,0,0,0,0
+carry01-39-1,D0,1,carry01-39-1,carry01-39-1,1,1,0,0,0,0
+carry01-20-2,D1,1,carry01-20-2,carry01-20-2,1,1,0,0,0,0
+carry01-40-1,D0,1,carry01-40-1,carry01-40-1,1,1,0,0,0,0
+carry01-41-1,D1,1,carry01-41-1,carry01-41-1,1,1,0,0,0,0
+carry01-42-1,D1,1,carry01-42-1,carry01-42-1,1,1,0,0,0,0
+carry01-37-2,D1,1,carry01-37-2,carry01-37-2,1,1,0,0,0,0
+carry01-43-1,D1,1,carry01-43-1,carry01-43-1,1,1,0,0,0,0
+carry01-44-1,D1,1,carry01-44-1,carry01-44-1,1,1,0,0,0,0
+carry01-6-4,D0,1,carry01-6-4,carry01-6-4,1,1,0,0,0,0
+carry01-40-2,D0,1,carry01-40-2,carry01-40-2,1,1,0,0,0,0
+carry01-45-1,D1,1,carry01-45-1,carry01-45-1,1,1,0,0,0,0
+carry01-46-1,D0,1,carry01-46-1,carry01-46-1,1,1,0,0,0,0
+carry01-27-2,D0,1,carry01-27-2,carry01-27-2,1,1,0,0,0,0
+carry01-40-3,D0,1,carry01-40-3,carry01-40-3,1,1,0,0,0,0
+carry01-47-1,D0,1,carry01-47-1,carry01-47-1,1,1,0,0,0,0
+carry01-40-4,D0,1,carry01-40-4,carry01-40-4,1,1,0,0,0,0
+carry01-31-3,D1,1,carry01-31-3,carry01-31-3,1,1,0,0,0,0
+carry01-48-1,D1,1,carry01-48-1,carry01-48-1,1,1,0,0,0,0
+carry01-49-1,D1,1,carry01-49-1,carry01-49-1,1,1,0,0,0,0
+carry01-33-2,D0,1,carry01-33-2,carry01-33-2,1,1,0,0,0,0
+carry01-50-1,D0,1,carry01-50-1,carry01-50-1,1,1,0,0,0,0
+carry01-51-1,D1,1,carry01-51-1,carry01-51-1,1,1,0,0,0,0
+carry01-52-1,D1,1,carry01-52-1,carry01-52-1,1,1,0,0,0,0
+carry01-3-3,D1,1,carry01-3-3,carry01-3-3,1,1,0,0,0,0
+carry01-34-3,D0,1,carry01-34-3,carry01-34-3,1,1,0,0,0,0
+carry01-43-2,D1,1,carry01-43-2,carry01-43-2,1,1,0,0,0,0
+carry01-38-2,D0,1,carry01-38-2,carry01-38-2,1,1,0,0,0,0
+carry01-39-2,D0,1,carry01-39-2,carry01-39-2,1,1,0,0,0,0
+carry01-22-5,D1,1,carry01-22-5,carry01-22-5,1,1,0,0,0,0
+carry01-19-4,D0,1,carry01-19-4,carry01-19-4,1,1,0,0,0,0
+carry01-29-3,D0,1,carry01-29-3,carry01-29-3,1,1,0,0,0,0
+carry01-53-1,D1,1,carry01-53-1,carry01-53-1,1,1,0,0,0,0
+carry01-4-5,D0,1,carry01-4-5,carry01-4-5,1,1,0,0,0,0
+carry01-40-5,D0,1,carry01-40-5,carry01-40-5,1,1,0,0,0,0
+carry01-54-1,D1,1,carry01-54-1,carry01-54-1,1,1,0,0,0,0
+carry01-51-2,D1,1,carry01-51-2,carry01-51-2,1,1,0,0,0,0
+carry01-28-3,D0,1,carry01-28-3,carry01-28-3,1,1,0,0,0,0
+carry01-55-1,D1,1,carry01-55-1,carry01-55-1,1,1,0,0,0,0
+carry01-17-4,D0,1,carry01-17-4,carry01-17-4,1,1,0,0,0,0
+carry01-56-1,D1,1,carry01-56-1,carry01-56-1,1,1,0,0,0,0
+carry01-16-3,D1,1,carry01-16-3,carry01-16-3,1,1,0,0,0,0
+carry01-14-4,D0,1,carry01-14-4,carry01-14-4,1,1,0,0,0,0
+carry01-46-2,D0,1,carry01-46-2,carry01-46-2,1,1,0,0,0,0
+carry01-49-2,D1,1,carry01-49-2,carry01-49-2,1,1,0,0,0,0
+carry01-57-1,D1,1,carry01-57-1,carry01-57-1,1,1,0,0,0,0
+carry01-58-1,D1,1,carry01-58-1,carry01-58-1,1,1,0,0,0,0
+carry01-29-4,D0,1,carry01-29-4,carry01-29-4,1,1,0,0,0,0
+carry01-59-1,D1,1,carry01-59-1,carry01-59-1,1,1,0,0,0,0
+carry01-39-3,D0,1,carry01-39-3,carry01-39-3,1,1,0,0,0,0
+carry01-30-2,D1,1,carry01-30-2,carry01-30-2,1,1,0,0,0,0
+carry01-45-2,D1,1,carry01-45-2,carry01-45-2,1,1,0,0,0,0
+carry01-35-2,D0,1,carry01-35-2,carry01-35-2,1,1,0,0,0,0
+carry01-12-5,D1,1,carry01-12-5,carry01-12-5,1,1,0,0,0,0
+carry01-38-3,D0,1,carry01-38-3,carry01-38-3,1,1,0,0,0,0
+carry01-6-5,D0,1,carry01-6-5,carry01-6-5,1,1,0,0,0,0
+carry01-55-2,D1,1,carry01-55-2,carry01-55-2,1,1,0,0,0,0
+carry01-44-2,D1,1,carry01-44-2,carry01-44-2,1,1,0,0,0,0
+carry01-55-3,D1,1,carry01-55-3,carry01-55-3,1,1,0,0,0,0
+carry01-37-3,D1,1,carry01-37-3,carry01-37-3,1,1,0,0,0,0
+carry01-53-2,D1,1,carry01-53-2,carry01-53-2,1,1,0,0,0,0
+carry01-60-1,D1,1,carry01-60-1,carry01-60-1,1,1,0,0,0,0
+carry01-41-2,D1,1,carry01-41-2,carry01-41-2,1,1,0,0,0,0
+carry01-3-4,D1,1,carry01-3-4,carry01-3-4,1,1,0,0,0,0
+carry01-31-4,D1,1,carry01-31-4,carry01-31-4,1,1,0,0,0,0
+carry01-61-1,D1,1,carry01-61-1,carry01-61-1,1,1,0,0,0,0
+carry01-39-4,D0,1,carry01-39-4,carry01-39-4,1,1,0,0,0,0
+carry01-55-4,D1,1,carry01-55-4,carry01-55-4,1,1,0,0,0,0
+carry01-61-2,D1,1,carry01-61-2,carry01-61-2,1,1,0,0,0,0
+carry01-33-3,D0,1,carry01-33-3,carry01-33-3,1,1,0,0,0,0
+carry01-28-4,D0,1,carry01-28-4,carry01-28-4,1,1,0,0,0,0
+carry01-62-1,D1,1,carry01-62-1,carry01-62-1,1,1,0,0,0,0
+carry01-63-1,D0,1,carry01-63-1,carry01-63-1,1,1,0,0,0,0
+carry01-54-2,D1,1,carry01-54-2,carry01-54-2,1,1,0,0,0,0
+carry01-59-2,D1,1,carry01-59-2,carry01-59-2,1,1,0,0,0,0
+carry01-46-3,D0,1,carry01-46-3,carry01-46-3,1,1,0,0,0,0
+carry01-19-5,D0,1,carry01-19-5,carry01-19-5,1,1,0,0,0,0
+carry01-43-3,D1,1,carry01-43-3,carry01-43-3,1,1,0,0,0,0
+carry01-64-1,D0,1,carry01-64-1,carry01-64-1,1,1,0,0,0,0
+carry01-17-5,D0,1,carry01-17-5,carry01-17-5,1,1,0,0,0,0
+carry01-56-2,D1,1,carry01-56-2,carry01-56-2,1,1,0,0,0,0
+carry01-36-2,D0,1,carry01-36-2,carry01-36-2,1,1,0,0,0,0
+carry01-58-2,D1,1,carry01-58-2,carry01-58-2,1,1,0,0,0,0
+carry01-61-3,D1,1,carry01-61-3,carry01-61-3,1,1,0,0,0,0
+carry01-49-3,D1,1,carry01-49-3,carry01-49-3,1,1,0,0,0,0
+carry01-38-4,D0,1,carry01-38-4,carry01-38-4,1,1,0,0,0,0
+carry01-52-2,D1,1,carry01-52-2,carry01-52-2,1,1,0,0,0,0
+carry01-65-1,D0,1,carry01-65-1,carry01-65-1,1,1,0,0,0,0
+carry01-53-3,D1,1,carry01-53-3,carry01-53-3,1,1,0,0,0,0
+carry01-66-1,D0,1,carry01-66-1,carry01-66-1,1,1,0,0,0,0
+carry01-67-1,D1,1,carry01-67-1,carry01-67-1,1,1,0,0,0,0
+carry01-35-3,D0,1,carry01-35-3,carry01-35-3,1,1,0,0,0,0
+carry01-64-2,D0,1,carry01-64-2,carry01-64-2,1,1,0,0,0,0
+carry01-39-5,D0,1,carry01-39-5,carry01-39-5,1,1,0,0,0,0
+carry01-68-1,D1,1,carry01-68-1,carry01-68-1,1,1,0,0,0,0
+carry01-22-6,D1,1,carry01-22-6,carry01-22-6,1,1,0,0,0,0
+carry01-69-1,D0,1,carry01-69-1,carry01-69-1,1,1,0,0,0,0
+carry01-70-1,D1,1,carry01-70-1,carry01-70-1,1,1,0,0,0,0
+carry01-62-2,D1,1,carry01-62-2,carry01-62-2,1,1,0,0,0,0
+carry01-14-5,D0,1,carry01-14-5,carry01-14-5,1,1,0,0,0,0
+carry01-31-5,D1,1,carry01-31-5,carry01-31-5,1,1,0,0,0,0
+carry01-55-5,D1,1,carry01-55-5,carry01-55-5,1,1,0,0,0,0
+carry01-28-5,D0,1,carry01-28-5,carry01-28-5,1,1,0,0,0,0
+carry01-50-2,D0,1,carry01-50-2,carry01-50-2,1,1,0,0,0,0
+carry01-47-2,D0,1,carry01-47-2,carry01-47-2,1,1,0,0,0,0
+carry01-71-1,D0,1,carry01-71-1,carry01-71-1,1,1,0,0,0,0
+carry01-39-6,D0,1,carry01-39-6,carry01-39-6,1,1,0,0,0,0
+carry01-56-3,D1,1,carry01-56-3,carry01-56-3,1,1,0,0,0,0
+carry01-27-3,D0,1,carry01-27-3,carry01-27-3,1,1,0,0,0,0
+carry01-45-3,D1,1,carry01-45-3,carry01-45-3,1,1,0,0,0,0
+carry01-71-2,D0,1,carry01-71-2,carry01-71-2,1,1,0,0,0,0
+carry01-48-2,D1,1,carry01-48-2,carry01-48-2,1,1,0,0,0,0
+carry01-31-6,D1,1,carry01-31-6,carry01-31-6,1,1,0,0,0,0
+carry01-68-2,D1,1,carry01-68-2,carry01-68-2,1,1,0,0,0,0
+carry01-72-1,D0,1,carry01-72-1,carry01-72-1,1,1,0,0,0,0
+carry01-44-3,D1,1,carry01-44-3,carry01-44-3,1,1,0,0,0,0
+carry01-73-1,D0,1,carry01-73-1,carry01-73-1,1,1,0,0,0,0
+carry01-29-5,D0,1,carry01-29-5,carry01-29-5,1,1,0,0,0,0
+carry01-46-4,D0,1,carry01-46-4,carry01-46-4,1,1,0,0,0,0
+carry01-61-4,D1,1,carry01-61-4,carry01-61-4,1,1,0,0,0,0
+carry01-67-2,D1,1,carry01-67-2,carry01-67-2,1,1,0,0,0,0
+carry01-71-3,D0,1,carry01-71-3,carry01-71-3,1,1,0,0,0,0
+carry01-54-3,D1,1,carry01-54-3,carry01-54-3,1,1,0,0,0,0
+carry01-74-1,D0,1,carry01-74-1,carry01-74-1,1,1,0,0,0,0
+carry01-37-4,D1,1,carry01-37-4,carry01-37-4,1,1,0,0,0,0
+carry01-60-2,D1,1,carry01-60-2,carry01-60-2,1,1,0,0,0,0
+carry01-75-1,D0,1,carry01-75-1,carry01-75-1,1,1,0,0,0,0
+carry01-61-5,D1,1,carry01-61-5,carry01-61-5,1,1,0,0,0,0
+carry01-69-2,D0,1,carry01-69-2,carry01-69-2,1,1,0,0,0,0
+carry01-66-2,D0,1,carry01-66-2,carry01-66-2,1,1,0,0,0,0
+carry01-55-6,D1,1,carry01-55-6,carry01-55-6,1,1,0,0,0,0
+carry01-42-2,D1,1,carry01-42-2,carry01-42-2,1,1,0,0,0,0
+carry01-57-2,D1,1,carry01-57-2,carry01-57-2,1,1,0,0,0,0
+carry01-76-1,D0,1,carry01-76-1,carry01-76-1,1,1,0,0,0,0
+carry01-76-2,D0,1,carry01-76-2,carry01-76-2,1,1,0,0,0,0
+carry01-35-4,D0,1,carry01-35-4,carry01-35-4,1,1,0,0,0,0
+carry01-77-1,D0,1,carry01-77-1,carry01-77-1,1,1,0,0,0,0
+carry01-78-1,D0,1,carry01-78-1,carry01-78-1,1,1,0,0,0,0
+carry01-12-6,D1,1,carry01-12-6,carry01-12-6,1,1,0,0,0,0
+carry01-72-2,D0,1,carry01-72-2,carry01-72-2,1,1,0,0,0,0
+carry01-55-7,D1,1,carry01-55-7,carry01-55-7,1,1,0,0,0,0
+carry01-79-1,D0,1,carry01-79-1,carry01-79-1,1,1,0,0,0,0
+carry01-52-3,D1,1,carry01-52-3,carry01-52-3,1,1,0,0,0,0
+carry01-80-1,D0,1,carry01-80-1,carry01-80-1,1,1,0,0,0,0
+carry01-39-7,D0,1,carry01-39-7,carry01-39-7,1,1,0,0,0,0
+carry01-55-8,D1,1,carry01-55-8,carry01-55-8,1,1,0,0,0,0
+carry01-81-1,D0,1,carry01-81-1,carry01-81-1,1,1,0,0,0,0
+carry01-28-6,D0,1,carry01-28-6,carry01-28-6,1,1,0,0,0,0
+carry01-56-4,D1,1,carry01-56-4,carry01-56-4,1,1,0,0,0,0
+carry01-82-1,D0,1,carry01-82-1,carry01-82-1,1,1,0,0,0,0
+carry01-71-4,D0,1,carry01-71-4,carry01-71-4,1,1,0,0,0,0
+carry01-69-3,D0,1,carry01-69-3,carry01-69-3,1,1,0,0,0,0
+carry01-77-2,D0,1,carry01-77-2,carry01-77-2,1,1,0,0,0,0
+carry01-70-2,D1,1,carry01-70-2,carry01-70-2,1,1,0,0,0,0
+carry01-38-5,D0,1,carry01-38-5,carry01-38-5,1,1,0,0,0,0
+carry01-60-3,D1,1,carry01-60-3,carry01-60-3,1,1,0,0,0,0
+carry01-69-4,D0,1,carry01-69-4,carry01-69-4,1,1,0,0,0,0
+carry01-67-3,D1,1,carry01-67-3,carry01-67-3,1,1,0,0,0,0
+carry01-63-2,D0,1,carry01-63-2,carry01-63-2,1,1,0,0,0,0
+carry01-61-6,D1,1,carry01-61-6,carry01-61-6,1,1,0,0,0,0
+carry01-83-1,D0,1,carry01-83-1,carry01-83-1,1,1,0,0,0,0
+carry01-49-4,D1,1,carry01-49-4,carry01-49-4,1,1,0,0,0,0
+carry01-83-2,D0,1,carry01-83-2,carry01-83-2,1,1,0,0,0,0
+carry01-33-4,D0,1,carry01-33-4,carry01-33-4,1,1,0,0,0,0
+carry01-84-1,D0,1,carry01-84-1,carry01-84-1,1,1,0,0,0,0
+carry01-85-1,D0,1,carry01-85-1,carry01-85-1,1,1,0,0,0,0
+carry01-54-4,D1,1,carry01-54-4,carry01-54-4,1,1,0,0,0,0
+carry01-55-9,D1,1,carry01-55-9,carry01-55-9,1,1,0,0,0,0
+carry01-68-3,D1,1,carry01-68-3,carry01-68-3,1,1,0,0,0,0
+carry01-29-6,D0,1,carry01-29-6,carry01-29-6,1,1,0,0,0,0
+carry01-44-4,D1,1,carry01-44-4,carry01-44-4,1,1,0,0,0,0
+carry01-84-2,D0,1,carry01-84-2,carry01-84-2,1,1,0,0,0,0
+carry01-66-3,D0,1,carry01-66-3,carry01-66-3,1,1,0,0,0,0
+carry01-45-4,D1,1,carry01-45-4,carry01-45-4,1,1,0,0,0,0
+carry01-82-2,D0,1,carry01-82-2,carry01-82-2,1,1,0,0,0,0
+carry01-75-2,D0,1,carry01-75-2,carry01-75-2,1,1,0,0,0,0
+carry01-74-2,D0,1,carry01-74-2,carry01-74-2,1,1,0,0,0,0
+carry01-43-4,D1,1,carry01-43-4,carry01-43-4,1,1,0,0,0,0
+carry01-65-2,D0,1,carry01-65-2,carry01-65-2,1,1,0,0,0,0
+carry01-71-5,D0,1,carry01-71-5,carry01-71-5,1,1,0,0,0,0
+carry01-37-5,D1,1,carry01-37-5,carry01-37-5,1,1,0,0,0,0
+carry01-86-1,D1,1,carry01-86-1,carry01-86-1,1,1,0,0,0,0
+carry01-78-2,D0,1,carry01-78-2,carry01-78-2,1,1,0,0,0,0
+carry01-79-2,D0,1,carry01-79-2,carry01-79-2,1,1,0,0,0,0
+carry01-28-7,D0,1,carry01-28-7,carry01-28-7,1,1,0,0,0,0
+carry01-87-1,D1,1,carry01-87-1,carry01-87-1,1,1,0,0,0,0
+carry01-88-1,D1,1,carry01-88-1,carry01-88-1,1,1,0,0,0,0
+carry01-39-8,D0,1,carry01-39-8,carry01-39-8,1,1,0,0,0,0
+carry01-89-1,D1,2,carry01-89-1 carry01-56-5,carry01-89-1 carry01-56-5,2,2,0,0,0,0
+carry01-56-5,D1,3,carry01-56-5 carry01-90-1 carry01-86-2,carry01-56-5 carry01-90-1 carry01-86-2,3,3,0,0,0,0
+carry01-90-1,D1,2,carry01-90-1 carry01-86-2,carry01-90-1 carry01-86-2,2,2,0,0,0,0
+carry01-86-2,D1,1,carry01-86-2,carry01-86-2,0,0,0,0,0,0
+carry01-90-2,D1,1,carry01-90-2,carry01-90-2,1,1,0,0,0,0
+carry01-91-1,D1,1,carry01-91-1,carry01-91-1,1,1,0,0,0,0
+carry01-52-4,D1,1,carry01-52-4,carry01-52-4,1,1,0,0,0,0
+carry01-90-3,D1,1,carry01-90-3,carry01-90-3,1,1,0,0,0,0
+carry01-41-3,D1,1,carry01-41-3,carry01-41-3,1,1,0,0,0,0
+carry01-35-5,D0,1,carry01-35-5,carry01-35-5,1,1,0,0,0,0
+carry01-69-5,D0,1,carry01-69-5,carry01-69-5,1,1,0,0,0,0
+carry01-54-5,D1,1,carry01-54-5,carry01-54-5,1,1,0,0,0,0
+carry01-92-1,D1,1,carry01-92-1,carry01-92-1,1,1,0,0,0,0
+carry01-50-3,D0,1,carry01-50-3,carry01-50-3,1,1,0,0,0,0
+carry01-93-1,D1,1,carry01-93-1,carry01-93-1,1,1,0,0,0,0
+carry01-74-3,D0,1,carry01-74-3,carry01-74-3,1,1,0,0,0,0
+carry01-94-1,D1,1,carry01-94-1,carry01-94-1,1,1,0,0,0,0
+carry01-73-2,D0,2,carry01-73-2 carry01-29-7,carry01-73-2 carry01-29-7,2,2,0,0,0,0
+carry01-68-4,D1,1,carry01-68-4,carry01-68-4,1,1,0,0,0,0
+carry01-29-7,D0,1,carry01-29-7,carry01-29-7,1,1,0,0,0,0
+carry01-95-1,D1,1,carry01-95-1,carry01-95-1,1,1,0,0,0,0
+carry01-70-3,D1,1,carry01-70-3,carry01-70-3,1,1,0,0,0,0
+carry01-92-2,D1,1,carry01-92-2,carry01-92-2,1,1,0,0,0,0
+carry01-86-3,D1,1,carry01-86-3,carry01-86-3,1,1,0,0,0,0
+carry01-93-2,D1,1,carry01-93-2,carry01-93-2,1,1,0,0,0,0
+carry01-41-4,D1,1,carry01-41-4,carry01-41-4,1,1,0,0,0,0
+carry01-47-3,D0,1,carry01-47-3,carry01-47-3,1,1,0,0,0,0
+carry01-95-2,D1,1,carry01-95-2,carry01-95-2,1,1,0,0,0,0
+carry01-80-2,D0,1,carry01-80-2,carry01-80-2,1,1,0,0,0,0
+carry01-63-3,D0,1,carry01-63-3,carry01-63-3,1,1,0,0,0,0
+carry01-59-3,D1,1,carry01-59-3,carry01-59-3,1,1,0,0,0,0
+carry01-60-4,D1,2,carry01-60-4 carry01-49-5,carry01-60-4 carry01-49-5,2,2,0,0,0,0
+carry01-85-2,D0,1,carry01-85-2,carry01-85-2,1,1,0,0,0,0
+carry01-49-5,D1,1,carry01-49-5,carry01-49-5,1,1,0,0,0,0
+carry01-41-5,D1,1,carry01-41-5,carry01-41-5,1,1,0,0,0,0
+carry01-94-2,D1,1,carry01-94-2,carry01-94-2,1,1,0,0,0,0
+carry01-77-3,D0,1,carry01-77-3,carry01-77-3,1,1,0,0,0,0
+carry01-88-2,D1,1,carry01-88-2,carry01-88-2,1,1,0,0,0,0
+carry01-89-2,D1,1,carry01-89-2,carry01-89-2,1,1,0,0,0,0
+carry01-71-6,D0,1,carry01-71-6,carry01-71-6,1,1,0,0,0,0
+carry01-54-6,D1,1,carry01-54-6,carry01-54-6,1,1,0,0,0,0
+carry01-57-3,D1,1,carry01-57-3,carry01-57-3,1,1,0,0,0,0
+carry01-81-2,D0,1,carry01-81-2,carry01-81-2,1,1,0,0,0,0
+carry01-44-5,D1,1,carry01-44-5,carry01-44-5,1,1,0,0,0,0
+carry01-56-6,D1,1,carry01-56-6,carry01-56-6,1,1,0,0,0,0
+carry01-71-7,D0,1,carry01-71-7,carry01-71-7,1,1,0,0,0,0
+carry01-90-4,D1,1,carry01-90-4,carry01-90-4,1,1,0,0,0,0
+carry01-96-1,D1,1,carry01-96-1,carry01-96-1,1,1,0,0,0,0
+carry01-83-3,D0,1,carry01-83-3,carry01-83-3,1,1,0,0,0,0
+carry01-84-3,D0,1,carry01-84-3,carry01-84-3,1,1,0,0,0,0
+carry01-97-1,D1,1,carry01-97-1,carry01-97-1,1,1,0,0,0,0
+carry01-71-8,D0,1,carry01-71-8,carry01-71-8,1,1,0,0,0,0
+carry01-86-4,D1,1,carry01-86-4,carry01-86-4,1,1,0,0,0,0
+carry01-79-3,D0,1,carry01-79-3,carry01-79-3,1,1,0,0,0,0
+carry01-91-2,D1,1,carry01-91-2,carry01-91-2,1,1,0,0,0,0
+carry01-69-6,D0,1,carry01-69-6,carry01-69-6,1,1,0,0,0,0
+carry01-83-4,D0,1,carry01-83-4,carry01-83-4,1,1,0,0,0,0
+carry01-71-9,D0,1,carry01-71-9,carry01-71-9,1,1,0,0,0,0
+carry01-94-3,D1,1,carry01-94-3,carry01-94-3,1,1,0,0,0,0
+carry01-48-3,D1,1,carry01-48-3,carry01-48-3,1,1,0,0,0,0
+carry01-98-1,D0,1,carry01-98-1,carry01-98-1,1,1,0,0,0,0
+carry01-54-7,D1,1,carry01-54-7,carry01-54-7,1,1,0,0,0,0
+carry01-88-3,D1,1,carry01-88-3,carry01-88-3,1,1,0,0,0,0
+carry01-96-2,D1,1,carry01-96-2,carry01-96-2,1,1,0,0,0,0
+carry01-71-10,D0,1,carry01-71-10,carry01-71-10,1,1,0,0,0,0
+carry01-69-7,D0,1,carry01-69-7,carry01-69-7,1,1,0,0,0,0
+carry01-99-1,D0,1,carry01-99-1,carry01-99-1,1,1,0,0,0,0
+carry01-65-3,D0,1,carry01-65-3,carry01-65-3,1,1,0,0,0,0
+carry01-68-5,D1,1,carry01-68-5,carry01-68-5,1,1,0,0,0,0
+carry01-38-6,D0,1,carry01-38-6,carry01-38-6,1,1,0,0,0,0
+carry01-85-3,D0,1,carry01-85-3,carry01-85-3,1,1,0,0,0,0
+carry01-83-5,D0,1,carry01-83-5,carry01-83-5,1,1,0,0,0,0
+carry01-80-3,D0,1,carry01-80-3,carry01-80-3,1,1,0,0,0,0
+carry01-87-2,D1,1,carry01-87-2,carry01-87-2,1,1,0,0,0,0
+carry01-92-3,D1,1,carry01-92-3,carry01-92-3,1,1,0,0,0,0
+carry01-96-3,D1,1,carry01-96-3,carry01-96-3,1,1,0,0,0,0
+carry01-63-4,D0,1,carry01-63-4,carry01-63-4,1,1,0,0,0,0
+carry01-95-3,D1,1,carry01-95-3,carry01-95-3,1,1,0,0,0,0
+carry01-86-5,D1,1,carry01-86-5,carry01-86-5,1,1,0,0,0,0
+carry01-95-4,D1,1,carry01-95-4,carry01-95-4,1,1,0,0,0,0
+carry01-50-4,D0,1,carry01-50-4,carry01-50-4,1,1,0,0,0,0
+carry01-44-6,D1,2,carry01-44-6 carry01-56-7,carry01-44-6 carry01-56-7,2,2,0,0,0,0
+carry01-56-7,D1,2,carry01-56-7 carry01-95-5,carry01-56-7 carry01-95-5,2,2,0,0,0,0
+carry01-95-5,D1,1,carry01-95-5,carry01-95-5,1,1,0,0,0,0
+carry01-71-11,D0,1,carry01-71-11,carry01-71-11,1,1,0,0,0,0
+carry01-90-5,D1,1,carry01-90-5,carry01-90-5,1,1,0,0,0,0
+carry01-99-2,D0,1,carry01-99-2,carry01-99-2,1,1,0,0,0,0
+carry01-71-12,D0,1,carry01-71-12,carry01-71-12,1,1,0,0,0,0
+carry01-79-4,D0,1,carry01-79-4,carry01-79-4,1,1,0,0,0,0
+carry01-54-8,D1,1,carry01-54-8,carry01-54-8,1,1,0,0,0,0
+carry01-94-4,D1,1,carry01-94-4,carry01-94-4,1,1,0,0,0,0
+carry01-90-6,D1,1,carry01-90-6,carry01-90-6,1,1,0,0,0,0
+carry01-88-4,D1,1,carry01-88-4,carry01-88-4,1,1,0,0,0,0
+carry01-89-3,D1,1,carry01-89-3,carry01-89-3,1,1,0,0,0,0
+carry01-49-6,D1,2,carry01-49-6 carry01-97-2,carry01-49-6 carry01-97-2,2,2,0,0,0,0
+carry01-97-2,D1,1,carry01-97-2,carry01-97-2,1,1,0,0,0,0
+carry01-85-4,D0,1,carry01-85-4,carry01-85-4,1,1,0,0,0,0
+carry01-96-4,D1,1,carry01-96-4,carry01-96-4,1,1,0,0,0,0
+carry01-93-3,D1,1,carry01-93-3,carry01-93-3,1,1,0,0,0,0
+carry01-73-3,D0,1,carry01-73-3,carry01-73-3,1,1,0,0,0,0
+carry01-86-6,D1,1,carry01-86-6,carry01-86-6,1,1,0,0,0,0
+carry01-84-4,D0,1,carry01-84-4,carry01-84-4,1,1,0,0,0,0
+carry01-81-3,D0,1,carry01-81-3,carry01-81-3,1,1,0,0,0,0
+carry01-99-3,D0,1,carry01-99-3,carry01-99-3,1,1,0,0,0,0
+carry01-83-6,D0,1,carry01-83-6,carry01-83-6,1,1,0,0,0,0
+carry01-90-7,D1,1,carry01-90-7,carry01-90-7,1,1,0,0,0,0
+carry01-79-5,D0,1,carry01-79-5,carry01-79-5,1,1,0,0,0,0
+carry01-68-6,D1,1,carry01-68-6,carry01-68-6,1,1,0,0,0,0
+carry01-92-4,D1,1,carry01-92-4,carry01-92-4,1,1,0,0,0,0
+carry01-65-4,D0,1,carry01-65-4,carry01-65-4,1,1,0,0,0,0
+carry01-86-7,D1,1,carry01-86-7,carry01-86-7,1,1,0,0,0,0
+carry01-98-2,D0,1,carry01-98-2,carry01-98-2,1,1,0,0,0,0
+carry01-97-3,D1,1,carry01-97-3,carry01-97-3,1,1,0,0,0,0
+carry01-91-3,D1,1,carry01-91-3,carry01-91-3,1,1,0,0,0,0
+carry01-90-8,D1,1,carry01-90-8,carry01-90-8,1,1,0,0,0,0
+carry01-85-5,D0,1,carry01-85-5,carry01-85-5,1,1,0,0,0,0
+carry01-88-5,D1,1,carry01-88-5,carry01-88-5,1,1,0,0,0,0
+carry01-90-9,D1,1,carry01-90-9,carry01-90-9,1,1,0,0,0,0
+carry01-99-4,D0,1,carry01-99-4,carry01-99-4,1,1,0,0,0,0
+carry01-86-8,D1,1,carry01-86-8,carry01-86-8,1,1,0,0,0,0
+carry01-87-3,D1,1,carry01-87-3,carry01-87-3,1,1,0,0,0,0
+carry01-92-5,D1,1,carry01-92-5,carry01-92-5,1,1,0,0,0,0
+carry01-83-7,D0,1,carry01-83-7,carry01-83-7,1,1,0,0,0,0
+carry01-89-4,D1,1,carry01-89-4,carry01-89-4,1,1,0,0,0,0
+carry01-79-6,D0,1,carry01-79-6,carry01-79-6,1,1,0,0,0,0
+carry01-89-5,D1,1,carry01-89-5,carry01-89-5,1,1,0,0,0,0
+carry01-80-4,D0,1,carry01-80-4,carry01-80-4,1,1,0,0,0,0
+carry01-88-6,D1,1,carry01-88-6,carry01-88-6,1,1,0,0,0,0
+carry01-97-4,D1,1,carry01-97-4,carry01-97-4,1,1,0,0,0,0
+carry01-93-4,D1,1,carry01-93-4,carry01-93-4,1,1,0,0,0,0
+carry01-81-4,D0,1,carry01-81-4,carry01-81-4,1,1,0,0,0,0
+carry01-85-6,D0,1,carry01-85-6,carry01-85-6,1,1,0,0,0,0
+carry01-98-3,D0,1,carry01-98-3,carry01-98-3,1,1,0,0,0,0
+carry01-84-5,D0,1,carry01-84-5,carry01-84-5,1,1,0,0,0,0
+carry01-83-8,D0,1,carry01-83-8,carry01-83-8,1,1,0,0,0,0
+carry01-97-5,D1,1,carry01-97-5,carry01-97-5,1,1,0,0,0,0
+carry01-87-4,D1,1,carry01-87-4,carry01-87-4,1,1,0,0,0,0
+carry01-89-6,D1,1,carry01-89-6,carry01-89-6,1,1,0,0,0,0
+carry01-88-7,D1,1,carry01-88-7,carry01-88-7,1,1,0,0,0,0
+carry01-85-7,D0,1,carry01-85-7,carry01-85-7,1,1,0,0,0,0
+carry01-93-5,D1,1,carry01-93-5,carry01-93-5,1,1,0,0,0,0
+carry01-88-8,D1,1,carry01-88-8,carry01-88-8,1,1,0,0,0,0
+carry01-97-6,D1,1,carry01-97-6,carry01-97-6,1,1,0,0,0,0
+carry01-92-6,D1,1,carry01-92-6,carry01-92-6,1,1,0,0,0,0
+carry01-88-9,D1,1,carry01-88-9,carry01-88-9,1,1,0,0,0,0
+carry01-91-4,D1,1,carry01-91-4,carry01-91-4,1,1,0,0,0,0
+carry01-97-7,D1,1,carry01-97-7,carry01-97-7,1,1,0,0,0,0
+order01-d0x0-1,D0,1,order01-d0x0-1,order01-d0x0-1,1,1,0,0,0,0
+order01-d0x3-1,D0,9,order01-d0x1-1 order01-d0x2-1 order01-d0x3-1,order01-d0x3-1 order01-d0x1-1 order01-d0x2-1,0,1,1,1,0,1
+order01-d0x1-1,D0,8,order01-d0x1-1 order01-d0x2-1 order01-d0x4-1,order01-d0x1-1 order01-d0x2-1 order01-d0x4-1,0,0,0,0,0,1
+order01-d0x2-1,D0,7,order01-d0x2-1 order01-d0x4-1 order01-d0x5-1,order01-d0x2-1 order01-d0x4-1 order01-d0x5-1,0,0,0,0,0,1
+order01-d0x4-1,D0,6,order01-d0x4-1 order01-d0x5-1 order01-d0x6-1,order01-d0x4-1 order01-d0x5-1 order01-d0x6-1,0,0,0,0,0,1
+order01-d0x5-1,D0,5,order01-d0x5-1 order01-d0x6-1 order01-d0x7-1,order01-d0x5-1 order01-d0x6-1 order01-d0x7-1,0,0,0,0,0,1
+order01-d0x6-1,D0,4,order01-d0x6-1 order01-d0x7-1 order01-d0x8-1,order01-d0x6-1 order01-d0x7-1 order01-d0x8-1,0,0,0,0,0,1
+order01-d0x7-1,D0,3,order01-d0x7-1 order01-d0x8-1 order01-d0x9-1,order01-d0x7-1 order01-d0x8-1 order01-d0x9-1,0,0,0,0,0,1
+order01-d0x8-1,D0,2,order01-d0x8-1 order01-d0x9-1,order01-d0x8-1 order01-d0x9-1,0,0,0,0,0,1
+order01-d0x9-1,D0,1,order01-d0x9-1,order01-d0x9-1,0,0,0,0,0,1
+order01-p0x0-1,P0,1,order01-p0x0-1,order01-p0x0-1,1,1,0,0,0,1
+order01-p0x1-1,P0,1,order01-p0x1-1,order01-p0x1-1,1,1,0,0,0,1
+order01-p0x2-1,P0,8,order01-p0x2-1 order01-p0x3-1 order01-p0x4-1,order01-p0x2-1 order01-p0x3-1 order01-p0x4-1,0,0,0,0,0,1
+order01-p0x3-1,P0,7,order01-p0x3-1 order01-p0x4-1 order01-p0x5-1,order01-p0x3-1 order01-p0x4-1 order01-p0x5-1,0,0,0,0,0,1
+order01-p0x4-1,P0,6,order01-p0x4-1 order01-p0x5-1 order01-p0x6-1,order01-p0x4-1 order01-p0x5-1 order01-p0x6-1,0,0,0,0,0,1
+order01-p0x5-1,P0,5,order01-p0x5-1 order01-p0x6-1 order01-p0x7-1,order01-p0x5-1 order01-p0x6-1 order01-p0x7-1,0,0,0,0,0,1
+order01-p0x6-1,P0,4,order01-p0x6-1 order01-p0x7-1 order01-p0x8-1,order01-p0x6-1 order01-p0x7-1 order01-p0x8-1,0,0,0,0,0,1
+order01-p0x7-1,P0,3,order01-p0x7-1 order01-p0x8-1 order01-p0x9-1,order01-p0x7-1 order01-p0x8-1 order01-p0x9-1,0,0,0,0,0,1
+order01-p0x8-1,P0,2,order01-p0x8-1 order01-p0x9-1,order01-p0x8-1 order01-p0x9-1,0,0,0,0,0,1
+order01-p0x9-1,P0,1,order01-p0x9-1,order01-p0x9-1,0,0,0,0,0,1
+order01-d1x0-1,D1,1,order01-d1x0-1,order01-d1x0-1,1,1,0,0,0,1
+order01-d1x3-1,D1,9,order01-d1x1-1 order01-d1x2-1 order01-d1x3-1,order01-d1x3-1 order01-d1x1-1 order01-d1x2-1,0,1,1,1,0,1
+order01-d1x1-1,D1,8,order01-d1x1-1 order01-d1x2-1 order01-d1x4-1,order01-d1x1-1 order01-d1x2-1 order01-d1x4-1,0,0,0,0,0,1
+order01-d1x2-1,D1,7,order01-d1x2-1 order01-d1x4-1 order01-d1x5-1,order01-d1x2-1 order01-d1x4-1 order01-d1x5-1,0,0,0,0,0,1
+order01-d1x4-1,D1,6,order01-d1x4-1 order01-d1x5-1 order01-d1x6-1,order01-d1x4-1 order01-d1x5-1 order01-d1x6-1,0,0,0,0,0,1
+order01-d1x5-1,D1,5,order01-d1x5-1 order01-d1x6-1 order01-d1x7-1,order01-d1x5-1 order01-d1x6-1 order01-d1x7-1,0,0,0,0,0,1
+order01-d1x6-1,D1,4,order01-d1x6-1 order01-d1x7-1 order01-d1x8-1,order01-d1x6-1 order01-d1x7-1 order01-d1x8-1,0,0,0,0,0,1
+order01-d1x7-1,D1,3,order01-d1x7-1 order01-d1x8-1 order01-d1x9-1,order01-d1x7-1 order01-d1x8-1 order01-d1x9-1,0,0,0,0,0,1
+order01-d1x8-1,D1,2,order01-d1x8-1 order01-d1x9-1,order01-d1x8-1 order01-d1x9-1,0,0,0,0,0,1
+order01-d1x9-1,D1,1,order01-d1x9-1,order01-d1x9-1,0,0,0,0,0,1
+order01-p1x0-1,P1,1,order01-p1x0-1,order01-p1x0-1,1,1,0,0,0,1
+order01-p1x1-1,P1,1,order01-p1x1-1,order01-p1x1-1,1,1,0,0,0,1
+order01-p1x2-1,P1,8,order01-p1x2-1 order01-p1x3-1 order01-p1x4-1,order01-p1x2-1 order01-p1x3-1 order01-p1x4-1,0,0,0,0,0,1
+order01-p1x3-1,P1,7,order01-p1x3-1 order01-p1x4-1 order01-p1x5-1,order01-p1x3-1 order01-p1x4-1 order01-p1x5-1,0,0,0,0,0,1
+order01-p1x4-1,P1,6,order01-p1x4-1 order01-p1x5-1 order01-p1x6-1,order01-p1x4-1 order01-p1x5-1 order01-p1x6-1,0,0,0,0,0,1
+order01-p1x5-1,P1,5,order01-p1x5-1 order01-p1x6-1 order01-p1x7-1,order01-p1x5-1 order01-p1x6-1 order01-p1x7-1,0,0,0,0,0,1
+order01-p1x6-1,P1,4,order01-p1x6-1 order01-p1x7-1 order01-p1x8-1,order01-p1x6-1 order01-p1x7-1 order01-p1x8-1,0,0,0,0,0,1
+order01-p1x7-1,P1,3,order01-p1x7-1 order01-p1x8-1 order01-p1x9-1,order01-p1x7-1 order01-p1x8-1 order01-p1x9-1,0,0,0,0,0,1
+order01-p1x8-1,P1,2,order01-p1x8-1 order01-p1x9-1,order01-p1x8-1 order01-p1x9-1,0,0,0,0,0,1
+order01-p1x9-1,P1,1,order01-p1x9-1,order01-p1x9-1,0,0,0,0,0,1
+order02-d0x0-1,D0,1,order02-d0x0-1,order02-d0x0-1,1,1,0,0,0,0
+order02-d0x1-1,D0,4,order02-d0x1-1 order02-d0x2-1 order02-d0x3-1,order02-d0x1-1 order02-d0x3-1 order02-d0x2-1,1,2,1,0,0,1
+order02-d0x4-1,D0,8,order02-d0x3-1 order02-d0x2-1 order02-d0x4-1,order02-d0x4-1 order02-d0x3-1 order02-d0x2-1,0,1,1,1,0,2
+order02-d0x3-1,D0,7,order02-d0x3-1 order02-d0x2-1 order02-d0x5-1,order02-d0x3-1 order02-d0x2-1 order02-d0x5-1,0,0,0,0,0,2
+order02-d0x2-1,D0,6,order02-d0x2-1 order02-d0x5-1 order02-d0x6-1,order02-d0x2-1 order02-d0x5-1 order02-d0x6-1,0,0,0,0,0,2
+order02-d0x5-1,D0,5,order02-d0x5-1 order02-d0x6-1 order02-d0x7-1,order02-d0x5-1 order02-d0x6-1 order02-d0x7-1,0,0,0,0,0,2
+order02-d0x6-1,D0,4,order02-d0x6-1 order02-d0x7-1 order02-d0x8-1,order02-d0x6-1 order02-d0x7-1 order02-d0x8-1,0,0,0,0,0,2
+order02-d0x7-1,D0,3,order02-d0x7-1 order02-d0x8-1 order02-d0x9-1,order02-d0x7-1 order02-d0x8-1 order02-d0x9-1,0,0,0,0,0,2
+order02-d0x8-1,D0,2,order02-d0x8-1 order02-d0x9-1,order02-d0x8-1 order02-d0x9-1,0,0,0,0,0,2
+order02-d0x9-1,D0,1,order02-d0x9-1,order02-d0x9-1,0,0,0,0,0,2
+order02-p0x0-1,P0,1,order02-p0x0-1,order02-p0x0-1,1,1,0,0,0,2
+order02-p0x1-1,P0,1,order02-p0x1-1,order02-p0x1-1,1,1,0,0,0,2
+order02-p0x3-1,P0,4,order02-p0x2-1 order02-p0x3-1 order02-p0x4-1,order02-p0x3-1 order02-p0x4-1 order02-p0x2-1,0,2,1,1,0,2
+order02-p0x4-1,P0,5,order02-p0x4-1 order02-p0x2-1 order02-p0x5-1,order02-p0x4-1 order02-p0x5-1 order02-p0x2-1,1,2,1,0,0,2
+order02-p0x5-1,P0,6,order02-p0x5-1 order02-p0x2-1 order02-p0x6-1,order02-p0x5-1 order02-p0x6-1 order02-p0x2-1,1,2,1,0,0,3
+order02-p0x6-1,P0,6,order02-p0x6-1 order02-p0x2-1 order02-p0x7-1,order02-p0x6-1 order02-p0x2-1 order02-p0x7-1,1,1,0,0,2,3
+order02-p0x2-1,P0,5,order02-p0x2-1 order02-p0x7-1 order02-p0x8-1,order02-p0x2-1 order02-p0x7-1 order02-p0x8-1,0,0,0,0,4,3
+order02-p0x7-1,P0,4,order02-p0x7-1 order02-p0x8-1 order02-p0x9-1,order02-p0x7-1 order02-p0x8-1 order02-p0x9-1,2,2,0,0,0,3
+order02-p0x8-1,P0,3,order02-p0x8-1 order02-p0x9-1 order02-p0x10-1,order02-p0x8-1 order02-p0x9-1 order02-p0x10-1,0,0,0,0,0,3
+order02-p0x9-1,P0,2,order02-p0x9-1 order02-p0x10-1,order02-p0x9-1 order02-p0x10-1,0,0,0,0,0,3
+order02-p0x10-1,P0,1,order02-p0x10-1,order02-p0x10-1,0,0,0,0,0,3
+order02-d1x0-1,D1,1,order02-d1x0-1,order02-d1x0-1,1,1,0,0,0,3
+order02-d1x2-1,D1,4,order02-d1x1-1 order02-d1x2-1 order02-d1x3-1,order02-d1x2-1 order02-d1x3-1 order02-d1x1-1,0,2,1,1,0,3
+order02-d1x3-1,D1,6,order02-d1x3-1 order02-d1x1-1 order02-d1x4-1,order02-d1x3-1 order02-d1x4-1 order02-d1x1-1,1,2,1,0,0,3
+order02-d1x4-1,D1,7,order02-d1x4-1 order02-d1x1-1 order02-d1x5-1,order02-d1x4-1 order02-d1x5-1 order02-d1x1-1,1,2,1,0,0,3
+order02-d1x5-1,D1,6,order02-d1x5-1 order02-d1x1-1 order02-d1x6-1,order02-d1x5-1 order02-d1x1-1 order02-d1x6-1,1,1,0,0,2,3
+order02-d1x1-1,D1,5,order02-d1x1-1 order02-d1x6-1 order02-d1x7-1,order02-d1x1-1 order02-d1x6-1 order02-d1x7-1,0,0,0,0,4,3
+order02-d1x6-1,D1,4,order02-d1x6-1 order02-d1x7-1 order02-d1x8-1,order02-d1x6-1 order02-d1x7-1 order02-d1x8-1,0,0,0,0,0,3
+order02-d1x7-1,D1,3,order02-d1x7-1 order02-d1x8-1 order02-d1x9-1,order02-d1x7-1 order02-d1x8-1 order02-d1x9-1,0,0,0,0,0,3
+order02-d1x8-1,D1,2,order02-d1x8-1 order02-d1x9-1,order02-d1x8-1 order02-d1x9-1,0,0,0,0,0,3
+order02-d1x9-1,D1,1,order02-d1x9-1,order02-d1x9-1,0,0,0,0,0,3
+order02-p1x0-1,P1,1,order02-p1x0-1,order02-p1x0-1,1,1,0,0,0,3
+order02-p1x1-1,P1,1,order02-p1x1-1,order02-p1x1-1,1,1,0,0,0,3
+order02-p1x3-1,P1,4,order02-p1x2-1 order02-p1x3-1 order02-p1x4-1,order02-p1x3-1 order02-p1x4-1 order02-p1x2-1,0,2,1,1,0,3
+order02-p1x4-1,P1,5,order02-p1x4-1 order02-p1x2-1 order02-p1x5-1,order02-p1x4-1 order02-p1x5-1 order02-p1x2-1,1,2,1,0,0,3
+order02-p1x5-1,P1,6,order02-p1x5-1 order02-p1x2-1 order02-p1x6-1,order02-p1x5-1 order02-p1x6-1 order02-p1x2-1,1,2,1,0,0,3
+order02-p1x6-1,P1,6,order02-p1x6-1 order02-p1x2-1 order02-p1x7-1,order02-p1x6-1 order02-p1x2-1 order02-p1x7-1,1,1,0,0,2,3
+order02-p1x2-1,P1,5,order02-p1x2-1 order02-p1x7-1 order02-p1x8-1,order02-p1x2-1 order02-p1x7-1 order02-p1x8-1,0,0,0,0,4,3
+order02-p1x8-1,P1,4,order02-p1x7-1 order02-p1x8-1 order02-p1x9-1,order02-p1x8-1 order02-p1x9-1 order02-p1x7-1,1,2,1,1,0,3
+order02-p1x9-1,P1,3,order02-p1x9-1 order02-p1x7-1 order02-p1x10-1,order02-p1x9-1 order02-p1x7-1 order02-p1x10-1,0,0,0,0,0,3
+order02-p1x7-1,P1,2,order02-p1x7-1 order02-p1x10-1,order02-p1x7-1 order02-p1x10-1,0,0,0,0,0,3
+order02-p1x10-1,P1,1,order02-p1x10-1,order02-p1x10-1,0,0,0,0,0,3
+order03-d0x0-1,D0,1,order03-d0x0-1,order03-d0x0-1,1,1,0,0,0,0
+order03-d0x1-1,D0,4,order03-d0x1-1 order03-d0x2-1 order03-d0x3-1,order03-d0x1-1 order03-d0x3-1 order03-d0x2-1,1,2,1,0,0,1
+order03-d0x4-1,D0,8,order03-d0x3-1 order03-d0x2-1 order03-d0x4-1,order03-d0x4-1 order03-d0x3-1 order03-d0x2-1,0,1,1,1,0,2
+order03-d0x3-1,D0,7,order03-d0x3-1 order03-d0x2-1 order03-d0x5-1,order03-d0x3-1 order03-d0x2-1 order03-d0x5-1,0,0,0,0,0,2
+order03-d0x2-1,D0,6,order03-d0x2-1 order03-d0x5-1 order03-d0x6-1,order03-d0x2-1 order03-d0x5-1 order03-d0x6-1,0,0,0,0,0,2
+order03-d0x5-1,D0,5,order03-d0x5-1 order03-d0x6-1 order03-d0x7-1,order03-d0x5-1 order03-d0x6-1 order03-d0x7-1,0,0,0,0,0,2
+order03-d0x6-1,D0,4,order03-d0x6-1 order03-d0x7-1 order03-d0x8-1,order03-d0x6-1 order03-d0x7-1 order03-d0x8-1,0,0,0,0,0,2
+order03-d0x7-1,D0,3,order03-d0x7-1 order03-d0x8-1 order03-d0x9-1,order03-d0x7-1 order03-d0x8-1 order03-d0x9-1,0,0,0,0,0,2
+order03-d0x8-1,D0,2,order03-d0x8-1 order03-d0x9-1,order03-d0x8-1 order03-d0x9-1,0,0,0,0,0,2
+order03-d0x9-1,D0,1,order03-d0x9-1,order03-d0x9-1,0,0,0,0,0,2
+order03-p0x0-1,P0,1,order03-p0x0-1,order03-p0x0-1,1,1,0,0,0,2
+order03-p0x1-1,P0,1,order03-p0x1-1,order03-p0x1-1,1,1,0,0,0,2
+order03-p0x2-1,P0,4,order03-p0x2-1 order03-p0x3-1 order03-p0x4-1,order03-p0x2-1 order03-p0x4-1 order03-p0x3-1,1,2,1,0,0,2
+order03-p0x4-1,P0,5,order03-p0x4-1 order03-p0x3-1 order03-p0x5-1,order03-p0x4-1 order03-p0x3-1 order03-p0x5-1,3,3,0,0,0,2
+order03-p0x3-1,P0,7,order03-p0x3-1 order03-p0x5-1 order03-p0x6-1,order03-p0x3-1 order03-p0x5-1 order03-p0x6-1,0,0,0,0,0,2
+order03-p0x5-1,P0,6,order03-p0x5-1 order03-p0x6-1 order03-p0x7-1,order03-p0x5-1 order03-p0x6-1 order03-p0x7-1,0,0,0,0,0,2
+order03-p0x6-1,P0,5,order03-p0x6-1 order03-p0x7-1 order03-p0x8-1,order03-p0x6-1 order03-p0x7-1 order03-p0x8-1,0,0,0,0,0,2
+order03-p0x7-1,P0,4,order03-p0x7-1 order03-p0x8-1 order03-p0x9-1,order03-p0x7-1 order03-p0x8-1 order03-p0x9-1,0,0,0,0,0,2
+order03-p0x8-1,P0,3,order03-p0x8-1 order03-p0x9-1 order03-p0x10-1,order03-p0x8-1 order03-p0x9-1 order03-p0x10-1,0,0,0,0,0,2
+order03-p0x9-1,P0,2,order03-p0x9-1 order03-p0x10-1,order03-p0x9-1 order03-p0x10-1,0,0,0,0,0,2
+order03-p0x10-1,P0,1,order03-p0x10-1,order03-p0x10-1,0,0,0,0,0,2
+order03-d1x0-1,D1,1,order03-d1x0-1,order03-d1x0-1,1,1,0,0,0,2
+order03-d1x2-1,D1,4,order03-d1x1-1 order03-d1x2-1 order03-d1x3-1,order03-d1x2-1 order03-d1x3-1 order03-d1x1-1,0,2,1,1,0,2
+order03-d1x3-1,D1,6,order03-d1x3-1 order03-d1x1-1 order03-d1x4-1,order03-d1x3-1 order03-d1x4-1 order03-d1x1-1,1,2,1,0,0,2
+order03-d1x4-1,D1,7,order03-d1x4-1 order03-d1x1-1 order03-d1x5-1,order03-d1x4-1 order03-d1x5-1 order03-d1x1-1,1,2,1,0,0,3
+order03-d1x5-1,D1,6,order03-d1x5-1 order03-d1x1-1 order03-d1x6-1,order03-d1x5-1 order03-d1x1-1 order03-d1x6-1,1,1,0,0,2,3
+order03-d1x1-1,D1,5,order03-d1x1-1 order03-d1x6-1 order03-d1x7-1,order03-d1x1-1 order03-d1x6-1 order03-d1x7-1,0,0,0,0,4,3
+order03-d1x6-1,D1,4,order03-d1x6-1 order03-d1x7-1 order03-d1x8-1,order03-d1x6-1 order03-d1x7-1 order03-d1x8-1,0,0,0,0,0,3
+order03-d1x7-1,D1,3,order03-d1x7-1 order03-d1x8-1 order03-d1x9-1,order03-d1x7-1 order03-d1x8-1 order03-d1x9-1,0,0,0,0,0,3
+order03-d1x8-1,D1,2,order03-d1x8-1 order03-d1x9-1,order03-d1x8-1 order03-d1x9-1,0,0,0,0,0,3
+order03-d1x9-1,D1,1,order03-d1x9-1,order03-d1x9-1,0,0,0,0,0,3
+order03-p1x0-1,P1,1,order03-p1x0-1,order03-p1x0-1,1,1,0,0,0,3
+order03-p1x1-1,P1,1,order03-p1x1-1,order03-p1x1-1,1,1,0,0,0,3
+order03-p1x2-1,P1,4,order03-p1x2-1 order03-p1x3-1 order03-p1x4-1,order03-p1x2-1 order03-p1x4-1 order03-p1x3-1,1,2,1,0,0,3
+order03-p1x4-1,P1,5,order03-p1x4-1 order03-p1x3-1 order03-p1x5-1,order03-p1x4-1 order03-p1x3-1 order03-p1x5-1,3,3,0,0,0,3
+order03-p1x3-1,P1,7,order03-p1x3-1 order03-p1x5-1 order03-p1x6-1,order03-p1x3-1 order03-p1x5-1 order03-p1x6-1,0,0,0,0,0,3
+order03-p1x5-1,P1,6,order03-p1x5-1 order03-p1x6-1 order03-p1x7-1,order03-p1x5-1 order03-p1x6-1 order03-p1x7-1,0,0,0,0,0,3
+order03-p1x6-1,P1,5,order03-p1x6-1 order03-p1x7-1 order03-p1x8-1,order03-p1x6-1 order03-p1x7-1 order03-p1x8-1,0,0,0,0,0,3
+order03-p1x7-1,P1,4,order03-p1x7-1 order03-p1x8-1 order03-p1x9-1,order03-p1x7-1 order03-p1x8-1 order03-p1x9-1,0,0,0,0,0,3
+order03-p1x8-1,P1,3,order03-p1x8-1 order03-p1x9-1 order03-p1x10-1,order03-p1x8-1 order03-p1x9-1 order03-p1x10-1,0,0,0,0,0,3
+order03-p1x9-1,P1,2,order03-p1x9-1 order03-p1x10-1,order03-p1x9-1 order03-p1x10-1,0,0,0,0,0,3
+order03-p1x10-1,P1,1,order03-p1x10-1,order03-p1x10-1,0,0,0,0,0,3
+order04-d0x0-1,D0,1,order04-d0x0-1,order04-d0x0-1,1,1,0,0,0,0
+order04-d0x2-1,D0,4,order04-d0x1-1 order04-d0x2-1 order04-d0x3-1,order04-d0x2-1 order04-d0x3-1 order04-d0x1-1,0,2,1,1,0,1
+order04-d0x3-1,D0,6,order04-d0x3-1 order04-d0x1-1 order04-d0x4-1,order04-d0x3-1 order04-d0x4-1 order04-d0x1-1,1,2,1,0,0,2
+order04-d0x4-1,D0,7,order04-d0x4-1 order04-d0x1-1 order04-d0x5-1,order04-d0x4-1 order04-d0x5-1 order04-d0x1-1,1,2,1,0,0,3
+order04-d0x5-1,D0,6,order04-d0x5-1 order04-d0x1-1 order04-d0x6-1,order04-d0x5-1 order04-d0x1-1 order04-d0x6-1,1,1,0,0,2,3
+order04-d0x1-1,D0,5,order04-d0x1-1 order04-d0x6-1 order04-d0x7-1,order04-d0x1-1 order04-d0x6-1 order04-d0x7-1,0,0,0,0,4,3
+order04-d0x6-1,D0,4,order04-d0x6-1 order04-d0x7-1 order04-d0x8-1,order04-d0x6-1 order04-d0x7-1 order04-d0x8-1,0,0,0,0,0,3
+order04-d0x7-1,D0,3,order04-d0x7-1 order04-d0x8-1 order04-d0x9-1,order04-d0x7-1 order04-d0x8-1 order04-d0x9-1,0,0,0,0,0,3
+order04-d0x8-1,D0,2,order04-d0x8-1 order04-d0x9-1,order04-d0x8-1 order04-d0x9-1,0,0,0,0,0,3
+order04-d0x9-1,D0,1,order04-d0x9-1,order04-d0x9-1,0,0,0,0,0,3
+order04-p0x0-1,P0,1,order04-p0x0-1,order04-p0x0-1,1,1,0,0,0,3
+order04-p0x1-1,P0,1,order04-p0x1-1,order04-p0x1-1,1,1,0,0,0,3
+order04-p0x3-1,P0,9,order04-p0x2-1 order04-p0x3-1 order04-p0x4-1,order04-p0x3-1 order04-p0x4-1 order04-p0x2-1,0,2,1,1,0,3
+order04-p0x4-1,P0,8,order04-p0x4-1 order04-p0x2-1 order04-p0x5-1,order04-p0x4-1 order04-p0x5-1 order04-p0x2-1,1,2,1,0,0,3
+order04-p0x5-1,P0,7,order04-p0x5-1 order04-p0x2-1 order04-p0x6-1,order04-p0x5-1 order04-p0x6-1 order04-p0x2-1,1,2,1,0,0,3
+order04-p0x6-1,P0,6,order04-p0x6-1 order04-p0x2-1 order04-p0x7-1,order04-p0x6-1 order04-p0x2-1 order04-p0x7-1,1,1,0,0,2,3
+order04-p0x2-1,P0,5,order04-p0x2-1 order04-p0x7-1 order04-p0x8-1,order04-p0x2-1 order04-p0x7-1 order04-p0x8-1,0,0,0,0,4,3
+order04-p0x7-1,P0,4,order04-p0x7-1 order04-p0x8-1 order04-p0x9-1,order04-p0x7-1 order04-p0x8-1 order04-p0x9-1,0,0,0,0,0,3
+order04-p0x8-1,P0,3,order04-p0x8-1 order04-p0x9-1 order04-p0x10-1,order04-p0x8-1 order04-p0x9-1 order04-p0x10-1,0,0,0,0,0,3
+order04-p0x9-1,P0,2,order04-p0x9-1 order04-p0x10-1,order04-p0x9-1 order04-p0x10-1,0,0,0,0,0,3
+order04-p0x10-1,P0,1,order04-p0x10-1,order04-p0x10-1,0,0,0,0,0,3
+order04-d1x0-1,D1,1,order04-d1x0-1,order04-d1x0-1,1,1,0,0,0,3
+order04-d1x2-1,D1,4,order04-d1x1-1 order04-d1x2-1 order04-d1x3-1,order04-d1x2-1 order04-d1x3-1 order04-d1x1-1,0,2,1,1,0,3
+order04-d1x3-1,D1,6,order04-d1x3-1 order04-d1x1-1 order04-d1x4-1,order04-d1x3-1 order04-d1x4-1 order04-d1x1-1,1,2,1,0,0,3
+order04-d1x4-1,D1,7,order04-d1x4-1 order04-d1x1-1 order04-d1x5-1,order04-d1x4-1 order04-d1x5-1 order04-d1x1-1,1,2,1,0,0,3
+order04-d1x5-1,D1,6,order04-d1x5-1 order04-d1x1-1 order04-d1x6-1,order04-d1x5-1 order04-d1x1-1 order04-d1x6-1,1,1,0,0,2,3
+order04-d1x1-1,D1,5,order04-d1x1-1 order04-d1x6-1 order04-d1x7-1,order04-d1x1-1 order04-d1x6-1 order04-d1x7-1,0,0,0,0,4,3
+order04-d1x6-1,D1,4,order04-d1x6-1 order04-d1x7-1 order04-d1x8-1,order04-d1x6-1 order04-d1x7-1 order04-d1x8-1,0,0,0,0,0,3
+order04-d1x7-1,D1,3,order04-d1x7-1 order04-d1x8-1 order04-d1x9-1,order04-d1x7-1 order04-d1x8-1 order04-d1x9-1,0,0,0,0,0,3
+order04-d1x8-1,D1,2,order04-d1x8-1 order04-d1x9-1,order04-d1x8-1 order04-d1x9-1,0,0,0,0,0,3
+order04-d1x9-1,D1,1,order04-d1x9-1,order04-d1x9-1,0,0,0,0,0,3
+order04-p1x0-1,P1,1,order04-p1x0-1,order04-p1x0-1,1,1,0,0,0,3
+order04-p1x1-1,P1,1,order04-p1x1-1,order04-p1x1-1,1,1,0,0,0,3
+order04-p1x3-1,P1,9,order04-p1x2-1 order04-p1x3-1 order04-p1x4-1,order04-p1x3-1 order04-p1x4-1 order04-p1x2-1,0,2,1,1,0,3
+order04-p1x4-1,P1,8,order04-p1x4-1 order04-p1x2-1 order04-p1x5-1,order04-p1x4-1 order04-p1x5-1 order04-p1x2-1,1,2,1,0,0,3
+order04-p1x5-1,P1,7,order04-p1x5-1 order04-p1x2-1 order04-p1x6-1,order04-p1x5-1 order04-p1x6-1 order04-p1x2-1,1,2,1,0,0,3
+order04-p1x6-1,P1,6,order04-p1x6-1 order04-p1x2-1 order04-p1x7-1,order04-p1x6-1 order04-p1x2-1 order04-p1x7-1,1,1,0,0,2,3
+order04-p1x2-1,P1,5,order04-p1x2-1 order04-p1x7-1 order04-p1x8-1,order04-p1x2-1 order04-p1x7-1 order04-p1x8-1,0,0,0,0,4,3
+order04-p1x7-1,P1,4,order04-p1x7-1 order04-p1x8-1 order04-p1x9-1,order04-p1x7-1 order04-p1x8-1 order04-p1x9-1,0,0,0,0,0,3
+order04-p1x8-1,P1,3,order04-p1x8-1 order04-p1x9-1 order04-p1x10-1,order04-p1x8-1 order04-p1x9-1 order04-p1x10-1,0,0,0,0,0,3
+order04-p1x9-1,P1,2,order04-p1x9-1 order04-p1x10-1,order04-p1x9-1 order04-p1x10-1,0,0,0,0,0,3
+order04-p1x10-1,P1,1,order04-p1x10-1,order04-p1x10-1,0,0,0,0,0,3
+pressure01-load0-1,P1,1,pressure01-load0-1,pressure01-load0-1,1,1,0,0,0,0
+pressure01-load1-1,P1,1,pressure01-load1-1,pressure01-load1-1,1,1,0,0,0,0
+pressure01-load2-1,P0,1,pressure01-load2-1,pressure01-load2-1,1,1,0,0,0,0
+pressure01-load3-1,P1,2,pressure01-load3-1 pressure01-load4-1,pressure01-load3-1 pressure01-load4-1,2,2,0,0,0,0
+pressure01-load4-1,P1,1,pressure01-load4-1,pressure01-load4-1,1,1,0,0,0,0
+pressure01-load10-1,D0,1,pressure01-load10-1,pressure01-load10-1,1,1,0,0,0,0
+pressure01-load11-1,D1,1,pressure01-load11-1,pressure01-load11-1,1,1,0,0,0,0
+pressure01-load12-1,D0,2,pressure01-load12-1 pressure01-load13-1,pressure01-load12-1 pressure01-load13-1,2,2,0,0,0,0
+pressure01-load13-1,D0,1,pressure01-load13-1,pressure01-load13-1,1,1,0,0,0,0
+pressure01-load20-1,D1,1,pressure01-load20-1,pressure01-load20-1,1,1,0,0,0,0
+pressure01-load23-1,D0,1,pressure01-load23-1,pressure01-load23-1,1,1,0,0,0,0
+pressure01-load21-1,D1,3,pressure01-load21-1 pressure01-load22-1 pressure01-load25-1,pressure01-load21-1 pressure01-load22-1 pressure01-load25-1,0,0,0,0,0,0
+pressure01-load24-1,D0,1,pressure01-load24-1,pressure01-load24-1,0,0,0,0,0,0
+pressure01-load30-1,P0,1,pressure01-load30-1,pressure01-load30-1,1,1,0,0,0,0
+pressure01-load31-1,P0,1,pressure01-load31-1,pressure01-load31-1,1,1,0,0,0,0
+pressure01-load32-1,P0,1,pressure01-load32-1,pressure01-load32-1,1,1,0,0,0,0
+pressure01-load34-1,P1,1,pressure01-load34-1,pressure01-load34-1,1,1,0,0,0,0
+pressure01-load35-1,P1,1,pressure01-load35-1,pressure01-load35-1,1,1,0,0,0,0
+pressure01-load33-1,P0,1,pressure01-load33-1,pressure01-load33-1,1,1,0,0,0,0
+pressure01-load37-1,P1,1,pressure01-load37-1,pressure01-load37-1,1,1,0,0,0,0
+pressure01-load22-1,D1,2,pressure01-load22-1 pressure01-load25-1,pressure01-load22-1 pressure01-load25-1,0,0,0,0,0,0
+pressure01-load38-1,D0,1,pressure01-load38-1,pressure01-load38-1,1,1,0,0,0,0
+pressure01-load36-1,P0,1,pressure01-load36-1,pressure01-load36-1,1,1,0,0,0,0
+pressure01-load39-1,P0,1,pressure01-load39-1,pressure01-load39-1,1,1,0,0,0,0
+pressure01-load25-1,D1,1,pressure01-load25-1,pressure01-load25-1,0,0,0,0,0,0
+pressure02-load0-1,P1,1,pressure02-load0-1,pressure02-load0-1,1,1,0,0,0,0
+pressure02-load1-1,P1,1,pressure02-load1-1,pressure02-load1-1,1,1,0,0,0,0
+pressure02-load2-1,P0,1,pressure02-load2-1,pressure02-load2-1,1,1,0,0,0,0
+pressure02-load3-1,P1,2,pressure02-load3-1 pressure02-load4-1,pressure02-load3-1 pressure02-load4-1,2,2,0,0,0,0
+pressure02-load4-1,P1,1,pressure02-load4-1,pressure02-load4-1,1,1,0,0,0,0
+pressure02-load10-1,D0,1,pressure02-load10-1,pressure02-load10-1,1,1,0,0,0,0
+pressure02-load11-1,D1,1,pressure02-load11-1,pressure02-load11-1,1,1,0,0,0,0
+pressure02-load12-1,D0,2,pressure02-load12-1 pressure02-load13-1,pressure02-load12-1 pressure02-load13-1,2,2,0,0,0,0
+pressure02-load13-1,D0,1,pressure02-load13-1,pressure02-load13-1,1,1,0,0,0,0
+pressure02-load20-1,D1,1,pressure02-load20-1,pressure02-load20-1,1,1,0,0,0,0
+pressure02-load23-1,D0,1,pressure02-load23-1,pressure02-load23-1,1,1,0,0,0,0
+pressure02-load21-1,D1,3,pressure02-load21-1 pressure02-load22-1 pressure02-load25-1,pressure02-load21-1 pressure02-load22-1 pressure02-load25-1,0,0,0,0,0,0
+pressure02-load24-1,D0,1,pressure02-load24-1,pressure02-load24-1,0,0,0,0,0,0
+pressure02-load30-1,P0,1,pressure02-load30-1,pressure02-load30-1,1,1,0,0,0,0
+pressure02-load31-1,P0,1,pressure02-load31-1,pressure02-load31-1,1,1,0,0,0,0
+pressure02-load32-1,P0,1,pressure02-load32-1,pressure02-load32-1,1,1,0,0,0,0
+pressure02-load34-1,P1,1,pressure02-load34-1,pressure02-load34-1,1,1,0,0,0,0
+pressure02-load22-1,D1,2,pressure02-load22-1 pressure02-load25-1,pressure02-load22-1 pressure02-load25-1,0,0,0,0,0,0
+pressure02-load35-1,P1,1,pressure02-load35-1,pressure02-load35-1,1,1,0,0,0,0
+pressure02-load33-1,P0,1,pressure02-load33-1,pressure02-load33-1,1,1,0,0,0,0
+pressure02-load36-1,D0,1,pressure02-load36-1,pressure02-load36-1,1,1,0,0,0,0
+pressure02-load38-1,P0,1,pressure02-load38-1,pressure02-load38-1,1,1,0,0,0,0
+pressure02-load37-1,D0,1,pressure02-load37-1,pressure02-load37-1,1,1,0,0,0,0
+pressure02-load39-1,P0,1,pressure02-load39-1,pressure02-load39-1,1,1,0,0,0,0
+pressure02-load25-1,D1,1,pressure02-load25-1,pressure02-load25-1,0,0,0,0,0,0
+pressure03-load0-1,P1,1,pressure03-load0-1,pressure03-load0-1,1,1,0,0,0,0
+pressure03-load1-1,P1,1,pressure03-load1-1,pressure03-load1-1,1,1,0,0,0,0
+pressure03-load2-1,P0,1,pressure03-load2-1,pressure03-load2-1,1,1,0,0,0,0
+pressure03-load3-1,P1,2,pressure03-load3-1 pressure03-load4-1,pressure03-load3-1 pressure03-load4-1,2,2,0,0,0,0
+pressure03-load4-1,P1,1,pressure03-load4-1,pressure03-load4-1,1,1,0,0,0,0
+pressure03-load10-1,D0,1,pressure03-load10-1,pressure03-load10-1,1,1,0,0,0,0
+pressure03-load11-1,D1,1,pressure03-load11-1,pressure03-load11-1,1,1,0,0,0,0
+pressure03-load12-1,D0,2,pressure03-load12-1 pressure03-load13-1,pressure03-load12-1 pressure03-load13-1,2,2,0,0,0,0
+pressure03-load13-1,D0,1,pressure03-load13-1,pressure03-load13-1,1,1,0,0,0,0
+pressure03-load20-1,D1,1,pressure03-load20-1,pressure03-load20-1,1,1,0,0,0,0
+pressure03-load21-1,D0,1,pressure03-load21-1,pressure03-load21-1,1,1,0,0,0,0
+pressure03-load23-1,D1,3,pressure03-load23-1 pressure03-load24-1 pressure03-load25-1,pressure03-load23-1 pressure03-load24-1 pressure03-load25-1,0,0,0,0,0,0
+pressure03-load22-1,D0,1,pressure03-load22-1,pressure03-load22-1,0,0,0,0,0,0
+pressure03-load30-1,P0,1,pressure03-load30-1,pressure03-load30-1,1,1,0,0,0,0
+pressure03-load31-1,P0,1,pressure03-load31-1,pressure03-load31-1,1,1,0,0,0,0
+pressure03-load32-1,P0,1,pressure03-load32-1,pressure03-load32-1,1,1,0,0,0,0
+pressure03-load24-1,D1,2,pressure03-load24-1 pressure03-load25-1,pressure03-load24-1 pressure03-load25-1,0,0,0,0,0,0
+pressure03-load34-1,P1,1,pressure03-load34-1,pressure03-load34-1,1,1,0,0,0,0
+pressure03-load35-1,D0,1,pressure03-load35-1,pressure03-load35-1,1,1,0,0,0,0
+pressure03-load33-1,P0,1,pressure03-load33-1,pressure03-load33-1,1,1,0,0,0,0
+pressure03-load37-1,P0,1,pressure03-load37-1,pressure03-load37-1,1,1,0,0,0,0
+pressure03-load36-1,D0,1,pressure03-load36-1,pressure03-load36-1,1,1,0,0,0,0
+pressure03-load38-1,P0,1,pressure03-load38-1,pressure03-load38-1,1,1,0,0,0,0
+pressure03-load39-1,D0,1,pressure03-load39-1,pressure03-load39-1,1,1,0,0,0,0
+pressure03-load25-1,D1,1,pressure03-load25-1,pressure03-load25-1,0,0,0,0,0,0
+share03-0-1,P1,1,share03-0-1,share03-0-1,1,1,0,0,0,0
+share03-1-1,P1,1,share03-1-1,share03-1-1,1,1,0,0,0,0
+share03-2-1,P0,1,share03-2-1,share03-2-1,1,1,0,0,0,0
+share03-3-1,P1,1,share03-3-1,share03-3-1,1,1,0,0,0,0
+share03-2-2,P1,1,share03-2-2,share03-2-2,1,1,0,0,0,0
+share03-4-1,P0,1,share03-4-1,share03-4-1,1,1,0,0,0,0
+share03-5-1,P0,1,share03-5-1,share03-5-1,1,1,0,0,0,0
+share03-4-2,P0,1,share03-4-2,share03-4-2,1,1,0,0,0,0
+share03-6-1,P0,1,share03-6-1,share03-6-1,1,1,0,0,0,0
+share03-7-1,P0,1,share03-7-1,share03-7-1,1,1,0,0,0,0
+share03-8-1,D1,1,share03-8-1,share03-8-1,1,1,0,0,0,0
+share03-9-1,D1,1,share03-9-1,share03-9-1,1,1,0,0,0,0
+share03-10-1,D1,1,share03-10-1,share03-10-1,1,1,0,0,0,0
+share03-11-1,D1,1,share03-11-1,share03-11-1,1,1,0,0,0,0
+share03-12-1,D1,1,share03-12-1,share03-12-1,1,1,0,0,0,0
+share03-13-1,D1,1,share03-13-1,share03-13-1,1,1,0,0,0,0
+share03-1-2,D0,1,share03-1-2,share03-1-2,1,1,0,0,0,0
+share03-14-1,D0,1,share03-14-1,share03-14-1,1,1,0,0,0,0
+share03-15-1,D1,1,share03-15-1,share03-15-1,1,1,0,0,0,0
+share03-16-1,D1,1,share03-16-1,share03-16-1,1,1,0,0,0,0
+share03-7-2,D0,1,share03-7-2,share03-7-2,1,1,0,0,0,0
+share03-17-1,D0,1,share03-17-1,share03-17-1,1,1,0,0,0,0
+share03-12-2,D1,1,share03-12-2,share03-12-2,1,1,0,0,0,0
+share03-1-3,P1,1,share03-1-3,share03-1-3,1,1,0,0,0,0
+share03-19-1,P1,3,share03-5-2 share03-18-1 share03-19-1,share03-19-1 share03-5-2 share03-18-1,0,1,1,1,0,1
+share03-5-2,P1,2,share03-5-2 share03-18-1,share03-5-2 share03-18-1,0,0,0,0,0,1
+share03-8-2,D1,1,share03-8-2,share03-8-2,1,1,0,0,0,1
+share03-4-3,D0,1,share03-4-3,share03-4-3,1,1,0,0,0,1
+share03-18-1,P1,1,share03-18-1,share03-18-1,0,0,0,0,0,1
+share03-19-2,D0,1,share03-19-2,share03-19-2,1,1,0,0,0,1
+share03-20-1,D0,1,share03-20-1,share03-20-1,1,1,0,0,0,1
+share03-13-2,D1,1,share03-13-2,share03-13-2,1,1,0,0,0,1
+share03-21-1,D1,1,share03-21-1,share03-21-1,1,1,0,0,0,1
+share03-10-2,D1,1,share03-10-2,share03-10-2,1,1,0,0,0,1
+share03-7-3,D0,1,share03-7-3,share03-7-3,1,1,0,0,0,1
+share03-22-1,D1,1,share03-22-1,share03-22-1,1,1,0,0,0,1
+share03-23-1,D1,1,share03-23-1,share03-23-1,1,1,0,0,0,1
+share03-23-2,D1,1,share03-23-2,share03-23-2,1,1,0,0,0,1
+share03-0-2,P0,1,share03-0-2,share03-0-2,1,1,0,0,0,1
+share03-11-2,P0,5,share03-11-2 share03-23-3 share03-1-4,share03-11-2 share03-23-3 share03-1-4,0,0,0,0,0,1
+share03-21-2,D1,1,share03-21-2,share03-21-2,1,1,0,0,0,1
+share03-3-2,D1,1,share03-3-2,share03-3-2,1,1,0,0,0,1
+share03-23-3,P0,5,share03-23-3 share03-1-4 share03-15-2,share03-23-3 share03-1-4 share03-15-2,0,0,0,0,0,1
+share03-6-2,D0,1,share03-6-2,share03-6-2,1,1,0,0,0,1
+share03-1-4,P0,4,share03-1-4 share03-15-2 share03-17-2,share03-1-4 share03-15-2 share03-17-2,0,0,0,0,0,1
+share03-23-4,D1,1,share03-23-4,share03-23-4,1,1,0,0,0,1
+share03-24-1,D1,1,share03-24-1,share03-24-1,1,1,0,0,0,1
+share03-7-4,D0,1,share03-7-4,share03-7-4,1,1,0,0,0,1
+share03-24-2,D1,1,share03-24-2,share03-24-2,1,1,0,0,0,1
+share03-25-1,D1,1,share03-25-1,share03-25-1,1,1,0,0,0,1
+share03-15-2,P0,3,share03-15-2 share03-17-2 share03-14-2,share03-15-2 share03-17-2 share03-14-2,0,0,0,0,0,1
+share03-26-1,D1,1,share03-26-1,share03-26-1,1,1,0,0,0,1
+share03-27-1,D1,1,share03-27-1,share03-27-1,1,1,0,0,0,1
+share03-17-2,P0,2,share03-17-2 share03-14-2,share03-17-2 share03-14-2,0,0,0,0,0,1
+share03-24-3,D1,1,share03-24-3,share03-24-3,1,1,0,0,0,1
+share03-23-5,D1,1,share03-23-5,share03-23-5,1,1,0,0,0,1
+share03-14-2,P0,1,share03-14-2,share03-14-2,0,0,0,0,0,1
+share03-1-5,D0,1,share03-1-5,share03-1-5,1,1,0,0,0,1
+share03-13-3,D1,1,share03-13-3,share03-13-3,1,1,0,0,0,1
+share03-23-6,D1,1,share03-23-6,share03-23-6,1,1,0,0,0,1
+share03-24-4,D1,1,share03-24-4,share03-24-4,1,1,0,0,0,1
+share03-25-2,D1,1,share03-25-2,share03-25-2,1,1,0,0,0,1
+share03-28-1,D0,1,share03-28-1,share03-28-1,1,1,0,0,0,1
+share03-23-7,D1,1,share03-23-7,share03-23-7,1,1,0,0,0,1
+share03-29-1,D0,1,share03-29-1,share03-29-1,1,1,0,0,0,1
+share03-12-3,D1,1,share03-12-3,share03-12-3,1,1,0,0,0,1
+share03-26-2,D1,1,share03-26-2,share03-26-2,1,1,0,0,0,1
+share03-23-8,D1,1,share03-23-8,share03-23-8,1,1,0,0,0,1
+share03-24-5,D1,1,share03-24-5,share03-24-5,1,1,0,0,0,1
+share03-22-2,D1,1,share03-22-2,share03-22-2,1,1,0,0,0,1
+share03-8-3,D1,1,share03-8-3,share03-8-3,1,1,0,0,0,1
+share03-24-6,D1,1,share03-24-6,share03-24-6,1,1,0,0,0,1
+share03-30-1,D0,1,share03-30-1,share03-30-1,1,1,0,0,0,1
+share03-6-3,D0,1,share03-6-3,share03-6-3,1,1,0,0,0,1
+share03-23-9,D1,1,share03-23-9,share03-23-9,1,1,0,0,0,1
+share03-16-2,D1,1,share03-16-2,share03-16-2,1,1,0,0,0,1
+share03-18-2,D0,1,share03-18-2,share03-18-2,1,1,0,0,0,1
+share03-23-10,P1,1,share03-23-10,share03-23-10,1,1,0,0,0,1
+share03-31-1,P1,1,share03-31-1,share03-31-1,0,0,0,0,0,1
+share03-32-1,D0,1,share03-32-1,share03-32-1,1,1,0,0,0,1
+share03-25-3,D1,1,share03-25-3,share03-25-3,1,1,0,0,0,1
+share03-24-7,D1,1,share03-24-7,share03-24-7,1,1,0,0,0,1
+share03-23-11,D1,1,share03-23-11,share03-23-11,1,1,0,0,0,1
+share03-32-2,D0,1,share03-32-2,share03-32-2,1,1,0,0,0,1
+share03-23-12,D1,1,share03-23-12,share03-23-12,1,1,0,0,0,1
+share03-10-3,D1,1,share03-10-3,share03-10-3,1,1,0,0,0,1
+share03-32-3,D0,1,share03-32-3,share03-32-3,1,1,0,0,0,1
+share03-19-3,D0,1,share03-19-3,share03-19-3,1,1,0,0,0,1
+share03-23-13,D1,1,share03-23-13,share03-23-13,1,1,0,0,0,1
+share03-26-3,D1,1,share03-26-3,share03-26-3,1,1,0,0,0,1
+share03-33-1,D0,1,share03-33-1,share03-33-1,1,1,0,0,0,1
+share03-23-14,D1,1,share03-23-14,share03-23-14,1,1,0,0,0,1
+share03-4-4,D0,1,share03-4-4,share03-4-4,1,1,0,0,0,1
+share03-29-2,D0,1,share03-29-2,share03-29-2,1,1,0,0,0,1
+share03-34-1,D0,1,share03-34-1,share03-34-1,1,1,0,0,0,1
+share03-21-3,D1,1,share03-21-3,share03-21-3,1,1,0,0,0,1
+share03-35-1,D0,1,share03-35-1,share03-35-1,1,1,0,0,0,1
+share03-23-15,D1,1,share03-23-15,share03-23-15,1,1,0,0,0,1
+share03-28-2,P0,1,share03-28-2,share03-28-2,1,1,0,0,0,1
+share03-25-4,P0,3,share03-25-4 share03-23-16 share03-22-3,share03-25-4 share03-23-16 share03-22-3,1,1,0,0,0,1
+share03-36-1,D0,1,share03-36-1,share03-36-1,1,1,0,0,0,1
+share03-9-2,D1,1,share03-9-2,share03-9-2,1,1,0,0,0,1
+share03-37-1,D0,1,share03-37-1,share03-37-1,1,1,0,0,0,1
+share03-17-3,D0,1,share03-17-3,share03-17-3,1,1,0,0,0,1
+share03-23-16,P0,2,share03-23-16 share03-22-3,share03-23-16 share03-22-3,0,0,0,0,0,1
+share03-31-2,D0,1,share03-31-2,share03-31-2,1,1,0,0,0,1
+share03-34-2,D0,1,share03-34-2,share03-34-2,1,1,0,0,0,1
+share03-26-4,D1,1,share03-26-4,share03-26-4,1,1,0,0,0,1
+share03-24-8,D1,1,share03-24-8,share03-24-8,1,1,0,0,0,1
+share03-14-3,D0,1,share03-14-3,share03-14-3,1,1,0,0,0,1
+share03-12-4,D1,1,share03-12-4,share03-12-4,1,1,0,0,0,1
+share03-38-1,D1,1,share03-38-1,share03-38-1,1,1,0,0,0,1
+share03-22-3,P0,1,share03-22-3,share03-22-3,0,0,0,0,0,1
+share03-20-2,D0,1,share03-20-2,share03-20-2,1,1,0,0,0,1
+share03-39-1,D1,1,share03-39-1,share03-39-1,1,1,0,0,0,1
+share03-6-4,D0,1,share03-6-4,share03-6-4,1,1,0,0,0,1
+share03-23-17,P1,1,share03-23-17,share03-23-17,1,1,0,0,0,1
+share03-40-1,P1,7,share03-40-1 share03-41-1 share03-42-1,share03-40-1 share03-41-1 share03-42-1,0,0,0,0,0,1
+share03-41-1,P1,6,share03-41-1 share03-42-1 share03-37-2,share03-41-1 share03-42-1 share03-37-2,0,0,0,0,0,1
+share03-46-1,D1,1,share03-46-1,share03-46-1,1,1,0,0,0,1
+share03-42-1,P1,6,share03-42-1 share03-37-2 share03-43-1,share03-42-1 share03-37-2 share03-43-1,0,0,0,0,0,1
+share03-37-2,P1,5,share03-37-2 share03-43-1 share03-27-2,share03-37-2 share03-43-1 share03-27-2,0,0,0,0,0,1
+share03-47-1,D1,1,share03-47-1,share03-47-1,1,1,0,0,0,1
+share03-23-18,D1,1,share03-23-18,share03-23-18,1,1,0,0,0,1
+share03-33-2,D0,1,share03-33-2,share03-33-2,1,1,0,0,0,1
+share03-48-1,D1,1,share03-48-1,share03-48-1,1,1,0,0,0,1
+share03-49-1,D1,1,share03-49-1,share03-49-1,1,1,0,0,0,1
+share03-23-19,D1,1,share03-23-19,share03-23-19,1,1,0,0,0,1
+share03-34-3,D0,1,share03-34-3,share03-34-3,1,1,0,0,0,1
+share03-19-4,D0,1,share03-19-4,share03-19-4,1,1,0,0,0,1
+share03-43-1,P1,4,share03-43-1 share03-27-2 share03-44-1,share03-43-1 share03-27-2 share03-44-1,0,0,0,0,0,1
+share03-27-2,P1,3,share03-27-2 share03-44-1 share03-45-1,share03-27-2 share03-44-1 share03-45-1,0,0,0,0,0,1
+share03-50-1,D1,1,share03-50-1,share03-50-1,1,1,0,0,0,1
+share03-51-1,D1,1,share03-51-1,share03-51-1,1,1,0,0,0,1
+share03-23-20,D1,1,share03-23-20,share03-23-20,1,1,0,0,0,1
+share03-31-3,D0,1,share03-31-3,share03-31-3,1,1,0,0,0,1
+share03-52-1,D1,1,share03-52-1,share03-52-1,1,1,0,0,0,1
+share03-4-5,D0,1,share03-4-5,share03-4-5,1,1,0,0,0,1
+share03-29-3,D0,1,share03-29-3,share03-29-3,1,1,0,0,0,1
+share03-38-2,D1,1,share03-38-2,share03-38-2,1,1,0,0,0,1
+share03-39-2,D1,1,share03-39-2,share03-39-2,1,1,0,0,0,1
+share03-44-1,P1,2,share03-44-1 share03-45-1,share03-44-1 share03-45-1,0,0,0,0,0,1
+share03-45-1,P1,1,share03-45-1,share03-45-1,0,0,0,0,0,1
+share03-22-4,D1,1,share03-22-4,share03-22-4,1,1,0,0,0,1
+share03-40-2,D0,1,share03-40-2,share03-40-2,1,1,0,0,0,1
+share03-3-3,D1,1,share03-3-3,share03-3-3,1,1,0,0,0,1
+share03-40-3,D0,1,share03-40-3,share03-40-3,1,1,0,0,0,1
+share03-40-4,D0,1,share03-40-4,share03-40-4,1,1,0,0,0,1
+share03-53-1,D1,1,share03-53-1,share03-53-1,1,1,0,0,0,1
+share03-28-3,D0,1,share03-28-3,share03-28-3,1,1,0,0,0,1
+share03-54-1,D1,1,share03-54-1,share03-54-1,1,1,0,0,0,1
+share03-51-2,D1,1,share03-51-2,share03-51-2,1,1,0,0,0,1
+share03-29-4,D0,1,share03-29-4,share03-29-4,1,1,0,0,0,1
+share03-55-1,D1,1,share03-55-1,share03-55-1,1,1,0,0,0,1
+share03-56-1,D1,1,share03-56-1,share03-56-1,1,1,0,0,0,1
+share03-43-2,P0,1,share03-43-2,share03-43-2,1,1,0,0,0,1
+share03-17-4,P0,1,share03-17-4,share03-17-4,1,1,0,0,0,1
+share03-57-1,D1,1,share03-57-1,share03-57-1,1,1,0,0,0,1
+share03-46-2,D1,1,share03-46-2,share03-46-2,1,1,0,0,0,1
+share03-58-1,D1,1,share03-58-1,share03-58-1,1,1,0,0,0,1
+share03-49-2,D1,1,share03-49-2,share03-49-2,1,1,0,0,0,1
+share03-6-5,D0,1,share03-6-5,share03-6-5,1,1,0,0,0,1
+share03-14-4,D0,1,share03-14-4,share03-14-4,1,1,0,0,0,1
+share03-59-1,D1,1,share03-59-1,share03-59-1,1,1,0,0,0,1
+share03-16-3,D1,1,share03-16-3,share03-16-3,1,1,0,0,0,1
+share03-30-2,D0,1,share03-30-2,share03-30-2,1,1,0,0,0,1
+share03-39-3,D1,1,share03-39-3,share03-39-3,1,1,0,0,0,1
+share03-35-2,D0,1,share03-35-2,share03-35-2,1,1,0,0,0,1
+share03-40-5,D0,1,share03-40-5,share03-40-5,1,1,0,0,0,1
+share03-22-5,D1,1,share03-22-5,share03-22-5,1,1,0,0,0,1
+share03-38-3,D1,1,share03-38-3,share03-38-3,1,1,0,0,0,1
+share03-55-2,D1,1,share03-55-2,share03-55-2,1,1,0,0,0,1
+share03-55-3,D1,1,share03-55-3,share03-55-3,1,1,0,0,0,1
+share03-12-5,D1,1,share03-12-5,share03-12-5,1,1,0,0,0,1
+share03-53-2,D1,1,share03-53-2,share03-53-2,1,1,0,0,0,1
+share03-60-1,D1,1,share03-60-1,share03-60-1,1,1,0,0,0,1
+share03-33-3,D0,1,share03-33-3,share03-33-3,1,1,0,0,0,1
+share03-28-4,D0,1,share03-28-4,share03-28-4,1,1,0,0,0,1
+share03-61-1,P1,1,share03-61-1,share03-61-1,1,1,0,0,0,1
+share03-55-4,P1,1,share03-55-4,share03-55-4,1,1,0,0,0,1
+share03-31-4,P1,1,share03-31-4,share03-31-4,1,1,0,0,0,1
+share03-39-4,D1,1,share03-39-4,share03-39-4,1,1,0,0,0,1
+share03-61-2,D1,1,share03-61-2,share03-61-2,1,1,0,0,0,1
+share03-19-5,D0,1,share03-19-5,share03-19-5,1,1,0,0,0,1
+share03-3-4,D1,1,share03-3-4,share03-3-4,1,1,0,0,0,1
+share03-45-2,D1,1,share03-45-2,share03-45-2,1,1,0,0,0,1
+share03-63-1,D1,1,share03-63-1,share03-63-1,1,1,0,0,0,1
+share03-59-2,D1,1,share03-59-2,share03-59-2,1,1,0,0,0,1
+share03-54-2,D1,1,share03-54-2,share03-54-2,1,1,0,0,0,1
+share03-36-2,D0,1,share03-36-2,share03-36-2,1,1,0,0,0,1
+share03-62-1,P1,1,share03-62-1,share03-62-1,0,0,0,0,0,1
+share03-44-2,D1,1,share03-44-2,share03-44-2,1,1,0,0,0,1
+share03-41-2,D0,1,share03-41-2,share03-41-2,1,1,0,0,0,1
+share03-37-3,D0,1,share03-37-3,share03-37-3,1,1,0,0,0,1
+share03-64-1,D0,1,share03-64-1,share03-64-1,1,1,0,0,0,1
+share03-46-3,D1,1,share03-46-3,share03-46-3,1,1,0,0,0,1
+share03-56-2,D1,1,share03-56-2,share03-56-2,1,1,0,0,0,1
+share03-35-3,D0,1,share03-35-3,share03-35-3,1,1,0,0,0,1
+share03-58-2,D1,1,share03-58-2,share03-58-2,1,1,0,0,0,1
+share03-61-3,D1,1,share03-61-3,share03-61-3,1,1,0,0,0,1
+share03-65-1,D0,1,share03-65-1,share03-65-1,1,1,0,0,0,1
+share03-49-3,D1,1,share03-49-3,share03-49-3,1,1,0,0,0,1
+share03-64-2,D0,1,share03-64-2,share03-64-2,1,1,0,0,0,1
+share03-66-1,D0,2,share03-66-1 share03-67-1,share03-66-1 share03-67-1,2,2,0,0,0,1
+share03-67-1,D0,1,share03-67-1,share03-67-1,1,1,0,0,0,1
+share03-53-3,D1,1,share03-53-3,share03-53-3,1,1,0,0,0,1
+share03-68-1,D0,1,share03-68-1,share03-68-1,1,1,0,0,0,1
+share03-52-2,D1,1,share03-52-2,share03-52-2,1,1,0,0,0,1
+share03-69-1,P0,1,share03-69-1,share03-69-1,1,1,0,0,0,1
+share03-38-4,P0,1,share03-38-4,share03-38-4,1,1,0,0,0,1
+share03-17-5,D0,1,share03-17-5,share03-17-5,1,1,0,0,0,1
+share03-39-5,D1,1,share03-39-5,share03-39-5,1,1,0,0,0,1
+share03-70-1,P0,2,share03-70-1 share03-28-5,share03-70-1 share03-28-5,0,0,0,0,0,1
+share03-28-5,P0,1,share03-28-5,share03-28-5,0,0,0,0,0,1
+share03-14-5,D0,1,share03-14-5,share03-14-5,1,1,0,0,0,1
+share03-55-5,D1,1,share03-55-5,share03-55-5,1,1,0,0,0,1
+share03-71-1,D0,1,share03-71-1,share03-71-1,1,1,0,0,0,1
+share03-62-2,D1,1,share03-62-2,share03-62-2,1,1,0,0,0,1
+share03-29-5,D0,1,share03-29-5,share03-29-5,1,1,0,0,0,1
+share03-50-2,D1,1,share03-50-2,share03-50-2,1,1,0,0,0,1
+share03-56-3,D1,1,share03-56-3,share03-56-3,1,1,0,0,0,1
+share03-47-2,D1,2,share03-47-2 share03-43-3,share03-47-2 share03-43-3,2,2,0,0,0,1
+share03-71-2,D0,1,share03-71-2,share03-71-2,1,1,0,0,0,1
+share03-43-3,D1,1,share03-43-3,share03-43-3,1,1,0,0,0,1
+share03-68-2,D0,1,share03-68-2,share03-68-2,1,1,0,0,0,1
+share03-31-5,D0,1,share03-31-5,share03-31-5,1,1,0,0,0,1
+share03-72-1,D0,1,share03-72-1,share03-72-1,1,1,0,0,0,1
+share03-48-2,D1,1,share03-48-2,share03-48-2,1,1,0,0,0,1
+share03-39-6,D1,1,share03-39-6,share03-39-6,1,1,0,0,0,1
+share03-73-1,D0,1,share03-73-1,share03-73-1,1,1,0,0,0,1
+share03-67-2,D0,1,share03-67-2,share03-67-2,1,1,0,0,0,1
+share03-71-3,D0,1,share03-71-3,share03-71-3,1,1,0,0,0,1
+share03-61-4,D1,1,share03-61-4,share03-61-4,1,1,0,0,0,1
+share03-74-1,D0,1,share03-74-1,share03-74-1,1,1,0,0,0,1
+share03-54-3,D1,1,share03-54-3,share03-54-3,1,1,0,0,0,1
+share03-60-2,D1,1,share03-60-2,share03-60-2,1,1,0,0,0,1
+share03-75-1,P1,1,share03-75-1,share03-75-1,1,1,0,0,0,1
+share03-31-6,P1,1,share03-31-6,share03-31-6,1,1,0,0,0,1
+share03-61-5,P1,13,share03-61-5 share03-66-2 share03-46-4,share03-61-5 share03-66-2 share03-46-4,0,0,0,0,0,1
+share03-79-1,D0,1,share03-79-1,share03-79-1,1,1,0,0,0,1
+share03-27-3,D1,1,share03-27-3,share03-27-3,1,1,0,0,0,1
+share03-52-3,D1,1,share03-52-3,share03-52-3,1,1,0,0,0,1
+share03-44-3,D1,1,share03-44-3,share03-44-3,1,1,0,0,0,1
+share03-80-1,D0,1,share03-80-1,share03-80-1,1,1,0,0,0,1
+share03-66-2,P1,13,share03-66-2 share03-46-4 share03-22-6,share03-66-2 share03-46-4 share03-22-6,0,0,0,0,0,1
+share03-81-1,D0,1,share03-81-1,share03-81-1,1,1,0,0,0,1
+share03-71-4,D0,1,share03-71-4,share03-71-4,1,1,0,0,0,1
+share03-12-6,D1,1,share03-12-6,share03-12-6,1,1,0,0,0,1
+share03-46-4,P1,12,share03-46-4 share03-22-6 share03-69-2,share03-46-4 share03-22-6 share03-69-2,0,0,0,0,0,1
+share03-56-4,D1,1,share03-56-4,share03-56-4,1,1,0,0,0,1
+share03-82-1,D0,1,share03-82-1,share03-82-1,1,1,0,0,0,1
+share03-67-3,D0,1,share03-67-3,share03-67-3,1,1,0,0,0,1
+share03-39-7,D1,1,share03-39-7,share03-39-7,1,1,0,0,0,1
+share03-33-4,D0,1,share03-33-4,share03-33-4,1,1,0,0,0,1
+share03-28-6,D0,1,share03-28-6,share03-28-6,1,1,0,0,0,1
+share03-29-6,D0,1,share03-29-6,share03-29-6,1,1,0,0,0,1
+share03-60-3,P0,1,share03-60-3,share03-60-3,1,1,0,0,0,1
+share03-22-6,P1,11,share03-22-6 share03-69-2 share03-35-4,share03-22-6 share03-69-2 share03-35-4,0,0,0,0,0,1
+share03-70-2,P0,9,share03-70-2 share03-63-2 share03-68-3,share03-70-2 share03-63-2 share03-68-3,0,0,0,0,0,1
+share03-63-2,P0,8,share03-63-2 share03-68-3 share03-83-1,share03-63-2 share03-68-3 share03-83-1,0,0,0,0,0,1
+share03-75-2,D0,1,share03-75-2,share03-75-2,1,1,0,0,0,1
+share03-74-2,D0,1,share03-74-2,share03-74-2,1,1,0,0,0,1
+share03-65-2,D0,1,share03-65-2,share03-65-2,1,1,0,0,0,1
+share03-71-5,D0,1,share03-71-5,share03-71-5,1,1,0,0,0,1
+share03-69-2,P1,10,share03-69-2 share03-35-4 share03-55-6,share03-69-2 share03-35-4 share03-55-6,0,0,0,0,0,1
+share03-61-6,D1,1,share03-61-6,share03-61-6,1,1,0,0,0,1
+share03-79-2,D0,1,share03-79-2,share03-79-2,1,1,0,0,0,1
+share03-35-4,P1,9,share03-35-4 share03-55-6 share03-57-2,share03-35-4 share03-55-6 share03-57-2,0,0,0,0,0,1
+share03-86-1,D0,1,share03-86-1,share03-86-1,1,1,0,0,0,1
+share03-44-4,D1,1,share03-44-4,share03-44-4,1,1,0,0,0,1
+share03-56-5,D1,1,share03-56-5,share03-56-5,1,1,0,0,0,1
+share03-29-7,D0,1,share03-29-7,share03-29-7,1,1,0,0,0,1
+share03-68-3,P0,9,share03-68-3 share03-83-1 share03-42-2,share03-68-3 share03-83-1 share03-42-2,0,0,0,0,0,1
+share03-87-1,D0,1,share03-87-1,share03-87-1,1,1,0,0,0,1
+share03-88-1,D0,1,share03-88-1,share03-88-1,1,1,0,0,0,1
+share03-89-1,D0,1,share03-89-1,share03-89-1,1,1,0,0,0,1
+share03-86-2,D0,3,share03-86-2 share03-90-1 share03-28-7,share03-86-2 share03-90-1 share03-28-7,3,3,0,0,0,1
+share03-90-1,D0,2,share03-90-1 share03-28-7,share03-90-1 share03-28-7,2,2,0,0,0,1
+share03-39-8,D1,1,share03-39-8,share03-39-8,1,1,0,0,0,1
+share03-28-7,D0,1,share03-28-7,share03-28-7,1,1,0,0,0,1
+share03-90-2,D0,2,share03-90-2 share03-66-3,share03-90-2 share03-66-3,2,2,0,0,0,1
+share03-52-4,D1,1,share03-52-4,share03-52-4,1,1,0,0,0,1
+share03-66-3,D0,1,share03-66-3,share03-66-3,1,1,0,0,0,1
+share03-91-1,D0,1,share03-91-1,share03-91-1,1,1,0,0,0,1
+share03-90-3,D0,1,share03-90-3,share03-90-3,1,1,0,0,0,1
+share03-55-6,P1,8,share03-55-6 share03-57-2 share03-76-1,share03-55-6 share03-57-2 share03-76-1,0,0,0,0,0,1
+share03-73-2,D0,1,share03-73-2,share03-73-2,1,1,0,0,0,1
+share03-74-3,D0,1,share03-74-3,share03-74-3,1,1,0,0,0,1
+share03-43-4,D1,1,share03-43-4,share03-43-4,1,1,0,0,0,1
+share03-92-1,D0,1,share03-92-1,share03-92-1,1,1,0,0,0,1
+share03-83-1,P0,8,share03-83-1 share03-42-2 share03-49-4,share03-83-1 share03-42-2 share03-49-4,0,0,0,0,0,1
+share03-42-2,P0,7,share03-42-2 share03-49-4 share03-84-1,share03-42-2 share03-49-4 share03-84-1,0,0,0,0,0,1
+share03-50-3,D1,1,share03-50-3,share03-50-3,1,1,0,0,0,1
+share03-93-1,D0,1,share03-93-1,share03-93-1,1,1,0,0,0,1
+share03-41-3,D0,2,share03-41-3 share03-94-1,share03-41-3 share03-94-1,2,2,0,0,0,1
+share03-94-1,D0,1,share03-94-1,share03-94-1,1,1,0,0,0,1
+share03-57-2,P1,7,share03-57-2 share03-76-1 share03-77-1,share03-57-2 share03-76-1 share03-77-1,0,0,0,0,0,1
+share03-83-2,D0,1,share03-83-2,share03-83-2,1,1,0,0,0,1
+share03-95-1,D0,1,share03-95-1,share03-95-1,1,1,0,0,0,1
+share03-86-3,D0,1,share03-86-3,share03-86-3,1,1,0,0,0,1
+share03-59-3,D1,1,share03-59-3,share03-59-3,1,1,0,0,0,1
+share03-69-3,D0,1,share03-69-3,share03-69-3,1,1,0,0,0,1
+share03-92-2,D0,1,share03-92-2,share03-92-2,1,1,0,0,0,1
+share03-93-2,D0,1,share03-93-2,share03-93-2,1,1,0,0,0,1
+share03-80-2,D0,1,share03-80-2,share03-80-2,1,1,0,0,0,1
+share03-95-2,D0,1,share03-95-2,share03-95-2,1,1,0,0,0,1
+share03-49-4,P0,6,share03-49-4 share03-84-1 share03-54-4,share03-49-4 share03-84-1 share03-54-4,0,0,0,0,0,1
+share03-47-3,D1,1,share03-47-3,share03-47-3,1,1,0,0,0,1
+share03-55-7,D1,1,share03-55-7,share03-55-7,1,1,0,0,0,1
+share03-69-4,D0,1,share03-69-4,share03-69-4,1,1,0,0,0,1
+share03-76-1,P1,6,share03-76-1 share03-77-1 share03-72-2,share03-76-1 share03-77-1 share03-72-2,0,0,0,0,0,1
+share03-77-1,P1,5,share03-77-1 share03-72-2 share03-45-3,share03-77-1 share03-72-2 share03-45-3,0,0,0,0,0,1
+share03-72-2,P1,4,share03-72-2 share03-45-3 share03-37-4,share03-72-2 share03-45-3 share03-37-4,0,0,0,0,0,1
+share03-71-6,D0,1,share03-71-6,share03-71-6,1,1,0,0,0,1
+share03-55-8,D1,1,share03-55-8,share03-55-8,1,1,0,0,0,1
+share03-94-2,D0,1,share03-94-2,share03-94-2,1,1,0,0,0,1
+share03-56-6,D1,1,share03-56-6,share03-56-6,1,1,0,0,0,1
+share03-41-4,D0,1,share03-41-4,share03-41-4,1,1,0,0,0,1
+share03-88-2,D0,1,share03-88-2,share03-88-2,1,1,0,0,0,1
+share03-45-3,P1,3,share03-45-3 share03-37-4 share03-78-1,share03-45-3 share03-37-4 share03-78-1,0,0,0,0,0,1
+share03-89-2,D0,1,share03-89-2,share03-89-2,1,1,0,0,0,1
+share03-76-2,D0,1,share03-76-2,share03-76-2,1,1,0,0,0,1
+share03-71-7,D0,1,share03-71-7,share03-71-7,1,1,0,0,0,1
+share03-60-4,D1,1,share03-60-4,share03-60-4,1,1,0,0,0,1
+share03-81-2,D0,1,share03-81-2,share03-81-2,1,1,0,0,0,1
+share03-70-3,D0,1,share03-70-3,share03-70-3,1,1,0,0,0,1
+share03-84-1,P0,5,share03-84-1 share03-54-4 share03-85-1,share03-84-1 share03-54-4 share03-85-1,0,0,0,0,0,1
+share03-54-4,P0,4,share03-54-4 share03-85-1 share03-38-5,share03-54-4 share03-85-1 share03-38-5,0,0,0,0,0,1
+share03-41-5,D0,1,share03-41-5,share03-41-5,1,1,0,0,0,1
+share03-90-4,D0,1,share03-90-4,share03-90-4,1,1,0,0,0,1
+share03-96-1,D0,1,share03-96-1,share03-96-1,1,1,0,0,0,1
+share03-71-8,D0,1,share03-71-8,share03-71-8,1,1,0,0,0,1
+share03-79-3,D0,1,share03-79-3,share03-79-3,1,1,0,0,0,1
+share03-97-1,D0,1,share03-97-1,share03-97-1,1,1,0,0,0,1
+share03-37-4,P1,2,share03-37-4 share03-78-1,share03-37-4 share03-78-1,0,0,0,0,0,1
+share03-86-4,D0,1,share03-86-4,share03-86-4,1,1,0,0,0,1
+share03-84-2,D0,1,share03-84-2,share03-84-2,1,1,0,0,0,1
+share03-91-2,D0,1,share03-91-2,share03-91-2,1,1,0,0,0,1
+share03-55-9,D1,1,share03-55-9,share03-55-9,1,1,0,0,0,1
+share03-77-2,D0,1,share03-77-2,share03-77-2,1,1,0,0,0,1
+share03-48-3,D1,1,share03-48-3,share03-48-3,1,1,0,0,0,1
+share03-71-9,D0,1,share03-71-9,share03-71-9,1,1,0,0,0,1
+share03-44-5,D1,1,share03-44-5,share03-44-5,1,1,0,0,0,1
+share03-63-3,D1,1,share03-63-3,share03-63-3,1,1,0,0,0,1
+share03-85-1,P0,3,share03-85-1 share03-38-5 share03-82-2,share03-85-1 share03-38-5 share03-82-2,0,0,0,0,0,1
+share03-38-5,P0,2,share03-38-5 share03-82-2,share03-38-5 share03-82-2,0,0,0,0,0,1
+share03-98-1,D1,1,share03-98-1,share03-98-1,1,1,0,0,0,1
+share03-68-4,D0,1,share03-68-4,share03-68-4,1,1,0,0,0,1
+share03-94-3,D0,1,share03-94-3,share03-94-3,1,1,0,0,0,1
+share03-71-10,D0,1,share03-71-10,share03-71-10,1,1,0,0,0,1
+share03-78-1,P1,1,share03-78-1,share03-78-1,0,0,0,0,0,1
+share03-88-3,D0,1,share03-88-3,share03-88-3,1,1,0,0,0,1
+share03-96-2,D0,1,share03-96-2,share03-96-2,1,1,0,0,0,1
+share03-99-1,D1,1,share03-99-1,share03-99-1,1,1,0,0,0,1
+share03-65-3,D0,1,share03-65-3,share03-65-3,1,1,0,0,0,1
+share03-82-2,P0,1,share03-82-2,share03-82-2,0,0,0,0,0,1
+share03-35-5,D0,1,share03-35-5,share03-35-5,1,1,0,0,0,1
+share03-69-5,D0,1,share03-69-5,share03-69-5,1,1,0,0,0,1
+share03-56-7,D1,1,share03-56-7,share03-56-7,1,1,0,0,0,1
+share03-80-3,D0,1,share03-80-3,share03-80-3,1,1,0,0,0,1
+share03-87-2,D0,1,share03-87-2,share03-87-2,1,1,0,0,0,1
+share03-92-3,D0,1,share03-92-3,share03-92-3,1,1,0,0,0,1
+share03-96-3,D0,1,share03-96-3,share03-96-3,1,1,0,0,0,1
+share03-50-4,D1,1,share03-50-4,share03-50-4,1,1,0,0,0,1
+share03-71-11,D0,1,share03-71-11,share03-71-11,1,1,0,0,0,1
+share03-86-5,D0,1,share03-86-5,share03-86-5,1,1,0,0,0,1
+share03-95-3,D0,1,share03-95-3,share03-95-3,1,1,0,0,0,1
+share03-99-2,D1,1,share03-99-2,share03-99-2,1,1,0,0,0,1
+share03-95-4,D0,1,share03-95-4,share03-95-4,1,1,0,0,0,1
+share03-95-5,D0,1,share03-95-5,share03-95-5,1,1,0,0,0,1
+share03-54-5,D1,1,share03-54-5,share03-54-5,1,1,0,0,0,1
+share03-49-5,D1,1,share03-49-5,share03-49-5,1,1,0,0,0,1
+share03-83-3,D0,1,share03-83-3,share03-83-3,1,1,0,0,0,1
+share03-90-5,D0,1,share03-90-5,share03-90-5,1,1,0,0,0,1
+share03-71-12,D0,1,share03-71-12,share03-71-12,1,1,0,0,0,1
+share03-45-4,D1,1,share03-45-4,share03-45-4,1,1,0,0,0,1
+share03-79-4,D0,1,share03-79-4,share03-79-4,1,1,0,0,0,1
+share03-44-6,D1,1,share03-44-6,share03-44-6,1,1,0,0,0,1
+share03-83-4,D0,1,share03-83-4,share03-83-4,1,1,0,0,0,1
+share03-63-4,P1,1,share03-63-4,share03-63-4,1,1,0,0,0,1
+share03-78-2,P0,1,share03-78-2,share03-78-2,1,1,0,0,0,1
+share03-84-3,P0,5,share03-84-3 share03-90-6 share03-97-2,share03-84-3 share03-90-6 share03-97-2,0,0,0,0,0,1
+share03-90-6,P0,5,share03-90-6 share03-97-2 share03-88-4,share03-90-6 share03-97-2 share03-88-4,0,0,0,0,0,1
+share03-94-4,P1,13,share03-94-4 share03-69-6 share03-54-6,share03-94-4 share03-69-6 share03-54-6,0,0,0,0,0,1
+share03-81-3,D0,1,share03-81-3,share03-81-3,1,1,0,0,0,1
+share03-79-5,D0,1,share03-79-5,share03-79-5,1,1,0,0,0,1
+share03-97-2,P0,4,share03-97-2 share03-88-4 share03-85-2,share03-97-2 share03-88-4 share03-85-2,0,0,0,0,0,1
+share03-98-2,D1,1,share03-98-2,share03-98-2,1,1,0,0,0,1
+share03-92-4,D0,1,share03-92-4,share03-92-4,1,1,0,0,0,1
+share03-69-6,P1,12,share03-69-6 share03-54-6 share03-57-3,share03-69-6 share03-54-6 share03-57-3,0,0,0,0,0,1
+share03-88-4,P0,3,share03-88-4 share03-85-2 share03-96-4,share03-88-4 share03-85-2 share03-96-4,0,0,0,0,0,1
+share03-65-4,D0,1,share03-65-4,share03-65-4,1,1,0,0,0,1
+share03-91-3,D0,1,share03-91-3,share03-91-3,1,1,0,0,0,1
+share03-54-6,P1,11,share03-54-6 share03-57-3 share03-68-5,share03-54-6 share03-57-3 share03-68-5,0,0,0,0,0,1
+share03-90-7,D0,1,share03-90-7,share03-90-7,1,1,0,0,0,1
+share03-38-6,D1,1,share03-38-6,share03-38-6,1,1,0,0,0,1
+share03-85-2,P0,2,share03-85-2 share03-96-4,share03-85-2 share03-96-4,0,0,0,0,0,1
+share03-49-6,D1,1,share03-49-6,share03-49-6,1,1,0,0,0,1
+share03-87-3,D0,1,share03-87-3,share03-87-3,1,1,0,0,0,1
+share03-96-4,P0,1,share03-96-4,share03-96-4,0,0,0,0,0,1
+share03-92-5,D0,1,share03-92-5,share03-92-5,1,1,0,0,0,1
+share03-69-7,D0,1,share03-69-7,share03-69-7,1,1,0,0,0,1
+share03-57-3,P1,10,share03-57-3 share03-68-5 share03-89-3,share03-57-3 share03-68-5 share03-89-3,0,0,0,0,0,1
+share03-97-3,D0,1,share03-97-3,share03-97-3,1,1,0,0,0,1
+share03-79-6,D0,1,share03-79-6,share03-79-6,1,1,0,0,0,1
+share03-90-8,D0,1,share03-90-8,share03-90-8,1,1,0,0,0,1
+share03-68-5,P1,9,share03-68-5 share03-89-3 share03-77-3,share03-68-5 share03-89-3 share03-77-3,0,0,0,0,0,1
+share03-90-9,D0,1,share03-90-9,share03-90-9,1,1,0,0,0,1
+share03-89-3,P1,8,share03-89-3 share03-77-3 share03-73-3,share03-89-3 share03-77-3 share03-73-3,0,0,0,0,0,1
+share03-80-4,D0,1,share03-80-4,share03-80-4,1,1,0,0,0,1
+share03-54-7,D1,1,share03-54-7,share03-54-7,1,1,0,0,0,1
+share03-77-3,P1,7,share03-77-3 share03-73-3 share03-93-3,share03-77-3 share03-73-3 share03-93-3,0,0,0,0,0,1
+share03-98-3,D1,1,share03-98-3,share03-98-3,1,1,0,0,0,1
+share03-73-3,P1,6,share03-73-3 share03-93-3 share03-37-5,share03-73-3 share03-93-3 share03-37-5,0,0,0,0,0,1
+share03-84-4,D0,1,share03-84-4,share03-84-4,1,1,0,0,0,1
+share03-81-4,D0,1,share03-81-4,share03-81-4,1,1,0,0,0,1
+share03-93-3,P1,5,share03-93-3 share03-37-5 share03-86-6,share03-93-3 share03-37-5 share03-86-6,0,0,0,0,0,1
+share03-88-5,D0,1,share03-88-5,share03-88-5,1,1,0,0,0,1
+share03-37-5,P1,4,share03-37-5 share03-86-6 share03-99-3,share03-37-5 share03-86-6 share03-99-3,0,0,0,0,0,1
+share03-85-3,D0,1,share03-85-3,share03-85-3,1,1,0,0,0,1
+share03-54-8,P0,1,share03-54-8,share03-54-8,1,1,0,0,0,1
+share03-86-6,P1,3,share03-86-6 share03-99-3 share03-83-5,share03-86-6 share03-99-3 share03-83-5,0,0,0,0,0,1
+share03-99-3,P1,2,share03-99-3 share03-83-5,share03-99-3 share03-83-5,0,0,0,0,0,1
+share03-97-4,P0,3,share03-97-4 share03-88-6 share03-87-4,share03-97-4 share03-88-6 share03-87-4,0,0,0,0,0,1
+share03-68-6,D0,1,share03-68-6,share03-68-6,1,1,0,0,0,1
+share03-89-4,D0,1,share03-89-4,share03-89-4,1,1,0,0,0,1
+share03-83-5,P1,1,share03-83-5,share03-83-5,0,0,0,0,0,1
+share03-85-4,D0,1,share03-85-4,share03-85-4,1,1,0,0,0,1
+share03-88-6,P0,2,share03-88-6 share03-87-4,share03-88-6 share03-87-4,0,0,0,0,0,1
+share03-89-5,D0,1,share03-89-5,share03-89-5,1,1,0,0,0,1
+share03-86-7,D0,1,share03-86-7,share03-86-7,1,1,0,0,0,1
+share03-87-4,P0,1,share03-87-4,share03-87-4,0,0,0,0,0,1
+share03-92-6,D0,1,share03-92-6,share03-92-6,1,1,0,0,0,1
+share03-97-5,D0,1,share03-97-5,share03-97-5,1,1,0,0,0,1
+share03-99-4,D1,1,share03-99-4,share03-99-4,1,1,0,0,0,1
+share03-91-4,D0,1,share03-91-4,share03-91-4,1,1,0,0,0,1
+share03-86-8,D0,1,share03-86-8,share03-86-8,1,1,0,0,0,1
+share03-84-5,D0,1,share03-84-5,share03-84-5,1,1,0,0,0,1
+share03-93-4,D0,1,share03-93-4,share03-93-4,1,1,0,0,0,1
+share03-85-5,D0,1,share03-85-5,share03-85-5,1,1,0,0,0,1
+share03-83-6,P1,1,share03-83-6,share03-83-6,1,1,0,0,0,1
+share03-89-6,P1,1,share03-89-6,share03-89-6,0,0,0,0,0,1
+share03-88-7,P0,1,share03-88-7,share03-88-7,1,1,0,0,0,1
+share03-97-6,P0,3,share03-97-6 share03-85-6 share03-93-5,share03-97-6 share03-85-6 share03-93-5,0,0,0,0,0,1
+share03-85-6,P0,2,share03-85-6 share03-93-5,share03-85-6 share03-93-5,0,0,0,0,0,1
+share03-83-7,D0,1,share03-83-7,share03-83-7,1,1,0,0,0,1
+share03-93-5,P0,1,share03-93-5,share03-93-5,0,0,0,0,0,1
+share03-88-8,D0,1,share03-88-8,share03-88-8,1,1,0,0,0,1
+share03-88-9,P1,1,share03-88-9,share03-88-9,1,1,0,0,0,1
+share03-97-7,P1,1,share03-97-7,share03-97-7,0,0,0,0,0,1
+share03-83-8,D0,1,share03-83-8,share03-83-8,1,1,0,0,0,1
+share03-85-7,D0,1,share03-85-7,share03-85-7,1,1,0,0,0,1

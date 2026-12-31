@@ -9,7 +9,8 @@ from statistics import mean
 import tempfile
 
 from assemble import build
-from quality import overlap, natural
+from boundary import configure
+from quality import overlap, natural, boundary_counts
 from evidence import audit, read, index, BYTES
 from fit import fit, error
 from replay import replay, predict, interpolate
@@ -91,7 +92,11 @@ def measure(rows,ev,meta,model):
             hist=r['hist'],added=r['add'],output=r['out'],apc=steps[d]['apc'],
             tail=max(0,r['hist']-1)%128,p_work=pwork,d_first_step=dwork,
             D_to_P=tx('D'),P_to_D=tx('P'),p0_ms=stats['P0'][1],p1_ms=stats['P1'][1],
-            itl_ms=stats[d][1],d_cost=cost.get(d,{}).get('total',''),
+            itl_ms=stats[d][1],p0_n=stats['P0'][0],p1_n=stats['P1'][0],itl_n=stats[d][0],
+            selected_n=stats[j][0],pending=len(route['pending'][j]),
+            receipt_to_pop_ms=(stamp-route['received'])/1e6,
+            receipt_to_submit_ms=(e['submit'][0]['ns']-route['received'])/1e6,
+            d_cost=cost.get(d,{}).get('total',''),
             p0_cost=cost.get('P0',{}).get('total',''),p1_cost=cost.get('P1',{}).get('total',''),
             waiting_ms=(stamp-route['enq'])/1e6,scheduled_ns=b['schedule'],
             pred_ms=predict(model,route,j),actual_ms=b['ms'],ttft_ms=(r['first']-r['begin'])/1e6,
@@ -104,20 +109,26 @@ def describe(d,model,cfg,attestation):
     rows,ev,m=read(d)
     start,=[e for e in ev if e['event']=='begin']
     assert start['origin']==m['origin'] and start['mode']==m['mode']
-    assert attestation[start['config']]==m['status']['model']
+    expected,carry=attestation[start['config']]
+    assert expected==m['status']['model']
+    assert carry==(m['arm']=='carry01')
     first=[r for r in rows if r['turn']==1]
     live=m['mode']=='ampd'
     if m['op']=='ampd':same_plan(rows,m)
     moves=[]
     details=[]
     if model:
-        moves=replay(ev,cfg,model,force=not live)
+        moves=replay(ev,cfg,model,force=not live,carry=carry)
         details=measure(rows,ev,m,model)
     rules=Counter(e['rule']for e in ev if e['event']=='route')
     elapsed=(max(x['end']for x in rows)-min(x['planned'] or x['begin'] for x in first))/1e9
     gap=sum(x['last']-x['first']for x in rows)
     delta=result['output']-len(rows)
-    return dict(**result,op=m['op'],sessions=len(first),elapsed_s=elapsed,
+    category='pilot'
+    if m['arm'] in ('prof06','order04','pressure03','probe04','exact04','overlap02','concurrent01'):
+        category='mechanism'
+    if live:category='sensitivity' if carry else 'primary'
+    return dict(**result,category=category,op=m['op'],sessions=len(first),elapsed_s=elapsed,
                 output_per_s=result['output']/elapsed,ttft_ms=mean((x['first']-x['begin'])/1e6 for x in rows),
                 itl_ms=gap/1e6/delta if delta else '',active_gbps=pooled(ev),
                 ttft_branch=rules['ttft'],itl_branch=rules['itl'],cost_branch=rules['cost'],
@@ -145,6 +156,11 @@ def verify():
         for key,digest in platform['source'].items():
             assert sha(Path(root)/key)==digest,key
         assert sha(Path(root)/'experiment.json')==platform['experiment_sha256']
+        (Path(root)/'platform.json').write_bytes((RAW/'platform.json').read_bytes())
+        variant=load(RAW/'phases/boundary/source.json')
+        assert configure(Path(root),True)==variant['ride_ppd/policy.py']
+        assert sha(Path(root)/'boundary.py')==variant['boundary.py']
+        assert configure(Path(root),False)==platform['source']['ride_ppd/policy.py']
     attestation={}
     for p in (RAW/'phases').glob('*/config.json'):
         c=load(p)
@@ -152,7 +168,7 @@ def verify():
         assert c['experiment']==cfg and receipt['executor']=='local' and receipt['ready']
         assert receipt['identity']['configuration_sha256']==sha(p)
         assert receipt['status']['model']==c.get('model_sha256')
-        attestation[sha(p)]=c.get('model_sha256')
+        attestation[sha(p)]=(c.get('model_sha256'),c.get('empty_window')=='latest_observation')
     return cfg,attestation
 
 def main():
@@ -184,9 +200,10 @@ def main():
     assert set((x['rule'],x['worker'][0]) for x in ledger if x['id'].startswith('pressure03-'))=={
         ('ttft','P'),('itl','D'),('cost','D'),('cost','P')}
     for arm in ('overlap02','concurrent01'):overlap(OUT/arm)
-    assert any(r['arm']=='share03' and r['op']=='ampd' for r in summary)
+    assert {r['arm']for r in summary if r['op']=='ampd'}=={'share03','carry01'}
     assert all(load(OUT/a/'case.json')['status']['model']==sha(RAW/'model.json')
-               for a in ('pressure03','order04','share03'))
+               for a in ('pressure03','order04','share03','carry01'))
+    write('boundary',[boundary_counts(OUT/a,cfg) for a in ('share03','carry01')])
     write('summary',summary)
     write('queues',permutations)
     write('decisions',ledger)
@@ -198,6 +215,8 @@ def main():
         write(row['arm']+'-link',links)
         write(row['arm']+'-metrics',slices)
         print(row)
+        print('selected P with empty window, and also backlogged',Counter(
+              bool(r['pending'])for r in selected if r['rule']=='ttft' and r['selected_n']==0))
         print('rules',Counter((r['rule'],r['worker'][0])for r in selected))
         print('natural prefill',error(selected))
         print('history',sum(x['hist'] for x in selected),'prefill',sum(x['p_work']+x['d_first_step']for x in selected))

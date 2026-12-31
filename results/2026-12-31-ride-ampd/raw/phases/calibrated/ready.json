@@ -1,0 +1,28 @@
+{
+  "identity": {
+    "role": "ppd",
+    "id": "ppd-calibrated",
+    "protocol_version": "1",
+    "configuration_sha256": "f160b70bb5adf3ae224525cba2b4afb7694d1d44b77f894e9d2b18cd6c2844f4"
+  },
+  "status": {
+    "arm": "idle",
+    "mode": "probe",
+    "inflight": 0,
+    "requests": 0,
+    "errors": 0,
+    "pending": {
+      "P0": 0,
+      "P1": 0,
+      "D0": 0,
+      "D1": 0
+    },
+    "sessions": 0,
+    "model": "19191e6a9bbb93e7eb1f922736b590aa09423090aa61e5fe9b79f7f2e4d5bfb7"
+  },
+  "ready": true,
+  "executor": "local",
+  "job": "ride-controller-ppd-e0d173776f8b4b0bb4c8544f62ed4d4c-d9137108",
+  "table": null,
+  "transport": "bidirectional"
+}

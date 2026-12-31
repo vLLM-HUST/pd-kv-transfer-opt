@@ -21,7 +21,7 @@ def predict(model,route,worker):
     return interpolate({k:v[str(cap)] for k,v in model['pre'].items()},h)
 
 
-def replay(events,config,model,force=False):
+def replay(events,config,model,force=False,carry=False):
     tasks={e['rid']:e for e in events if e['event']=='route'}
     samples=defaultdict(list)
     for e in events:
@@ -56,7 +56,9 @@ def replay(events,config,model,force=False):
                 x,y=curves.get(u,([],[0]))
                 a=bisect_right(x,now-config['window_s']*10**9)
                 b=bisect_right(x,now)
-                assert n==b-a and isclose(v,(y[b]-y[a])/max(n,1)/1e6)
+                expected=(y[b]-y[a])/max(b-a,1)/1e6
+                if b==a and b and carry:expected=(y[b]-y[b-1])/1e6
+                assert n==b-a and isclose(v,expected)
             if e['turn']==1:
                 mem=e['usage']
                 assert set(mem)=={'D0','D1'} and all(x['ns']<=now and 0<=x['usage']<=1 for x in mem.values())

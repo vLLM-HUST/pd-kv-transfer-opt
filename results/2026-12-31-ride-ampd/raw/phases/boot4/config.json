@@ -1,0 +1,55 @@
+{
+  "schema": "ride.controller/v1",
+  "id": "ppd-boot4",
+  "role": "ppd",
+  "endpoint": "http://127.0.0.1:28501",
+  "state_file": "/workspace/ampd-1231/phases/boot4/controller.db",
+  "experiment": {
+    "model": "/data/shared_upload/Qwen2.5-14B-Instruct",
+    "served": "qwen25-14b",
+    "block_size": 128,
+    "seq_len": 8192,
+    "max_seqs": 256,
+    "batch_tokens": 4096,
+    "memory": 0.85,
+    "slots": {
+      "P0": 0,
+      "P1": 1,
+      "D0": 2,
+      "D1": 3
+    },
+    "api": {
+      "P0": 28100,
+      "P1": 28101,
+      "D0": 28200,
+      "D1": 28201
+    },
+    "tcp": {
+      "P0": 28300,
+      "P1": 28301,
+      "D0": 28400,
+      "D1": 28401
+    },
+    "manager": 28500,
+    "controller": 28501,
+    "gbps": 1,
+    "seed": 216,
+    "synthetic_timeout": 120,
+    "share_timeout": 180,
+    "alpha": 0.9,
+    "beta": 0.85,
+    "w": 3,
+    "ttft_ms": 350,
+    "itl_ms": 40,
+    "window_s": 10,
+    "route_seed": 42,
+    "shared_directions": true
+  },
+  "modes": [
+    "probe",
+    "pd",
+    "static",
+    "ampd"
+  ],
+  "transport": "bidirectional"
+}

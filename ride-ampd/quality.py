@@ -34,6 +34,7 @@ def natural(directory,ledger,model):
     idx=index(ev)
     times=clocks(directory,rows)
     link=[]
+    intervals=[x for x in ev if x['event']=='send']
     metrics=[]
     for x in ledger:
         rid=x['id']
@@ -50,7 +51,8 @@ def natural(directory,ledger,model):
             # Actual service includes contention under the common rate limit.
             tx=(rx['end']-s['begin'])/1e6
             restore=(load['ns']-load['begin'])/1e6
-            link.append(dict(id=rid,kind=kind,length=length,bytes=s['size'],copy_ms=copy,
+            contention=any(a is not s and s['begin']<a['ns'] and a['begin']<s['ns']for a in intervals)
+            link.append(dict(id=rid,kind=kind,length=length,bytes=s['size'],overlap=int(contention),copy_ms=copy,
                              tx_ms=tx,restore_ms=restore,shared_wait_ms=s['waits']/1e6,
                              guard_ms=(stage.get('locked',stage['begin'])-stage['begin'])/1e6,
                              pred_ms=interpolate(model[kind],length),actual_ms=copy+tx+restore))
@@ -68,4 +70,29 @@ def natural(directory,ledger,model):
     print('owners',Counter(x['owner']for x in ledger if x['turn']==1))
     print('placement',Counter((x['turn']==1,x['worker'][0])for x in ledger))
     print('KV service under load',error(link))
+    for mark in (0,1):
+        sub=[r for r in link if r['overlap']==mark]
+        if sub:print('overlap',mark,error(sub))
     return link,metrics
+
+
+def boundary_counts(directory,cfg):
+    # Change only the P eligibility calculation at one decision at a time.
+    # Keep observed feedback fixed. This is not a new performance result.
+    _,ev,m=read(directory)
+    ix=index(ev)
+    requests=[x for x in ev if x['event']=='route']
+    remote=[x for x in requests if x['worker'].startswith('P')]
+    def fallback(e,j):
+        n,v=e['stats'][j]
+        if n:return v
+        past=[(ix[t['rid']]['feedback'][0]['times'][0],t['received']) for t in remote if t['worker']==j]
+        at,received=max(((at,received)for at,received in past if at<=e['at']),default=(0,0))
+        return (at-received)/1e6
+    empty=[x for x in remote if not x['stats'][x['worker']][0]]
+    return dict(arm=m['arm'],remote=len(remote),incremental_remote=sum(x['turn']>1 for x in remote),
+                empty_selected=len(empty),empty_selected_backlogged=sum(bool(x['pending'][x['worker']])for x in empty),
+                neither_eligible_under_last=sum(all(fallback(x,j)>cfg['ttft_ms']*cfg['alpha']for j in x['order'])for x in empty),
+                both_empty=sum(not x['stats']['P0'][0]and not x['stats']['P1'][0] for x in requests),
+                last_remote_s=(max(x['at']for x in remote)-m['origin'])/1e9,
+                last_route_s=(max(x['at']for x in requests)-m['origin'])/1e9)

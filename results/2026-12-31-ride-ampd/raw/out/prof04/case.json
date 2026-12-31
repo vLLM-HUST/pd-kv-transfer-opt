@@ -1,0 +1,22 @@
+{
+  "arm": "prof04",
+  "mode": "probe",
+  "origin": 1680688373046117,
+  "checks": [],
+  "op": "profile",
+  "status": {
+    "arm": "prof04",
+    "mode": "probe",
+    "inflight": 0,
+    "requests": 519,
+    "errors": 0,
+    "pending": {
+      "P0": 0,
+      "P1": 0,
+      "D0": 0,
+      "D1": 0
+    },
+    "sessions": 295,
+    "model": null
+  }
+}

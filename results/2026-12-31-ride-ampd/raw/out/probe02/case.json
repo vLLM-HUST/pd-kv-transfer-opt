@@ -1,0 +1,89 @@
+{
+  "arm": "probe02",
+  "mode": "probe",
+  "origin": 1679890249145207,
+  "checks": [
+    {
+      "rid": "probe02-switch-1",
+      "reference": "probe02-ref0k1-1",
+      "equal": 8,
+      "first": true
+    },
+    {
+      "rid": "probe02-switch-2",
+      "reference": "probe02-ref0k2-1",
+      "equal": 8,
+      "first": true
+    },
+    {
+      "rid": "probe02-switch-3",
+      "reference": "probe02-ref0k3-1",
+      "equal": 8,
+      "first": true
+    },
+    {
+      "rid": "probe02-switch-4",
+      "reference": "probe02-ref0k4-1",
+      "equal": 8,
+      "first": true
+    },
+    {
+      "rid": "probe02-other-1",
+      "reference": "probe02-ref1k1-1",
+      "equal": 8,
+      "first": true
+    },
+    {
+      "rid": "probe02-other-2",
+      "reference": "probe02-ref1k2-1",
+      "equal": 8,
+      "first": true
+    },
+    {
+      "rid": "probe02-other-3",
+      "reference": "probe02-ref1k3-1",
+      "equal": 8,
+      "first": true
+    },
+    {
+      "rid": "probe02-edge-1",
+      "reference": "probe02-ref2k1-1",
+      "equal": 8,
+      "first": true
+    },
+    {
+      "rid": "probe02-edge-2",
+      "reference": "probe02-ref2k2-1",
+      "equal": 8,
+      "first": true
+    },
+    {
+      "rid": "probe02-subpage-1",
+      "reference": "probe02-ref3k1-1",
+      "equal": 0,
+      "first": false
+    },
+    {
+      "rid": "probe02-subpage-2",
+      "reference": "probe02-ref3k2-1",
+      "equal": 8,
+      "first": true
+    }
+  ],
+  "op": "probe",
+  "status": {
+    "arm": "probe02",
+    "mode": "probe",
+    "inflight": 0,
+    "requests": 22,
+    "errors": 0,
+    "pending": {
+      "P0": 0,
+      "P1": 0,
+      "D0": 0,
+      "D1": 0
+    },
+    "sessions": 15,
+    "model": null
+  }
+}

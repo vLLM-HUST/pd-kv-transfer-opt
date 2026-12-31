@@ -67,3 +67,18 @@ python -B services.py stop P0 P1 D0 D1 manager
 - `exercise.py short` 控制路由、使用真实队列和时钟。`exercise.py pressure` 只改变到达和长度，保留算法在线决策。两者均单列为机制验证。
 - [policy.py](policy.py) 实现两条算法，入口为 Coordinator.admit、choose 和 reorder。[controller.py](controller.py) 通过 RIDE 的 ppd 插件加载，负责会话、反馈、出队和交接。[scheduler.py](scheduler.py) 控制 D 本地 Prefill 优先级与 HBM 引用。[connector.py](connector.py) 和 [wire.py](wire.py) 实现按需读回及增量传输。所有源码组装在独立运行目录中，不改动已安装的 vLLM。
 - 单机 TP1、单个请求单次完成 Prefill。输入总长度上限 4,096，输入加输出上限 8,192。模型只为历史 0–2,112、实际 Prefill 步长 5–1,920 的目标范围准备，其中最小实测图档位为 8。测试覆盖范围见报告。超出范围、发生抢占或丢页时本轮失效。修改模型、图档、并行度或传输条件应重新标定，并更新硬性检查。
+
+## 空窗口敏感性检查
+
+主配置把 10 秒内无观测的指标记为 0。论文没有指定这个分支。要复验边界假设，在停止 calibrated6 后、停止四个后端和 manager 前执行以下步骤。只在独立运行目录使用。脚本先核验策略源码摘要，临时追加 Window 的替代实现，给 RIDE 配置打上标记。无历史时仍从 0 开始。按最后一次观测填充没有样本的窗口，其他路径和工作负载不变。结束时恢复主配置。
+
+```bash
+python -B boundary.py on
+python -B manage.py start boundary
+python -B exercise.py ampd carry01
+python -B evidence.py out/carry01
+python -B manage.py stop boundary
+python -B boundary.py off
+```
+
+`analyze.py` 针对发布的完整归档及其名称和版本校验。新运行使用 `evidence.py` 逐轮验证，可在仓库中用 `replay.replay(events, config, model, carry=False)` 复核任意自然到达的 AMPD 运行，敏感性组将 carry 设为 True。
