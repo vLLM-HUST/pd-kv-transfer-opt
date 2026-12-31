@@ -19,10 +19,10 @@ async def calibration(r):
     for h in H:
         for n in I:
             await asyncio.gather(*(cell(j,h,n-int(h>0),'fit') for j in range(2)))
-    for h in (0,97,444,920,1750):
-        for n in (10,19,35,85,141,193,234,401,725,1207,1771):
+    for h in (0,123,376,883,1780):
+        for n in (11,21,39,79,143,196,235,419,714,1239,1701):
             await cell((n+h)%2,h,n,'holdout')
-    for k,size in enumerate(WIRE+(31,155,633,1345)):
+    for k,size in enumerate(WIRE+(37,169,622,1311)):
         label='linkfit' if size in WIRE else 'linktest'
         lane=(k%2)*3
         await r.one('up'+str(k),1,text(size,17),1,True,True,lane,group='seed')
@@ -41,9 +41,9 @@ async def ordering(r,short=False):
             key=('d' if local else 'p')+str(j)
             sizes=[1900,1880,1730,18,22,26,20,13,19,1440]
             if short:
-                sizes=[700]+([] if local else [21])+[1230,18,22,26,20,13,19,17,27]
+                sizes=[700 if local else 996]+([] if local else [21])+[1230,18,22,26,20,13,19,17,27]
             async def task(i,n):
-                await asyncio.sleep((.033 if short else .006)*i)
+                await asyncio.sleep(((.033 if local else .018) if short else .006)*i)
                 await r.one(key+'x'+str(i),1,text(n,i),3,False,local,lane,group='order')
             await asyncio.gather(*(task(i,n)for i,n in enumerate(sizes)))
 
@@ -60,6 +60,18 @@ async def execute(r,op):
         for i in (1,2,3):
             await r.one('hist'+str(i),1,text(99+i,i),4,True,True,0,True,group=op)
         return await asyncio.gather(*(pair(i)for i in range(4)))
+    if op=='concurrent':
+        # Multiple history reads while the owning D is updating FULL graphs.
+        # No port, runtime, SLO or artificial clock changes.
+        for i,n in enumerate((128,223,532,319,131,507,169,181,267,304)):
+            await r.one('fetch'+str(i),1,text(n,i),2,True,True,0,False,group=op)
+        async def reader(i):
+            await asyncio.sleep(1.+i*.044)
+            await r.one('fetch'+str(i),2,text(16+i,i+109),3,False,False,(i%2)*2,True,group=op)
+        await asyncio.gather(*(r.one('decode'+str(i),1,text(14,i+42),270+i,False,True,0,
+                                False,group=op) for i in range(12)),
+                             *(reader(i) for i in range(10)))
+        return
     if op=='pressure':
         # Run Algorithm 1 unmodified. Both P need real TTFT feedback before
         # any local branch can be eligible. No preloaded statistics.

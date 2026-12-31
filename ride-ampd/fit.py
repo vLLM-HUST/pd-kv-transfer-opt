@@ -55,7 +55,13 @@ def fit(directory):
         load=next(x for x in es['load'] if x['inst']==rx['inst'])
         n=s['hi']-s['lo']
         # Non-overlapping: source staging, TX through RX, destination materialization.
-        cost=((stage['ns']-stage['begin'])+(rx['end']-s['begin'])+(load['ns']-load['begin']))/1e6
+        # Legacy host spans are retained only for replaying earlier pilots.
+        export=(stage['ns']-stage.get('locked',stage['begin']))/1e6
+        if 'copy_ms' in stage:
+            export=stage['copy_ms']+(stage['ns']-stage['dma_end'])/1e6
+        cost=export+((rx['end']-s['begin'])+(load['ns']-load['begin']))/1e6
+        if 'copy_ms' not in stage and 'locked' not in stage:
+            cost=((stage['ns']-stage['begin'])+(rx['end']-s['begin'])+(load['ns']-load['begin']))/1e6
         if r['group']=='linkfit':samples[direction,0,n].append(cost)
         else:checks.append(dict(id=rid,kind=direction,worker=s['inst'],h=0,n=n,actual_ms=cost))
     doc=dict(pre={},decode={},history={'0':0.},increment={'0':0.})

@@ -9,6 +9,7 @@ from statistics import mean
 import tempfile
 
 from assemble import build
+from quality import overlap, natural
 from evidence import audit, read, index, BYTES
 from fit import fit, error
 from replay import replay, predict, interpolate
@@ -158,7 +159,7 @@ def main():
     cfg,attestation=verify()
     checks=[]
     models={}
-    for arm,path in [('prof02','pilot.json'),('prof03','initial/model.json'),('prof04','model04.json'),('prof05','model.json')]:
+    for arm,path in [('prof02','pilot.json'),('prof03','initial/model.json'),('prof04','model04.json'),('prof05','before_guard/model.json'),('prof06','model.json')]:
         doc,cases=fit(OUT/arm)
         assert doc==load(RAW/path)
         for kind in ('pre','history','increment'):
@@ -177,10 +178,15 @@ def main():
         permutations.extend(moves)
         ledger.extend(entries)
         print(result['arm'],result['completed'],'ok')
-    assert all(any(x['worker']==j and x['overtake'] for x in permutations)for j in cfg['slots'])
-    assert any(x['protected'] for x in permutations)
-    assert set((x['rule'],x['worker'][0]) for x in ledger if x['rule']!='diagnostic')=={
+    final_queue=[x for x in permutations if x['id'].startswith('order04-')]
+    assert all(any(x['worker']==j and x['overtake'] for x in final_queue)for j in cfg['slots'])
+    assert any(x['protected'] for x in final_queue)
+    assert set((x['rule'],x['worker'][0]) for x in ledger if x['id'].startswith('pressure03-'))=={
         ('ttft','P'),('itl','D'),('cost','D'),('cost','P')}
+    for arm in ('overlap02','concurrent01'):overlap(OUT/arm)
+    assert any(r['arm']=='share03' and r['op']=='ampd' for r in summary)
+    assert all(load(OUT/a/'case.json')['status']['model']==sha(RAW/'model.json')
+               for a in ('pressure03','order04','share03'))
     write('summary',summary)
     write('queues',permutations)
     write('decisions',ledger)
@@ -188,6 +194,9 @@ def main():
         if row['op']!='ampd':continue
         assert row['completed']==452 and row['sessions']==100 and row['history_bytes']>0
         selected=[r for r in ledger if r['id'].startswith(row['arm']+'-')]
+        links,slices=natural(OUT/row['arm'],selected,load(RAW/'model.json'))
+        write(row['arm']+'-link',links)
+        write(row['arm']+'-metrics',slices)
         print(row)
         print('rules',Counter((r['rule'],r['worker'][0])for r in selected))
         print('natural prefill',error(selected))

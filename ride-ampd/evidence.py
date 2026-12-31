@@ -108,7 +108,7 @@ def audit(d):
         if h%128:
             tail=e['tail'][0]
             assert (tail['start'],tail['end'],tail['inst'])==(h//128*128,h,d0)
-            if m['op'] in ('probe','numerical','overlap'):assert tail['checked']
+            if m['op'] in ('probe','numerical','overlap','concurrent'):assert tail['checked']
         paths=[]
         if xfer:
             if h:paths.append((d0,j,0,h))
@@ -130,7 +130,7 @@ def audit(d):
                 assert e['pop'][0]['at']<=e['pull'][0]['ns']<=recv['queued']<=recv['end']<=e['submit'][0]['ns']
                 assert load['ns']<=e['pdone'][0]['ns']
             else:assert e['pdone'][0]['ns']<=recv['queued']<=recv['end']<=e['dto'][0]['ns']
-            if m['op'] in ('probe','numerical','overlap'):
+            if m['op'] in ('probe','numerical','overlap','concurrent'):
                 assert send['sha'] and send['sha']==recv['sha']==load['checked']
             sent[src[0]]+=size
             used[dst]+=load['copied']

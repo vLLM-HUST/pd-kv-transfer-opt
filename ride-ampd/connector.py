@@ -4,6 +4,7 @@ from dataclasses import dataclass, field
 from hashlib import sha256
 from array import array
 
+import threading
 from queue import LifoQueue
 from collections import deque
 
@@ -162,6 +163,19 @@ class HostTCP(KVConnectorBase_V1):
         self.export_slot=torch.empty(capacity,dtype=torch.uint8,pin_memory=True)
         if not self.prod:
             self.export_device=self.tensors[0].device
+            # Ascend FULL graph updates are a sequence of host calls. A
+            # foreign CopyNpuToNpu submitted between begin and end can be
+            # mistaken for a graph task (507009). Guard only the graph
+            # parameter update and D export. Neither TCP nor attention
+            # execution holds this lock. The installed package is untouched.
+            from vllm_ascend.worker import model_runner_v1 as runner
+            self.export_stream=torch.npu.Stream(device=self.export_device)
+            self.graph_guard=threading.Lock()
+            update=runner.update_full_graph_params
+            def guarded_update(*args,**kwargs):
+                with self.graph_guard:
+                    return update(*args,**kwargs)
+            runner.update_full_graph_params=guarded_update
             self.export_stage=torch.empty_like(self.scratch)
         self.server = listen(self.box, self.slots,self.export)
 
@@ -171,14 +185,15 @@ class HostTCP(KVConnectorBase_V1):
         m=json.loads((ROOT/'live'/q['sid']).read_bytes())
         assert m['inst']==NAME and m['h']==q['hi'] and m['joined']==q['proof']
         t=now()
-        with torch.inference_mode(),torch.npu.device(self.export_device),torch.npu.stream(torch.npu.Stream(device=self.export_device)):
+        with self.graph_guard,torch.inference_mode(),torch.npu.device(self.export_device),torch.npu.stream(self.export_stream):
+            locked=now()
             self.move(dict(q,ids=m['ids']),self.export_slot,0,q['hi'],False,self.export_stage)
             end=now()
             data=self.export_slot[:q['hi']*BYTES].numpy().tobytes()
-        event('stage',q['id'],begin=t,dma_end=end,size=len(data),wire_start=0,wire_end=q['hi'])
+        event('stage',q['id'],begin=t,locked=locked,dma_end=end,size=len(data),wire_start=0,wire_end=q['hi'])
         return data
 
-    def move(self, x, slot, start, end, upload, scratch=None):
+    def move(self, x, slot, start, end, upload, scratch=None, complete=None):
         # One contiguous PCIe DMA. Scatter only the missing positions on D.
         # Both formats are layer-major. Indices into physical KV pages
         # remain absolute. Only the compact staging buffer is rebased.
@@ -201,6 +216,7 @@ class HostTCP(KVConnectorBase_V1):
                     part.copy_(dev, non_blocking=True)
         if not upload:
             slot[:size].copy_(stage, non_blocking=True)
+        if complete is not None:complete.record()
         torch.npu.current_stream().synchronize()
 
     def start_load_kv(self, forward_context, **kwargs):
@@ -284,11 +300,14 @@ class HostTCP(KVConnectorBase_V1):
                 assert x["wire"] and rid not in self.box
                 slot = self.export_slot
                 lo,hi=wire_interval(x)
-                self.move(x, slot, lo, hi, False)
+                # The host may return long before the end of the forward.
+                # Time copies on the same stream starting at forward end.
+                copied=torch.npu.Event(enable_timing=True)
+                self.move(x, slot, lo, hi, False,complete=copied)
                 dma_end = now()
                 buf = slot[:BYTES*(hi-lo)].numpy().tobytes()
                 self.box[rid] = (buf, x["proof"])
-                event("stage", rid, begin=t, dma_end=dma_end, size=len(buf), wire_start=lo, wire_end=hi)
+                event("stage", rid, begin=t, dma_end=dma_end, copy_ms=float(b.elapsed_time(copied)), size=len(buf), wire_start=lo, wire_end=hi)
 
     def wait_for_layer_load(self, layer_name):
         pass
