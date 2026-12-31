@@ -1,0 +1,22 @@
+{
+  "arm": "share03",
+  "mode": "ampd",
+  "origin": 1681401862589511,
+  "checks": [],
+  "op": "ampd",
+  "status": {
+    "arm": "share03",
+    "mode": "ampd",
+    "inflight": 0,
+    "requests": 452,
+    "errors": 0,
+    "pending": {
+      "P0": 0,
+      "P1": 0,
+      "D0": 0,
+      "D1": 0
+    },
+    "sessions": 100,
+    "model": "d2c3910fe5f17b728f50062af186fa1228dd4101f49ef8ba551003a59487125a"
+  }
+}
